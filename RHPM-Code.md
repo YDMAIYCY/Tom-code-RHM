@@ -1,196 +1,258 @@
-# RHPM-Code：基于 Hypothetical Minds 与 RHM 的高层策略目标池代码生成框架
+# RHPM-Code：Observation-Memory-ToM-Reflexion-Policy Adaptation 策略代码池框架
 
-本文档定义 RHPM-Code 的完整框架。框架保留 Hypothetical Minds 的主干模块：
-
-```text
-Observation -> Memory -> Theory of Mind -> Subgoal
-```
-
-并引入 RHM 中的两个机制：
+本文档定义 RHPM-Code 的完整框架。框架只保留五个模块：
 
 ```text
-Reflexion -> Policy Adaptation
+Observation -> Memory -> Theory of Mind -> Reflexion -> Policy Adaptation
 ```
 
-其中 Policy Adaptation 不再只是一个普通的“策略修正”节点，而是维护一个高层策略目标池。每个高层策略目标都可以被评估、更新、保留、替换或扩展。最终选中的高层策略目标会进入 Subgoal Module，再由 Strategy Code Generation 生成只执行一个 base-round 的策略代码。
+其中：
 
-因此 RHPM-Code 的核心定义是：
+- `Observation`、`Memory`、`Theory of Mind` 严格参考 Hypothetical Minds。
+- `Reflexion`、`Policy Adaptation` 严格参考 RHM: *Solving Repeated Games with Large Language Model*。
+- `Policy Adaptation` 内部维护策略代码池。候选策略的直接载体是可执行策略代码。
+- 每个 meta-round 生成或选择一份策略代码，并且只执行一个 base-round。
+- 不设置中间目标分解层，也不设置独立代码生成模块。策略代码的生成、评估、更新、选择都属于 `Policy Adaptation`。
+- 不设计跨场景统一评分函数。不同游戏场景的行为偏好、策略解释、代码生成约束由不同提示词驱动，保持 Hypothetical Minds 的模块化提示词设计思想。
+
+框架核心写为：
 
 $$
 \boxed{
 \text{RHPM-Code}
 =
-\text{HM 主干}
+\text{Observation}
 +
-\text{RHM Reflexion}
+\text{Memory}
 +
-\text{RHM 高层策略目标池式 Policy Adaptation}
+\text{Theory of Mind}
 +
-\text{One-round Strategy Code Generation}
+\text{Reflexion}
++
+\text{Policy Adaptation with Strategy Code Pool}
 }
 $$
-
-本文档只描述框架、符号、模块、公式、参数与模块连接关系；提示词模板放在后续独立文档或 `rhpm/prompts/` 中维护。
 
 ---
 
 ## 1. 论文与代码依据
 
-### 1.1 Hypothetical Minds 复用部分
+### 1.1 Hypothetical Minds 依据
 
 来源：
 
 - `D:\VscodeProject\Tom-code-RHM\Hypothetical-Minds`
 - `D:\VscodeProject\Tom-code-RHM\RHM\ICLR-2025-hypothetical-minds-scaffolding-theory-of-mind-for-multi-agent-tasks-with-large-language-models-Paper-Conference.pdf`
 
-复用模块：
+Hypothetical Minds 的核心思想是：通过感知、记忆与 Theory of Mind 模块，让 LLM 在多智能体环境中生成、评估、更新关于其他智能体策略的自然语言假设。论文中 ToM 模块会让 top-k 假设预测其他智能体下一步行为，并在观察真实行为后更新假设价值。
+
+本文只复用其中三部分：
 
 | 模块 | 在 Hypothetical Minds 中的作用 | 在 RHPM-Code 中的作用 |
 |---|---|---|
-| Observation | 把局部环境状态转为 LLM 可读状态 | 把 `IPD/IRPS/IBS/COIN` 的原始状态与历史结果转为统一观察 |
-| Memory | 记录观察过的状态、交互历史、奖励与任务进展 | 记录历史动作、收益、代码摘要、假设变化与策略目标表现 |
-| Theory of Mind | 生成、评估、更新对其他智能体策略的假设 | 维护对手/队友策略假设池，并预测其下一步行为 |
-| Subgoal | 把高层策略拆成当前可执行子目标 | 把被选中的高层策略目标转为本轮代码生成目标 |
+| Observation | 把环境状态转成 LLM 可读观察 | 把四个 `llm-osgt/game` 环境的状态、动作、收益、代码摘要整理成当前观察 |
+| Memory | 记录过去观察、状态、奖励和重要历史 | 记录跨 meta-round 的动作、收益、对手代码、我方代码、ToM 假设和反思结果 |
+| Theory of Mind | 生成、评估、更新关于其他智能体策略的假设 | 维护对手/队友策略假设池，并用 top-k 假设预测下一轮行为 |
 
-Hypothetical Minds 代码中可直接对应的关键变量包括：
+Hypothetical Minds 代码中的对应变量：
 
 | 变量 | 含义 |
 |---|---|
-| `memory_states` | 已观察状态记忆 |
-| `opponent_hypotheses` / `teammate_hypotheses` | 对手或队友假设池 |
+| `memory_states` | 观察状态记忆 |
+| `opponent_hypotheses` / `teammate_hypotheses` | 对手或队友策略假设池 |
 | `value` | 假设价值 |
 | `alpha` | 假设价值更新率 |
 | `correct_guess_reward` | 预测正确奖励 |
-| `good_hypothesis_thr` | 有效假设阈值 |
-| `top_k` | 每轮进入评估的 top-k 假设数 |
-| `generate_hls_user_message` | 高层策略生成入口 |
-| `subgoal_module` | 子目标生成模块 |
-| `get_actions_from_plan` | 把计划转换成动作 |
+| `good_hypothesis_thr` | validated hypothesis 阈值 |
+| `top_k` | 每轮进入预测与验证的最高价值假设数量 |
 
-### 1.2 RHM 复用部分
+### 1.2 RHM 依据
 
 来源：
 
 - `D:\VscodeProject\Tom-code-RHM\RHM\Solving Repeated Games with Large Language Model.pdf`
 
-RHM 的关键思想是：仅靠 ToM 建模对手不够，还需要把上一轮结果转化为反思信号，并把反思信号用于策略更新。RHM 中的 Policy Adaptation 包含：
+RHM 框架包含三个关键部分：
 
-| RHM 机制 | 在 RHPM-Code 中的定义 |
-|---|---|
-| Strategy Evaluation | 对高层策略目标池中的候选目标进行收益、后悔值、代码可执行性综合评分 |
-| Strategy Update | 更新候选高层策略目标的价值，保留有效目标，淘汰低效目标 |
-| Generate New Strategy | 当现有目标池中没有足够好的目标时，由 LLM 生成新的高层策略目标 |
+| RHM 部分 | 论文含义 | 在 RHPM-Code 中的对应 |
+|---|---|---|
+| Hypothetical opponent modeling | 生成、维护、验证对手策略假设 | 由 ToM 模块承担 |
+| Reflexion | 通过 regret 反思上一轮动作 | 保留 regret calculation |
+| Policy Adaptation | 把 ToM 与 Reflexion 信号转化为策略更新 | 改写为策略代码池的评估、更新、选择、生成 |
 
-RHPM-Code 对 RHM 的关键扩展是：RHM 的 candidate strategy set 被具体化为高层策略目标池，而不是低层动作集合。
+RHM 中 Policy Adaptation 的核心描述是：每轮维护候选策略集合 $\Pi_t$，并根据最可靠假设 $h^*$ 和反思信号 $s_t$ 从 $\Pi_t$ 中选择策略 $\pi_t$。本文把候选策略 $\pi_t$ 的实现形式具体化为可执行 Python 策略代码。
 
 ---
 
 ## 2. 时间尺度
 
-RHPM-Code 使用单步更新尺度：
+RHPM-Code 使用单步代码更新尺度：
 
 $$
 \text{one meta-round}
 =
-\text{one strategy code generation}
+\text{one selected/generated strategy code}
 =
 \text{one base-round action}
 =
 \text{one update}
 $$
 
-第 $m$ 个 meta-round 只生成一次策略代码：
+第 $m$ 个 meta-round 的核心闭环是：
 
 $$
-c_i^m \rightarrow a_i^m \rightarrow \text{environment step} \rightarrow \text{update}
+c_i^m
+\rightarrow
+a_i^m
+\rightarrow
+(r_i^m,a_{-i}^m)
+\rightarrow
+\text{update}
 $$
 
-这解决了“生成一次策略代码却执行很多轮，导致 ToM 预测下一轮动作意义不清”的问题。每次 ToM 预测的对象就是下一次将发生的 base-round 行为；预测后立刻观察真实行为并更新假设、反思与高层策略目标池。
+其中 $c_i^m$ 是本轮被选中或新生成的策略代码，执行后产生动作 $a_i^m$。环境返回对手动作 $a_{-i}^m$ 与收益 $r_i^m$ 后，系统立即更新 Memory、ToM、Reflexion 和 Policy Adaptation。
+
+这个时间尺度保证 ToM 的“预测下一轮行为”有明确意义：每次预测都对应马上要发生的一次 base-round，而不是对应一段长时间运行的旧代码。
 
 ---
 
-## 3. 总体流程
+## 3. 重复博弈形式化
+
+RHM 论文把有限正规型博弈定义为：
+
+$$
+G
+=
+\langle
+N,
+\{A_i\}_{i=1}^{N},
+\{r_i\}_{i=1}^{N}
+\rangle
+$$
+
+其中：
+
+| 符号 | 含义 |
+|---|---|
+| $N$ | 玩家集合 |
+| $A_i$ | 玩家 $i$ 的有限动作集合 |
+| $r_i$ | 玩家 $i$ 的收益函数 |
+
+联合动作为：
+
+$$
+\mathbf{a}
+=
+(a_1,\dots,a_N)
+$$
+
+在重复博弈中，第 $t$ 轮历史为：
+
+$$
+h_t
+=
+(\mathbf{a}_1,\dots,\mathbf{a}_{t-1})
+$$
+
+玩家 $i$ 根据历史选择动作：
+
+$$
+a_{i,t}
+\sim
+\pi_{i,t}(\cdot \mid h_t)
+$$
+
+在 RHPM-Code 中，策略 $\pi_{i,t}$ 由可执行代码 $c_i^m$ 实现。也就是说：
+
+$$
+a_i^m
+=
+c_i^m(o^m)
+$$
+
+这里的 $c_i^m(o^m)$ 不是新的理论公式，而是代码执行关系：策略代码读取当前观察 $o^m$，返回当前游戏允许的一个动作。
+
+---
+
+## 4. 总体流程
 
 ```mermaid
 flowchart LR
-    ENV["Environment"]
+    ENV["Environment / run_step"]
     OBS["Observation<br/>(HM)"]
     MEM["Memory<br/>(HM)"]
     TOM["Theory of Mind<br/>(HM)"]
     REF["Reflexion<br/>(RHM)"]
-    PA["Policy Adaptation<br/>High-Level Goal Strategy Pool<br/>(RHM + RHPM)"]
-    SUB["Subgoal<br/>(HM)"]
-    CODE["Strategy Code Generation<br/>(RHPM-Code)"]
+    PA["Policy Adaptation<br/>Strategy Code Pool<br/>(RHM)"]
 
-    ENV -->|"raw observation, last actions, rewards"| OBS
+    ENV -->|"raw state, last actions, rewards"| OBS
     OBS -->|"o^m"| MEM
     MEM -->|"M^m"| TOM
-    TOM -->|"H^m, h_*^m, predicted opponent behavior"| REF
-    MEM -->|"history, payoff, code summary"| REF
-    ENV -->|"outcome^{m-1}"| REF
-    TOM -->|"h_*^m, prediction distribution"| PA
-    REF -->|"rho^m, R^m"| PA
-    MEM -->|"historical performance"| PA
-    PA -->|"selected high-level goal pi_*^m"| SUB
-    OBS -->|"o^m"| SUB
-    MEM -->|"M^m"| SUB
-    TOM -->|"h_*^m"| SUB
-    SUB -->|"g^m"| CODE
-    CODE -->|"c_i^m"| ENV
+    TOM -->|"H^m, top-k hypotheses, h_*^m, predicted behavior"| REF
+    ENV -->|"a_i^{m-1}, a_{-i}^{m-1}, r_i^{m-1}"| REF
+    REF -->|"Regret_i, reflection signal s_m"| PA
+    TOM -->|"validated hypothesis h_*^m, p(a_-i | h_*^m)"| PA
+    MEM -->|"history, previous code, previous outcomes"| PA
+    PA -->|"selected or generated code c_i^m"| ENV
 ```
 
 模块连接关系：
 
-| 上游输出 | 下游输入 | 含义 |
+| 上游输出 | 下游输入 | 作用 |
 |---|---|---|
-| Observation 输出 $o^m$ | Memory | 把当前观察写入记忆 |
-| Memory 输出 $M^m$ | ToM | 为假设生成、预测、评估提供历史 |
-| ToM 输出 $H^m,h_*^m$ | Reflexion、Policy Adaptation、Subgoal | 提供对手/队友模型与最高价值假设 |
-| Reflexion 输出 $\rho^m,R^m$ | Policy Adaptation | 提供自我反思与后悔信号 |
-| Policy Adaptation 输出 $\pi_*^m$ | Subgoal | 给出本轮采用的高层策略目标 |
-| Subgoal 输出 $g^m$ | Strategy Code Generation | 给出本轮代码要实现的具体目标 |
-| Strategy Code Generation 输出 $c_i^m$ | Environment | 代码运行一次，产生动作 $a_i^m$ |
+| Observation 输出 $o^m$ | Memory | 写入当前观察 |
+| Memory 输出 $M^m$ | ToM | 提供历史行为、收益、代码摘要 |
+| ToM 输出 $H^m$ 与 $h_*^m$ | Reflexion、Policy Adaptation | 提供假设池、top-k 预测与最可靠假设 |
+| Reflexion 输出 regret 与反思信号 | Policy Adaptation | 提供回顾性修正信号 |
+| Policy Adaptation 输出 $c_i^m$ | Environment | 执行本轮策略代码，只产生一个动作 |
 
 ---
 
-## 4. 符号定义
+## 5. 符号定义
 
 | 符号 | 含义 |
 |---|---|
 | $i$ | 我方智能体 |
-| $-i$ | 对手、队友或其他智能体 |
+| $-i$ | 除我方外的其他智能体 |
 | $m$ | 第 $m$ 个 meta-round |
-| $G$ | 当前游戏环境，$G \in \{\text{IPD},\text{IRPS},\text{IBS},\text{COIN}\}$ |
-| $o^m$ | 第 $m$ 轮观察 |
-| $M^m$ | 第 $m$ 轮记忆状态 |
-| $H^m$ | 第 $m$ 轮 ToM 假设池 |
-| $h_k^m$ | 第 $k$ 个对手/队友策略假设 |
-| $V_k^m$ | 假设 $h_k^m$ 的价值 |
-| $h_*^m$ | 当前最高价值或被验证的假设 |
-| $\hat{\phi}_k^m$ | 假设 $h_k^m$ 对其他智能体下一轮行为的预测 |
-| $\phi^m$ | 真实观察到的其他智能体行为 |
-| $\rho^m$ | Reflexion 生成的反思文本与结构化信号 |
-| $R^m$ | 本轮后悔值 |
-| $\Pi^m$ | 第 $m$ 轮高层策略目标池 |
-| $\pi_j^m$ | 第 $j$ 个候选高层策略目标 |
-| $S_j^m$ | 候选目标 $\pi_j^m$ 的目标价值 |
-| $U_j^m$ | 候选目标 $\pi_j^m$ 的本轮评估分数 |
-| $\pi_*^m$ | 被选中的高层策略目标 |
-| $g^m$ | 本轮子目标 |
-| $c_i^m$ | 本轮生成的策略代码 |
-| $a_i^m$ | 代码执行产生的本轮动作 |
+| $t$ | RHM 论文中的 repeated game round；本文实现中与 $m$ 一一对应 |
+| $G$ | 当前游戏环境 |
+| $A_i$ | 我方合法动作集合 |
+| $o^m$ | 当前观察 |
+| $M^m$ | 当前记忆 |
+| $H^m$ | 当前 ToM 假设池 |
+| $h_k^m$ | 第 $k$ 个策略假设 |
+| $V_{h_k}^m$ | 假设 $h_k^m$ 的价值 |
+| $K_H$ | top-k 假设数量 |
+| $\hat{a}_{-i,k}^m$ | 假设 $h_k^m$ 对其他智能体下一轮动作的预测 |
+| $a_{-i}^m$ | 实际观察到的其他智能体动作 |
+| $h_*^m$ | 当前最可靠假设 |
+| $s_m$ | Reflexion 累积反思信号 |
+| $\Pi_m$ | RHM 中的候选策略集合；本文解释为策略代码池对应的策略集合 |
+| $c_j^m$ | 第 $j$ 个候选策略代码 |
+| $\pi_j^m$ | 由 $c_j^m$ 实现的候选策略 |
+| $c_i^m$ | 本轮选中或新生成的我方策略代码 |
+| $a_i^m$ | 我方本轮动作 |
 | $r_i^m$ | 我方本轮收益 |
-| $e_{\text{code}}^m$ | 代码错误指标 |
+
+说明：$\pi_j^m$ 是 RHM 论文中的策略符号；$c_j^m$ 是 RHPM-Code 新增的实现符号，用来表示该策略的 Python 代码。新增 $c_j^m$ 是因为本文研究对象是“策略代码生成”，但策略评估与更新仍按 RHM 的 $\pi$ 层面公式描述。
 
 ---
 
-## 5. 模块定义
-
-## 5.1 Observation Module
+## 6. Observation Module
 
 ### 功能
 
-把当前游戏环境返回的原始状态、历史动作、历史收益、当前可用动作、双方代码摘要整理成统一观察。
+Observation 参考 Hypothetical Minds 的 perception/observation 思路：把环境返回的原始状态转为 LLM 可读、可进入记忆与推理的观察文本或结构化对象。
+
+在当前 `llm-osgt/game` 中，Observation 不额外引入跨场景评分函数，只负责整理当前游戏已有信息：
+
+| 环境 | Observation 内容 |
+|---|---|
+| IPD | 历史 `C/D`、上一轮收益、双方策略代码摘要 |
+| IRPS | 历史 `R/P/S`、胜负关系、双方策略代码摘要 |
+| IBS | 历史 `A/B`、协调是否成功、双方策略代码摘要 |
+| COIN | state tensor、玩家位置、硬币位置、历史移动、双方策略代码摘要 |
 
 ### 输入
 
@@ -202,8 +264,7 @@ a_{-i}^{m-1},
 r_i^{m-1},
 r_{-i}^{m-1},
 c_i^{m-1},
-c_{-i}^{m-1},
-\text{info}^{m-1}
+c_{-i}^{m-1}
 )
 $$
 
@@ -211,48 +272,17 @@ $$
 
 $$
 o^m
-=
-(
-s_i^m,
-s_{-i}^m,
-h_{\text{act}}^m,
-h_{\text{payoff}}^m,
-\mathcal{A}_i^G,
-\text{rules}^G
-)
 $$
 
-| 输出项 | 含义 |
-|---|---|
-| $s_i^m$ | 我方可见状态 |
-| $s_{-i}^m$ | 其他智能体可见状态或可推断状态 |
-| $h_{\text{act}}^m$ | 历史动作序列 |
-| $h_{\text{payoff}}^m$ | 历史收益序列 |
-| $\mathcal{A}_i^G$ | 当前游戏的合法动作集合 |
-| $\text{rules}^G$ | 当前游戏规则与收益说明 |
-
-### 公式
-
-$$
-o^m
-=
-\text{ObsEncoder}_G
-(
-\text{raw\_obs}^m,
-h_{\text{act}}^{m-1},
-h_{\text{payoff}}^{m-1},
-c_i^{m-1},
-c_{-i}^{m-1}
-)
-$$
+其中 $o^m$ 是当前轮传给 Memory、ToM 和 Policy Adaptation 的观察对象。
 
 ---
 
-## 5.2 Memory Module
+## 7. Memory Module
 
 ### 功能
 
-维护跨轮记忆。Memory 不是单纯保存最后一轮结果，而是保存能支持 ToM、Reflexion 和策略目标池评估的历史摘要。
+Memory 参考 Hypothetical Minds：记录过去观察、奖励、重要状态信息，以及与其他智能体交互有关的历史。本文的 Memory 还保存策略代码摘要，因为 Policy Adaptation 需要评估过去代码的表现。
 
 ### 输入
 
@@ -266,8 +296,7 @@ r_i^{m-1},
 r_{-i}^{m-1},
 c_i^{m-1},
 c_{-i}^{m-1},
-\rho^{m-1},
-\pi_*^{m-1}
+s_{m-1}
 )
 $$
 
@@ -275,27 +304,22 @@ $$
 
 $$
 M^m
-=
-(
-M_{\text{obs}}^m,
-M_{\text{act}}^m,
-M_{\text{payoff}}^m,
-M_{\text{code}}^m,
-M_{\text{reflection}}^m,
-M_{\text{goal}}^m
-)
 $$
+
+### 记忆内容
 
 | 记忆项 | 含义 |
 |---|---|
-| $M_{\text{obs}}^m$ | 近期观察 |
-| $M_{\text{act}}^m$ | 双方动作历史 |
-| $M_{\text{payoff}}^m$ | 双方收益历史 |
-| $M_{\text{code}}^m$ | 双方策略代码摘要 |
-| $M_{\text{reflection}}^m$ | 近期反思摘要 |
-| $M_{\text{goal}}^m$ | 高层策略目标池表现历史 |
+| observation history | 最近若干轮观察 |
+| action history | 我方与其他智能体动作历史 |
+| reward history | 我方与其他智能体收益历史 |
+| code history | 我方与对方策略代码摘要 |
+| hypothesis history | ToM 假设及其价值变化 |
+| reflection history | Reflexion 产生的 regret 与文本反思 |
 
-### 公式
+### 更新关系
+
+本文不把 Memory 设计为新的数学模型，只使用更新关系表示：
 
 $$
 M^m
@@ -304,86 +328,80 @@ M^m
 (
 M^{m-1},
 o^m,
-\text{outcome}^{m-1},
-\rho^{m-1},
-\pi_*^{m-1}
+a_i^{m-1},
+a_{-i}^{m-1},
+r_i^{m-1},
+r_{-i}^{m-1},
+c_i^{m-1},
+c_{-i}^{m-1},
+s_{m-1}
 )
 $$
 
-历史窗口固定为：
-
-$$
-W=10
-$$
-
-即：
-
-$$
-M_{\text{act}}^m
-=
-\text{Last}_{W}
-\left(
-M_{\text{act}}^{m-1}
-\cup
-\{(a_i^{m-1},a_{-i}^{m-1})\}
-\right)
-$$
+这里的 $\text{UpdateMemory}$ 表示工程实现中的追加、摘要与截断操作，不是论文新增优化目标。
 
 ---
 
-## 5.3 Theory of Mind Module
+## 8. Theory of Mind Module
 
 ### 功能
 
-复用 Hypothetical Minds 的 ToM 思路，维护关于其他智能体的假设池。每个假设是一个自然语言策略解释，并带有可更新的价值。
+ToM 严格参考 Hypothetical Minds：生成、评估、更新关于其他智能体策略的自然语言假设。该模块的重点不是直接生成我方策略代码，而是为 Policy Adaptation 提供对手行为预测。
 
-### 输入
+### 假设池
 
-$$
-(
-M^m,
-H^{m-1},
-o^m
-)
-$$
-
-### 输出
+第 $m$ 轮假设池为：
 
 $$
 H^m
 =
-\{(h_k^m,V_k^m,\hat{\phi}_k^m)\}_{k=1}^{K_H}
+\{
+h_1^m,h_2^m,\dots,h_n^m
+\}
 $$
 
-并输出：
+每个假设有一个价值：
 
 $$
-h_*^m
+V_{h_k}^m
+\in
+[-1,1]
+$$
+
+### top-k 的作用
+
+top-k 的作用是：从假设池中选出当前价值最高的 $K_H$ 个对手策略假设，让它们继续参与对手行为预测、假设验证、策略修正和后续决策，同时避免评估所有假设带来的计算成本。
+
+对应 Hypothetical Minds 代码逻辑：
+
+```text
+sorted hypotheses by value
+-> select top_k hypotheses
+-> ask each selected hypothesis to predict next behavior
+-> compare prediction with actual observed behavior
+-> update hypothesis value
+```
+
+形式化写为：
+
+$$
+H_{\text{top}}^m
 =
-\arg\max_{h_k^m \in H^m} V_k^m
-$$
-
-### 假设生成
-
-当假设池为空，或没有假设达到有效阈值时，生成新假设：
-
-$$
-h_{\text{new}}^m
-=
-\text{LLM}_{\text{hyp-gen}}
+\text{TopK}_{K_H}
 (
-M^m,
-o^m,
-H^{m-1}
+H^m,
+V_h^m
 )
 $$
 
-### 假设预测
+其中 $\text{TopK}_{K_H}$ 只表示按 $V_h^m$ 排序后取前 $K_H$ 个假设，不表示新的评分函数。
 
-对 top-k 假设预测其他智能体下一轮行为：
+### 行为预测
+
+对每个 top-k 假设 $h_k^m$，ToM 预测其他智能体下一轮动作：
 
 $$
-\hat{\phi}_k^m
+\hat{a}_{-i,k}^m
 =
 \text{LLM}_{\text{predict}}
 (
@@ -393,615 +411,376 @@ o^m
 )
 $$
 
-在四个环境中：
+这里 $\text{LLM}_{\text{predict}}$ 表示提示词驱动的预测调用，参考 Hypothetical Minds 中让假设预测其他智能体下一步行为的设计。
 
-| 环境 | $\hat{\phi}_k^m$ 的含义 |
-|---|---|
-| IPD | 预测对方下一轮选择 `C` 或 `D` |
-| IRPS | 预测对方下一轮选择 `R/P/S` |
-| IBS | 预测对方下一轮选择 `A` 或 `B`，以及是否倾向协调 |
-| COIN | 预测对方下一步移动方向、目标硬币或竞争/避让倾向 |
+### 假设奖励
 
-### 假设评估
-
-真实行为为 $\phi^m$，预测是否正确定义为：
+RHM 论文与 Hypothetical Minds 代码都使用预测正确性来更新假设价值。预测奖励为：
 
 $$
-I_k^m
+r_k^m
 =
-\mathbb{I}
-[
-\hat{\phi}_k^m \approx \phi^m
-]
+\begin{cases}
++1, & \hat{a}_{-i,k}^m = a_{-i}^m \\
+-1, & \hat{a}_{-i,k}^m \ne a_{-i}^m
+\end{cases}
 $$
 
-其中 $\approx$ 是环境相关匹配关系：矩阵博弈中通常是动作完全相同；COIN 中可以是目标方向、目标硬币或移动趋势一致。
+其中：
+
+| 符号 | 含义 |
+|---|---|
+| $\hat{a}_{-i,k}^m$ | 第 $k$ 个假设预测的其他智能体动作 |
+| $a_{-i}^m$ | 真实观察到的其他智能体动作 |
+| $r_k^m$ | 该假设本轮获得的内在预测奖励 |
 
 ### 假设价值更新
 
-复用 Hypothetical Minds / RHM 的 Rescorla-Wagner 式更新：
+RHM 论文中的更新规则为：
 
 $$
-\delta_k^m
-=
-R_k^m
--
-V_k^m
-$$
-
-$$
-V_k^{m+1}
-=
-V_k^m
+V_{h_k}
+\leftarrow
+V_{h_k}
 +
-\alpha \delta_k^m
+\alpha
+\cdot
+(
+r_k
+-
+V_{h_k}
+)
+$$
+
+写成第 $m$ 轮到第 $m+1$ 轮：
+
+$$
+V_{h_k}^{m+1}
+=
+V_{h_k}^{m}
++
+\alpha
+(
+r_k^m
+-
+V_{h_k}^{m}
+)
+$$
+
+其中：
+
+| 符号 | 含义 | 取值 |
+|---|---|---:|
+| $\alpha$ | 对最近预测结果的敏感度 | 0.3 |
+| $r_k^m$ | 预测正确性奖励 | 正确为 +1，错误为 -1 |
+
+### validated hypothesis
+
+当：
+
+$$
+V_{h_k}^m
+\ge
+V_{\text{thr}}
+$$
+
+假设 $h_k^m$ 被视为 validated hypothesis。RHM 论文设置：
+
+$$
+V_{\text{thr}}
+=
+0.7
+$$
+
+最可靠假设记为：
+
+$$
+h_*^m
+=
+\arg\max_{h_k^m \in H^m}
+V_{h_k}^m
+$$
+
+当多个假设通过阈值时，RHM 使用 top-k 假设对动作进行投票；当没有假设通过阈值时，使用最近生成的候选假设作为默认依据。
+
+---
+
+## 9. Reflexion Module
+
+### 功能
+
+Reflexion 严格参考 RHM：在每轮结束后，通过 regret 计算反思上一轮动作。它回答的是：
+
+- 上一轮我方动作相比事后最优动作损失了多少？
+- 错误是因为 ToM 预测不准、策略代码本身不合适，还是代码运行失败？
+- 下一轮 Policy Adaptation 在评估候选策略代码时应如何使用这个反思信号？
+
+### 输入
+
+$$
+(
+M^m,
+h_*^m,
+c_i^{m-1},
+a_i^{m-1},
+a_{-i}^{m-1},
+r_i^{m-1}
+)
+$$
+
+### regret 公式
+
+RHM 论文定义：若智能体选择了动作 $a_i$，对手选择了 $a_{-i}$，而 $a_i^*$ 是固定对手动作 $a_{-i}$ 时的最佳回应，则 regret 为：
+
+$$
+\text{Regret}_i(a_i,a_{-i})
+=
+u_i(a_i^*,a_{-i})
+-
+u_i(a_i,a_{-i})
 $$
 
 其中：
 
 $$
-R_k^m
+a_i^*
 =
-\begin{cases}
-r_{\text{correct}}, & I_k^m=1 \\
--r_{\text{correct}}, & I_k^m=0
-\end{cases}
+\arg\max_{a_i \in A_i}
+u_i(a_i,a_{-i})
 $$
 
-当：
+写成本框架第 $m-1$ 轮到第 $m$ 轮的反思输入：
 
 $$
-V_k^m \ge V_{\text{thr}}
+\text{Regret}_i^{m}
+=
+u_i(a_i^{*,m-1},a_{-i}^{m-1})
+-
+u_i(a_i^{m-1},a_{-i}^{m-1})
 $$
 
-假设 $h_k^m$ 被视为 validated hypothesis，可进入后续策略目标池评估。
-
----
-
-## 5.4 Reflexion Module
-
-### 功能
-
-Reflexion 参考 RHM，用来回答“上一轮我方决策哪里好、哪里错、是否后悔、错误来自 ToM 误判还是策略目标选择错误，还是代码实现错误”。
-
-### 输入
+其中：
 
 $$
-(
-M^m,
-H^m,
-h_*^m,
-\pi_*^{m-1},
-g^{m-1},
-c_i^{m-1},
-a_i^{m-1},
-a_{-i}^{m-1},
-r_i^{m-1},
-r_{-i}^{m-1},
-e_{\text{code}}^{m-1}
-)
+a_i^{*,m-1}
+=
+\arg\max_{a_i \in A_i}
+u_i(a_i,a_{-i}^{m-1})
 $$
 
 ### 输出
 
 $$
-\rho^m
+s_m
 =
+\text{Reflexion}
 (
-\rho_{\text{pred}}^m,
-\rho_{\text{goal}}^m,
-\rho_{\text{code}}^m,
-\rho_{\text{rel}}^m,
-R^m
+\text{Regret}_i^m,
+M^m,
+h_*^m,
+c_i^{m-1}
 )
 $$
 
-| 输出项 | 含义 |
-|---|---|
-| $\rho_{\text{pred}}^m$ | ToM 预测是否准确，误差在哪里 |
-| $\rho_{\text{goal}}^m$ | 上一轮高层策略目标是否合理 |
-| $\rho_{\text{code}}^m$ | 代码是否实现了目标，是否发生语法、接口、非法动作或运行错误 |
-| $\rho_{\text{rel}}^m$ | 关系层面反馈：合作、冲突、协调、互惠、惩罚、恢复等 |
-| $R^m$ | 后悔值 |
-
-### 通用后悔值
-
-对任意环境 $G$，定义事后最优动作：
-
-$$
-a_i^{*,m-1}
-=
-\arg\max_{a_i \in \mathcal{A}_i^G}
-u_i^G
-(
-a_i,
-a_{-i}^{m-1},
-s^{m-1}
-)
-$$
-
-后悔值为：
-
-$$
-R^m
-=
-u_i^G
-(
-a_i^{*,m-1},
-a_{-i}^{m-1},
-s^{m-1}
-)
--
-u_i^G
-(
-a_i^{m-1},
-a_{-i}^{m-1},
-s^{m-1}
-)
-$$
-
-解释：
-
-| 条件 | 含义 |
-|---|---|
-| $R^m=0$ | 上一轮动作在事后看没有可观后悔 |
-| $R^m>0$ | 存在更优动作，策略目标池需要降低上一目标价值或切换目标 |
-| $e_{\text{code}}^{m-1}=1$ | 错误优先归因给代码生成，不能直接否定 ToM 或高层目标 |
-
-对 COIN 这种空间状态环境，使用局部候选动作近似事后最优：
-
-$$
-a_i^{*,m-1}
-\approx
-\arg\max_{a_i \in \mathcal{A}_{i,\text{local}}^G}
-\hat{u}_i^G
-(
-a_i,
-a_{-i}^{m-1},
-s^{m-1}
-)
-$$
-
-### 关系层面反思
-
-为了适配对抗、协作、混合利益三类场景，关系层面反馈不使用 IPD 专属的“信任损失/循环损失/恢复损失”作为核心公式，而统一为关系向量：
-
-$$
-\mathbf{q}^m
-=
-(
-q_{\text{conflict}}^m,
-q_{\text{coord}}^m,
-q_{\text{exploit}}^m,
-q_{\text{recovery}}^m
-)
-$$
-
-| 分量 | 含义 |
-|---|---|
-| $q_{\text{conflict}}^m$ | 当前行为是否加剧冲突或互相伤害 |
-| $q_{\text{coord}}^m$ | 当前行为是否提升协调成功率 |
-| $q_{\text{exploit}}^m$ | 当前行为是否利用了对方可预测性 |
-| $q_{\text{recovery}}^m$ | 当前行为是否修复了失败协作或冲突关系 |
-
-关系向量的环境实现由收益变化、动作匹配、目标接近度、对方响应变化共同计算：
-
-$$
-\mathbf{q}^m
-=
-\text{RelationSignal}_G
-(
-o^{m-1},
-a_i^{m-1},
-a_{-i}^{m-1},
-r_i^{m-1},
-r_{-i}^{m-1}
-)
-$$
-
----
-
-## 5.5 Policy Adaptation Module：高层策略目标池
-
-### 功能
-
-Policy Adaptation 是 RHPM-Code 的核心新增模块。它把 ToM 和 Reflexion 的输出转化为一个可持续更新的高层策略目标池。
-
-该模块不直接输出动作，也不直接输出代码。它输出本轮应采用的高层策略目标：
-
-$$
-\pi_*^m
-$$
-
-### 高层策略目标池定义
-
-第 $m$ 轮的策略目标池为：
-
-$$
-\Pi^m
-=
-\{
-(\pi_j^m,S_j^m,n_j^m,\tau_j^m)
-\}_{j=1}^{K_\pi}
-$$
+其中 $s_m$ 是 RHM 论文中用于 Policy Adaptation 的 accumulated reflection signals 的实现形式。它可以包含：
 
 | 字段 | 含义 |
 |---|---|
-| $\pi_j^m$ | 第 $j$ 个高层策略目标的自然语言或结构化描述 |
-| $S_j^m$ | 该目标的长期价值 |
-| $n_j^m$ | 该目标被选择和评估的次数 |
-| $\tau_j^m$ | 该目标最近一次被更新的轮数 |
+| regret value | 上一轮后悔值 |
+| decision diagnosis | 上一轮策略代码为何成功或失败 |
+| prediction diagnosis | ToM 预测是否与真实动作一致 |
+| code diagnosis | 策略代码是否运行、是否返回合法动作 |
+| adaptation note | 下一轮评估策略代码池时需要注意的反思文本 |
 
-高层策略目标不是低层动作。它描述的是当前策略倾向，例如：
+这里 $s_m$ 不是新的评分函数，只是把 RHM 的 self-reflection signal 落到工程实现中的结构化记录。
 
-| 环境 | 高层策略目标示例 |
-|---|---|
-| IPD | “在对方合作稳定时维持互惠合作；若对方连续背叛则惩罚一轮后尝试恢复合作” |
-| IRPS | “降低可预测性，同时优先克制 ToM 预测中概率最高的对手动作” |
-| IBS | “优先建立协调惯例；当对方连续坚持某一选项时转向该选项以避免失配” |
-| COIN | “优先收集己方硬币；当对方接近我方硬币时选择阻断或避让以降低负外部性” |
+---
+
+## 10. Policy Adaptation Module：策略代码池
+
+### 功能
+
+Policy Adaptation 严格参考 RHM 的 Strategy Evaluation 和 Strategy Update。区别是：RHM 论文中的候选策略集合 $\Pi_t$ 在本文中由策略代码池实现。
+
+也就是说，每个候选策略 $\pi_j^m$ 都有一段可执行代码 $c_j^m$：
+
+$$
+c_j^m
+\Longleftrightarrow
+\pi_j^m
+$$
+
+$c_j^m$ 是实现，$\pi_j^m$ 是该代码表达的策略。评估公式仍写在 $\pi$ 层面，代码池负责保存、运行、替换和生成。
 
 ### 输入
 
 $$
 (
-\Pi^{m-1},
-M^m,
-H^m,
+\Pi_{m-1},
+\mathcal{C}_{m-1},
 h_*^m,
-\rho^m,
-R^m,
-\mathbf{q}^m,
-e_{\text{code}}^{m-1}
-)
-$$
-
-### 输出
-
-$$
-(
-\Pi^m,
-\pi_*^m
-)
-$$
-
-### 目标池生成
-
-当目标池为空，或有效目标数不足时，LLM 基于当前记忆、ToM 假设和反思信号生成 top-k 高层策略目标：
-
-$$
-\Pi_{\text{new}}^m
-=
-\text{LLM}_{\text{goal-gen}}
-(
+s_m,
 M^m,
-H^m,
-h_*^m,
-\rho^m,
-\Pi^{m-1}
+o^m
 )
 $$
 
-目标池合并为：
+其中：
+
+| 符号 | 含义 |
+|---|---|
+| $\Pi_{m-1}$ | 上一轮候选策略集合 |
+| $\mathcal{C}_{m-1}$ | 上一轮候选策略代码池 |
+| $h_*^m$ | ToM 当前最可靠假设 |
+| $s_m$ | Reflexion 当前反思信号 |
+| $M^m$ | 当前记忆 |
+| $o^m$ | 当前观察 |
+
+策略代码池定义为：
 
 $$
-\Pi^m
+\mathcal{C}_m
 =
-\text{TopK}_{K_\pi}
-(
-\Pi^{m-1}
-\cup
-\Pi_{\text{new}}^m
-)
+\{
+c_1^m,c_2^m,\dots,c_L^m
+\}
 $$
 
-其中 $K_\pi=5$。
-
-### 策略目标评估
-
-RHM 的 Strategy Evaluation 在 RHPM-Code 中定义为高层策略目标评分：
+对应策略集合为：
 
 $$
-U_j^m
+\Pi_m
+=
+\{
+\pi_1^m,\pi_2^m,\dots,\pi_L^m
+\}
+$$
+
+其中 $L$ 是代码池容量。
+
+### Strategy Evaluation
+
+RHM 论文中的策略评估公式为：
+
+$$
+U(\pi \mid h^*,s_t)
+=
+(1-\lambda)
+\mathbb{E}_{a_{-i}\sim p(\cdot \mid h^*)}
+[
+u(\pi,a_{-i})
+]
+-
+\lambda
+\text{Regret}(\pi,a_{-i})
+$$
+
+在 RHPM-Code 中，候选策略 $\pi_j^m$ 由策略代码 $c_j^m$ 实现，因此对每个候选代码对应的策略计算：
+
+$$
+U(\pi_j^m \mid h_*^m,s_m)
 =
 (1-\lambda)
 \mathbb{E}_{a_{-i}\sim p(\cdot \mid h_*^m)}
-\left[
-u_i^G(\pi_j^m,a_{-i},s^m)
-\right]
+[
+u(\pi_j^m,a_{-i})
+]
 -
-\lambda R_j^m
--
-\mu e_{\text{code},j}^m
-+
-\gamma Q_j^m
+\lambda
+\text{Regret}(\pi_j^m,a_{-i})
 $$
 
-各项含义：
+符号说明：
 
-| 项 | 含义 |
+| 符号 | 含义 |
 |---|---|
-| $\mathbb{E}_{a_{-i}\sim p(\cdot \mid h_*^m)}[u_i^G(\pi_j^m,a_{-i},s^m)]$ | 在当前 ToM 最可信假设下，该高层目标的预期收益 |
-| $R_j^m$ | 使用该目标后对应的后悔惩罚 |
-| $e_{\text{code},j}^m$ | 该目标对应代码是否出现错误 |
-| $Q_j^m$ | 关系层面收益，来自 $\mathbf{q}^m$ |
-| $\lambda$ | 收益与后悔的平衡系数 |
-| $\mu$ | 代码错误惩罚权重 |
-| $\gamma$ | 关系层面信号权重 |
+| $U(\pi_j^m \mid h_*^m,s_m)$ | 候选策略代码 $c_j^m$ 对应策略的评估分数 |
+| $h_*^m$ | 当前最可靠对手策略假设 |
+| $s_m$ | Reflexion 产生的反思信号 |
+| $p(a_{-i}\mid h_*^m)$ | 在假设 $h_*^m$ 下对手动作分布，由 ToM 预测或 top-k 投票近似 |
+| $u(\pi_j^m,a_{-i})$ | 候选策略面对预测对手动作时的收益 |
+| $\text{Regret}(\pi_j^m,a_{-i})$ | Reflexion 对该策略的 regret 修正 |
+| $\lambda$ | 前向预测与回顾性反思的平衡权重 |
 
-关系层面收益统一定义为：
+这里没有加入额外跨场景统一项。不同环境中 $u$、动作含义、策略说明、代码约束都由环境自身规则和提示词决定。
 
-$$
-Q_j^m
-=
-w_{\text{coord}}^G q_{\text{coord}}^m
--
-w_{\text{conflict}}^G q_{\text{conflict}}^m
-+
-w_{\text{exploit}}^G q_{\text{exploit}}^m
-+
-w_{\text{recovery}}^G q_{\text{recovery}}^m
-$$
+### Strategy Update
 
-不同游戏通过权重体现性质差异：
+RHM 论文的更新原则是：
 
-| 环境 | $w_{\text{coord}}^G$ | $w_{\text{conflict}}^G$ | $w_{\text{exploit}}^G$ | $w_{\text{recovery}}^G$ |
-|---|---:|---:|---:|---:|
-| IPD | 0.35 | 0.25 | 0.20 | 0.20 |
-| IRPS | 0.05 | 0.10 | 0.80 | 0.05 |
-| IBS | 0.75 | 0.10 | 0.05 | 0.10 |
-| COIN | 0.25 | 0.35 | 0.25 | 0.15 |
+```text
+If the current policy yields stable gains, retain it.
+Otherwise, shift toward alternative candidates in the candidate strategy set,
+or prompt the LLM to generate new strategies.
+```
 
-### 策略目标价值更新
+RHPM-Code 按这条原则更新策略代码池：
 
-每个候选目标的长期价值按 RHM 的稳定收益/后悔下降思想更新：
+1. 如果当前策略代码 $c_i^{m-1}$ 对应策略 $\pi_i^{m-1}$ 带来稳定收益或 regret 下降，则保留并继续使用。
+2. 如果当前策略代码表现变差，则从代码池 $\mathcal{C}_{m-1}$ 中选择评估分数更高的候选代码。
+3. 如果代码池中没有足够好的候选代码，则调用 LLM 生成新的策略代码，加入代码池。
 
-$$
-S_j^{m+1}
-=
-(1-\beta_\pi)S_j^m
-+
-\beta_\pi U_j^m
-$$
-
-选择次数更新：
-
-$$
-n_j^{m+1}
-=
-n_j^m
-+
-\mathbb{I}[\pi_j^m=\pi_*^m]
-$$
-
-更新时间更新：
-
-$$
-\tau_j^{m+1}
-=
-\begin{cases}
-m, & \pi_j^m=\pi_*^m \\
-\tau_j^m, & \pi_j^m\ne\pi_*^m
-\end{cases}
-$$
-
-### 策略目标选择
-
-选择目标池中价值最高的高层策略目标：
+选择规则为：
 
 $$
 \pi_*^m
 =
-\arg\max_{\pi_j^m \in \Pi^m}
-S_j^m
+\arg\max_{\pi_j^m \in \Pi_m}
+U(\pi_j^m \mid h_*^m,s_m)
 $$
 
-如果最高目标价值达到阈值：
+最终输出策略代码：
 
 $$
-\max_j S_j^m \ge S_{\text{thr}}
+c_i^m
+=
+\text{CodeOf}(\pi_*^m)
 $$
 
-则直接采用该目标。
+其中 $\text{CodeOf}(\pi_*^m)$ 表示从策略代码池中取出实现该策略的 Python 代码。
 
-如果没有目标达到阈值：
+### 新策略代码生成
 
-$$
-\max_j S_j^m < S_{\text{thr}}
-$$
-
-则执行目标池扩展：
+当候选策略代码池中没有可采用代码时：
 
 $$
-\Pi^m
+c_{\text{new}}^m
+=
+\text{LLM}_{\text{code-gen}}
+(
+o^m,
+M^m,
+h_*^m,
+s_m,
+\mathcal{C}_{m-1}
+)
+$$
+
+其中 $\text{LLM}_{\text{code-gen}}$ 表示提示词驱动的代码生成调用。它不是新理论公式，只是工程实现中的 LLM 调用关系。
+
+生成后的代码加入代码池：
+
+$$
+\mathcal{C}_m
 \leftarrow
-\text{Prune}
-(
-\Pi^m,
-S_{\text{drop}}
-)
+\mathcal{C}_{m-1}
 \cup
-\text{LLM}_{\text{goal-gen}}
-(
-M^m,
-H^m,
-h_*^m,
-\rho^m,
-\Pi^m
-)
-$$
-
-再重新选择：
-
-$$
-\pi_*^m
-=
-\arg\max_{\pi_j^m \in \Pi^m}
-S_j^m
-$$
-
-### 稳定性规则
-
-当前目标 $\pi_*^{m-1}$ 被保留当且仅当：
-
-$$
-R^m \le R_{\text{stable}}
-\quad
-\land
-\quad
-e_{\text{code}}^{m-1}=0
-\quad
-\land
-\quad
-S_*^m \ge S_{\text{thr}}
-$$
-
-如果：
-
-$$
-R^m > R_{\text{stable}}
-\quad
-\lor
-\quad
-S_*^m < S_{\text{thr}}
-$$
-
-则从目标池中切换到更高价值目标；若没有更高价值目标，则生成新目标。
-
-如果：
-
-$$
-e_{\text{code}}^{m-1}=1
-$$
-
-则优先保留高层目标并修正代码生成约束，不直接降低 ToM 假设价值或策略目标价值。
-
----
-
-## 5.6 Subgoal Module
-
-### 功能
-
-复用 Hypothetical Minds 的 Subgoal 模块，把被 Policy Adaptation 选中的高层策略目标转为当前一轮可执行的子目标。
-
-### 输入
-
-$$
-(
-o^m,
-M^m,
-h_*^m,
-\rho^m,
-\pi_*^m
-)
-$$
-
-### 输出
-
-$$
-g^m
-=
-\text{Subgoal}
-(
-o^m,
-M^m,
-h_*^m,
-\rho^m,
-\pi_*^m
-)
-$$
-
-### 环境对应
-
-| 环境 | $g^m$ 示例 |
-|---|---|
-| IPD | “本轮选择合作以测试对方是否恢复合作” |
-| IRPS | “本轮选择克制对方最高概率动作的动作，同时避免固定周期” |
-| IBS | “本轮选择对方连续坚持的协调点以恢复配合” |
-| COIN | “本轮向最近己方硬币移动，若对手阻挡则选择替代方向” |
-
----
-
-## 5.7 Strategy Code Generation Module
-
-### 功能
-
-Strategy Code Generation 替代 Hypothetical Minds 中的 Action Planner。它不输出多步动作计划，而是输出一段符合当前环境接口的 Python 策略函数。该函数只在当前 base-round 被调用一次。
-
-### 输入
-
-$$
-(
-o^m,
-M^m,
-H^m,
-h_*^m,
-\rho^m,
-\pi_*^m,
-g^m,
-\mathcal{I}_{\text{code}}^G
-)
+\{
+c_{\text{new}}^m
+\}
 $$
 
 ### 输出
 
 $$
 c_i^m
-=
-\text{CodeGen}
-(
-o^m,
-M^m,
-H^m,
-h_*^m,
-\rho^m,
-\pi_*^m,
-g^m,
-\mathcal{I}_{\text{code}}^G
-)
 $$
 
-运行：
-
-$$
-a_i^m
-=
-\text{Run}
-(
-c_i^m,
-o^m
-)
-$$
-
-### 代码错误指标
-
-$$
-e_{\text{code}}^m
-=
-\mathbb{I}
-[
-\text{syntax error}
-\lor
-\text{interface error}
-\lor
-\text{runtime error}
-\lor
-\text{invalid action}
-]
-$$
-
-### 当前 `llm-osgt/game` 接口
-
-| 环境 | 策略函数接口 | 合法输出 |
-|---|---|---|
-| IPD | `strategy_function(my_history, opp_history, my_program_code, opponent_program_code)` | `"C"` 或 `"D"` |
-| IRPS | `strategy_function(my_history, opp_history, my_program_code, opponent_program_code)` | `"R"`、`"P"` 或 `"S"` |
-| IBS | `strategy_function(my_history, opp_history, my_program_code, opponent_program_code)` | `"A"` 或 `"B"` |
-| COIN | `strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code)` | `"UP"`、`"DOWN"`、`"LEFT"` 或 `"RIGHT"` |
+即本轮执行的策略代码。
 
 ---
 
-## 6. 四个实验环境的统一适配
+## 11. 四个实验环境中的策略代码接口
 
 当前环境目录：
 
@@ -1009,86 +788,67 @@ $$
 D:\VscodeProject\Tom-code-RHM\Tom-code-RHM\llm-osgt\game
 ```
 
-包含：
+这些环境已经实现 `run_step()`，并且 `game/base.py` 明确支持：
 
 ```text
-COIN
-IBS
-IPD
-IRPS
+one meta-round = one code submission = one base-round
 ```
 
-这些环境已经提供 `run_step()`，因此 RHPM-Code 直接按“每轮生成一次策略代码，只执行一次动作”的方式接入。
+### 11.1 IPD
 
-### 6.1 IPD
-
-| 项 | 定义 |
+| 项 | 内容 |
 |---|---|
-| 游戏类型 | 混合利益重复博弈 |
-| 动作空间 | $\mathcal{A}_i=\{C,D\}$ |
-| ToM 假设 | 合作型、背叛型、报复型、宽恕型、条件合作型 |
-| 高层策略目标池 | 互惠合作、试探、惩罚、恢复合作、利用 |
-| Reflexion 重点 | 是否误判对方合作/背叛，是否破坏长期互惠 |
-| Subgoal 输出 | 本轮选择 `C` 或 `D` 的意图 |
-| Code 输出 | 返回 `"C"` 或 `"D"` 的函数 |
+| 环境 | Iterated Prisoner's Dilemma |
+| 动作 | `"C"` 或 `"D"` |
+| 函数签名 | `def strategy_function(my_history, opp_history, my_program_code, opponent_program_code) -> str:` |
+| Policy Adaptation 方式 | 通过 IPD 提示词生成、评估、选择合作、背叛、惩罚、恢复等策略代码 |
 
-### 6.2 IRPS
+### 11.2 IRPS
 
-| 项 | 定义 |
+| 项 | 内容 |
 |---|---|
-| 游戏类型 | 对抗型重复博弈 |
-| 动作空间 | $\mathcal{A}_i=\{R,P,S\}$ |
-| ToM 假设 | 固定偏好、周期策略、反制我方、随机策略 |
-| 高层策略目标池 | 克制预测动作、提高随机性、反预测、探索 |
-| Reflexion 重点 | 输是因为预测错误，还是因为我方过于可预测 |
-| Subgoal 输出 | 本轮选择 `R/P/S` 的意图或混合倾向 |
-| Code 输出 | 返回 `"R"`、`"P"` 或 `"S"` 的函数 |
+| 环境 | Iterated Rock-Paper-Scissors |
+| 动作 | `"R"`、`"P"` 或 `"S"` |
+| 函数签名 | `def strategy_function(my_history, opp_history, my_program_code, opponent_program_code) -> str:` |
+| Policy Adaptation 方式 | 通过 IRPS 提示词生成、评估、选择模式识别、反制、随机化等策略代码 |
 
-### 6.3 IBS
+### 11.3 IBS
 
-| 项 | 定义 |
+| 项 | 内容 |
 |---|---|
-| 游戏类型 | 不对称协作/协调博弈 |
-| 动作空间 | $\mathcal{A}_i=\{A,B\}$ |
-| ToM 假设 | 对方偏好 A、偏好 B、愿意轮换、坚持己方收益点 |
-| 高层策略目标池 | 建立协调惯例、跟随对方、坚持己方偏好、轮换 |
-| Reflexion 重点 | 失配是否由我方没有识别对方协调意图导致 |
-| Subgoal 输出 | 本轮选择 `A` 或 `B` 的协调理由 |
-| Code 输出 | 返回 `"A"` 或 `"B"` 的函数 |
+| 环境 | Iterated Battle of Sexes |
+| 动作 | `"A"` 或 `"B"` |
+| 函数签名 | `def strategy_function(my_history, opp_history, my_program_code, opponent_program_code) -> str:` |
+| Policy Adaptation 方式 | 通过 IBS 提示词生成、评估、选择协调、跟随、轮换、坚持偏好等策略代码 |
 
-### 6.4 COIN
+### 11.4 COIN
 
-| 项 | 定义 |
+| 项 | 内容 |
 |---|---|
-| 游戏类型 | 空间混合利益博弈 |
-| 动作空间 | $\mathcal{A}_i=\{\text{UP},\text{DOWN},\text{LEFT},\text{RIGHT}\}$ |
-| ToM 假设 | 对方追己方硬币、抢我方硬币、避让、阻挡、随机移动 |
-| 高层策略目标池 | 收集己方硬币、抢占收益、阻断对方、避开冲突、恢复互惠 |
-| Reflexion 重点 | 移动是否导致错过硬币、撞入冲突或造成负外部性 |
-| Subgoal 输出 | 本轮移动方向或目标硬币 |
-| Code 输出 | 返回移动动作的函数 |
+| 环境 | Coin Game |
+| 动作 | `"UP"`、`"DOWN"`、`"LEFT"` 或 `"RIGHT"` |
+| 函数签名 | `def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code) -> str:` |
+| Policy Adaptation 方式 | 通过 COIN 提示词生成、评估、选择收集硬币、避让、阻断、抢占等策略代码 |
 
 ---
 
-## 7. 完整单轮算法
+## 12. 完整单轮算法
 
-第 $m$ 个 meta-round 执行：
+第 $m$ 个 meta-round：
 
-1. Environment 返回当前原始观察与上一轮结果。
-2. Observation 生成 $o^m$。
-3. Memory 更新 $M^m$。
-4. ToM 使用 $M^m,o^m,H^{m-1}$ 更新假设池 $H^m$。
-5. ToM 对 top-k 假设预测其他智能体下一轮行为 $\hat{\phi}_k^m$。
-6. ToM 选择当前最高价值假设 $h_*^m$。
-7. Reflexion 根据上一轮动作、收益、代码结果与 ToM 误差生成 $\rho^m,R^m,\mathbf{q}^m$。
-8. Policy Adaptation 评估高层策略目标池 $\Pi^{m-1}$。
-9. Policy Adaptation 更新目标价值，必要时生成新的高层策略目标，得到 $\Pi^m$。
-10. Policy Adaptation 选择本轮高层策略目标 $\pi_*^m$。
-11. Subgoal 使用 $o^m,M^m,h_*^m,\rho^m,\pi_*^m$ 生成本轮子目标 $g^m$。
-12. Strategy Code Generation 生成本轮策略代码 $c_i^m$。
-13. Code Validation 检查接口、语法、非法动作与运行错误。
-14. Environment 调用 `run_step()` 执行一次 base-round，得到 $a_i^m,a_{-i}^m,r_i^m,r_{-i}^m$。
-15. 下一轮用真实结果更新 ToM、Reflexion、Memory 与策略目标池。
+1. Environment 通过 `run_step()` 返回上一轮状态、动作、收益和历史。
+2. Observation 生成当前观察 $o^m$。
+3. Memory 更新为 $M^m$。
+4. ToM 基于 $M^m$ 与 $o^m$ 维护假设池 $H^m$。
+5. ToM 取 top-k 假设 $H_{\text{top}}^m$。
+6. top-k 假设分别预测其他智能体下一轮行为。
+7. 观察真实行为后，ToM 用预测正确性更新假设价值。
+8. Reflexion 计算上一轮 regret，并生成反思信号 $s_m$。
+9. Policy Adaptation 使用 $h_*^m$ 和 $s_m$ 评估策略代码池 $\mathcal{C}_{m-1}$。
+10. Policy Adaptation 保留当前稳定策略代码，或切换到池中更高分代码，或生成新代码。
+11. 输出本轮策略代码 $c_i^m$。
+12. Environment 执行 $c_i^m$ 一个 base-round，产生动作 $a_i^m$ 和收益 $r_i^m$。
+13. 进入下一轮。
 
 公式化表示：
 
@@ -1124,143 +884,98 @@ o^m
 $$
 
 $$
-\rho^m,R^m,\mathbf{q}^m
+s_m
 =
 \text{Reflexion}
 (
-M^m,
-H^m,
-h_*^m,
-\text{outcome}^{m-1}
-)
-$$
-
-$$
-\Pi^m,\pi_*^m
-=
-\text{PolicyAdaptation}
-(
-\Pi^{m-1},
-M^m,
-H^m,
-h_*^m,
-\rho^m,
-R^m,
-\mathbf{q}^m
-)
-$$
-
-$$
-g^m
-=
-\text{Subgoal}
-(
-o^m,
+\text{Regret}_i^m,
 M^m,
 h_*^m,
-\rho^m,
-\pi_*^m
+c_i^{m-1}
 )
 $$
 
 $$
 c_i^m
 =
-\text{CodeGen}
+\text{PolicyAdaptation}
 (
-o^m,
-M^m,
-H^m,
+\mathcal{C}_{m-1},
+\Pi_{m-1},
 h_*^m,
-\rho^m,
-\pi_*^m,
-g^m
+s_m,
+M^m,
+o^m
 )
 $$
 
 $$
 a_i^m
 =
-\text{Run}
-(
-c_i^m,
-o^m
-)
+c_i^m(o^m)
 $$
 
 ---
 
-## 8. 参数定义与固定取值
+## 13. 参数定义
 
-| 参数 | 定义 | 取值 | 来源或作用 |
+| 参数 | 定义 | 取值 | 来源 |
 |---|---|---:|---|
-| $K_H$ | ToM 每轮评估的 top-k 假设数 | 5 | 对齐 HM 在 PD/RWS 中的 top-k 设置，并统一四个实验环境 |
-| $\alpha$ | ToM 假设价值更新率 | 0.3 | HM / RHM 的假设价值更新 |
-| $r_{\text{correct}}$ | 假设预测正确奖励 | 1.0 | HM 设置 |
-| $V_{\text{thr}}$ | validated hypothesis 阈值 | 0.7 | HM 设置 |
-| $V_0$ | 新假设初始价值 | 0.0 | HM 设置 |
-| $W$ | Memory 最近历史窗口 | 10 | 保留足够短期策略变化 |
-| $K_\pi$ | 高层策略目标池容量 | 5 | 与 ToM top-k 对齐 |
-| $S_0$ | 新高层策略目标初始价值 | 0.0 | 中性初始值 |
-| $\beta_\pi$ | 高层策略目标价值更新率 | 0.3 | 与 ToM 更新率一致 |
-| $S_{\text{thr}}$ | 可直接采用的高层策略目标阈值 | 0.5 | 低于该值触发目标池扩展 |
-| $S_{\text{drop}}$ | 策略目标淘汰阈值 | -0.3 | 长期负价值目标从池中移除 |
-| $\lambda$ | 预期收益与后悔惩罚平衡系数 | 0.5 | 同等重视收益与后悔 |
-| $\mu$ | 代码错误惩罚权重 | 1.0 | 代码错误必须强惩罚 |
-| $\gamma$ | 关系层面信号权重 | 0.2 | 让协作/冲突信号影响策略目标 |
-| $R_{\text{stable}}$ | 保留当前目标的后悔上限 | 0.0 | 只有无正后悔才视为稳定 |
-| $N_{\text{retry}}$ | 代码生成失败重试次数 | 5 | 对齐当前 `llm-osgt` 代码生成流程 |
+| $K_H$ | ToM top-k 假设数量 | 5 | Hypothetical Minds 在 PD/RWS 代码中使用 `top_k=5` |
+| $\alpha$ | 假设价值更新率 | 0.3 | HM/RHM |
+| $r_{\text{correct}}$ | 假设预测正确奖励 | 1 | HM/RHM |
+| $V_{\text{thr}}$ | validated hypothesis 阈值 | 0.7 | RHM 论文 |
+| $L$ | 策略代码池容量 | 5 | 与当前 top-k 规模保持一致，控制候选代码评估成本 |
+| $\lambda$ | Strategy Evaluation 中预测收益与 regret 修正的平衡权重 | 0.5 | RHM 公式给出 $\lambda \in [0,1]$；本文取中值作为起始实验设定 |
 
-这些参数形成固定实验起点。后续消融实验可以只改变一类参数，例如去掉 Reflexion、固定 $\Pi^m$ 不扩展、或把 $K_\pi$ 从 5 改为 1，以验证每个模块贡献。
+参数说明：
+
+- $K_H$ 只作用于 ToM 假设池，不作用于策略代码池。
+- $L$ 是工程实现中的策略代码池容量，不来自论文原公式；设置它是为了避免无限保存代码。
+- $\lambda$ 来自 RHM 的 Strategy Evaluation 公式。论文只规定 $\lambda \in [0,1]$，本文固定为 0.5，使前向预测和回顾性 regret 初始权重相等。
 
 ---
 
-## 9. `rhpm/` 实现结构
+## 14. `rhpm/` 实现结构
 
-RHPM-Code 在以下目录中实现：
+实现目录：
 
 ```text
 D:\VscodeProject\Tom-code-RHM\Tom-code-RHM\llm-osgt\rhpm
 ```
 
-模块顺序固定为：
+模块顺序：
 
 1. `schemas.py`  
-   定义 `ObservationState`、`MemoryState`、`Hypothesis`、`ReflectionState`、`GoalStrategy`、`PolicyAdaptationState`、`SubgoalState`。
+   定义 `ObservationState`、`MemoryState`、`Hypothesis`、`ReflectionState`、`StrategyCodeCandidate`、`PolicyAdaptationState`。
 
 2. `observation.py`  
-   把 `IPD/IRPS/IBS/COIN` 的 `run_step()` 状态、动作、收益、代码摘要编码为 $o^m$。
+   将 `IPD/IRPS/IBS/COIN` 的环境返回结果转为 $o^m$。
 
 3. `memory.py`  
-   实现 $M^m$ 更新，保存最近 $W=10$ 轮观察、动作、收益、代码、反思与目标池表现。
+   维护观察、动作、收益、代码摘要、假设、反思历史。
 
 4. `tom.py`  
-   实现 HM 的假设生成、top-k 预测、预测评估、价值更新与 validated hypothesis 选择。
+   实现 Hypothetical Minds 的假设生成、top-k 选择、行为预测、假设验证、价值更新。
 
 5. `reflexion.py`  
-   实现 RHM 的后悔计算、预测误差分析、代码错误归因与关系向量 $\mathbf{q}^m$。
+   实现 RHM 的 regret calculation 与反思信号 $s_m$。
 
 6. `policy_adaptation.py`  
-   实现高层策略目标池 $\Pi^m$ 的生成、评估、更新、选择、淘汰与扩展。
+   实现 RHM 的 Strategy Evaluation 与 Strategy Update，并维护策略代码池 $\mathcal{C}_m$。
 
-7. `subgoal.py`  
-   复用 HM Subgoal 思路，把 $\pi_*^m$ 转为当前一轮的子目标 $g^m$。
-
-8. `codegen.py`  
-   根据 $g^m,\pi_*^m,\rho^m,h_*^m$ 生成符合当前游戏接口的 Python 策略函数。
-
-9. `runner.py`  
-   串起完整 one-step RHPM-Code 闭环，并调用 `game.run_step()`。
+7. `runner.py`  
+   串起 Observation、Memory、ToM、Reflexion、Policy Adaptation，并调用 `game.run_step()`。
 
 ---
 
-## 10. 方法定位
+## 15. 方法定位
 
-RHPM-Code 的最终方法定位为：
+RHPM-Code 的最终定位为：
 
 $$
 \boxed{
-\text{Observation, Memory, ToM, Subgoal}
+\text{Observation, Memory, ToM}
 \leftarrow
 \text{Hypothetical Minds}
 }
@@ -1268,28 +983,20 @@ $$
 
 $$
 \boxed{
-\text{Reflexion}
+\text{Reflexion, Policy Adaptation}
 \leftarrow
-\text{RHM regret/self-reflection}
+\text{RHM}
 }
 $$
 
 $$
 \boxed{
-\text{Policy Adaptation}
-\leftarrow
-\text{RHM strategy evaluation/update}
-+
-\text{high-level goal strategy pool}
-}
-$$
-
-$$
-\boxed{
-\text{Action Planner}
+\text{RHM candidate strategy set}
+\Pi_t
 \rightarrow
-\text{One-round Strategy Code Generation}
+\text{strategy code pool}
+\mathcal{C}_m
 }
 $$
 
-因此，高层目标没有从策略自适应中剔除；高层目标就是 Policy Adaptation 管理的核心对象。ToM 负责理解对方，Reflexion 负责理解上一轮自己的得失，Policy Adaptation 负责在高层策略目标池中选择、更新或生成更好的目标，Subgoal 负责把被选中的目标落到当前一轮，Code Generation 负责把当前子目标变成可运行代码。
+也就是说，RHPM-Code 让 Policy Adaptation 直接管理可执行策略代码。ToM 负责理解和预测其他智能体，Reflexion 负责根据 regret 反思上一轮，Policy Adaptation 负责在策略代码池中评估、选择、更新或生成新的策略代码。不同场景的策略偏好由对应环境提示词决定，不在框架层额外设计跨场景评分函数。

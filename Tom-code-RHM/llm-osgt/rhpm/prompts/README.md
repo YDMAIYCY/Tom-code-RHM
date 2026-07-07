@@ -1,17 +1,31 @@
-# RHPM 提示词目录
+# RHPM Modular Prompts
 
-提示词建议单独放在 `rhpm/prompts/`，不要和框架逻辑代码写在同一个文件里。
+This directory stores prompt templates used by RHPM-Code. Prompts are separated from framework code so that each module can be reviewed and ablated independently.
 
-推荐拆分：
+## Directory Map
 
-1. `identity.md`：RHPM 智能体身份与总体推理顺序。
-2. `game_context.md`：如何呈现游戏上下文 $\Gamma$。
-3. `observation_memory.md`：如何整理当前观察和历史记忆。
-4. `tom.md`：如何生成和更新假设池。
-5. `reflexion.md`：如何分析上一轮成功或失败原因。
-6. `policy_adaptation.md`：如何选择高层策略模式。
-7. `subgoal.md`：如何生成本轮单步子目标。
-8. `code_generation.md`：如何生成满足接口约束的一次性策略代码。
+| Directory | RHPM module | Purpose |
+|---|---|---|
+| `game_system/` | Shared per-game system context | Game rules, open-source game setting, action space, and function interface. This should be sent as the system prompt for every LLM call. |
+| `shared/` | Shared constraints | Global rules, especially the boundary that numeric calculations are done by code, not by the LLM. |
+| `tom/` | Theory of Mind | Hypothesis generation, behavior prediction, and hypothesis refinement. |
+| `reflexion/` | Reflexion | Natural-language interpretation of regret values computed by code. |
+| `policy_adaptation/` | Policy Adaptation | Strategy-pool interpretation, update decision, and game-specific strategy-code generation. |
 
-后续可以由代码按顺序拼接这些模板，形成完整 RHPM prompt。
+## Core Boundary
 
+The LLM does not calculate payoffs, regrets, hypothesis values, top-k rankings, candidate utilities, or policy scores. Python code, game environments, payoff tables, or simulation compute those values. The prompts only ask the LLM to interpret supplied computed values, generate hypotheses, refine text, decide whether new code is needed, or produce standard open-source-game Python strategy code.
+
+## Strategy Code Standard
+
+Game-specific code-generation prompts follow the existing `llm-osgt/game` templates and the program-generation protocol described in Appendix A.2 of Sistla and Kleiman-Weiner, "Evaluating LLMs in Open-Source Games":
+
+- one function named `strategy_function`;
+- exact game-specific signature;
+- legal action return only;
+- no Markdown;
+- no explanations;
+- no comments;
+- no docstrings;
+- no import statements;
+- no filesystem, network, subprocess, `exec`, `eval`, `open`, or `__import__`.
