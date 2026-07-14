@@ -15,6 +15,7 @@ import ast
 import math
 import random
 import re
+import threading
 from typing import Any, Dict, Optional
 
 
@@ -23,6 +24,32 @@ from typing import Any, Dict, Optional
 # 使用一个集中注册表可以避免各个环境模块之间复制状态，保证所有环境
 # 看到的是同一批已生成、已编译的策略函数。
 PROGRAMS: Dict[str, Dict[str, Any]] = {}
+
+# ========== 可复现实验执行 ==========
+# Python 的 random 模块是进程级共享状态。实验二允许多个条件并发生成代码，
+# 因此只在真正执行一场博弈时短暂加锁，既保留 LLM 请求并发，也避免不同
+# 方法在 COIN 初始棋盘、随机策略等位置相互改写随机流。
+MATCH_RANDOM_LOCK = threading.Lock()
+
+
+def run_match_with_seed(
+    game: "Game",
+    agent_a_label: str,
+    agent_b_label: str,
+    random_seed: Optional[int] = None,
+) -> Dict[str, Any]:
+    """使用隔离的配对随机流执行完整 base game，并恢复进程随机状态。"""
+
+    if random_seed is None:
+        return game.run_match(agent_a_label, agent_b_label)
+
+    with MATCH_RANDOM_LOCK:
+        previous_state = random.getstate()
+        random.seed(random_seed)
+        try:
+            return game.run_match(agent_a_label, agent_b_label)
+        finally:
+            random.setstate(previous_state)
 
 
 # ========== 阶段博弈基类 ==========
