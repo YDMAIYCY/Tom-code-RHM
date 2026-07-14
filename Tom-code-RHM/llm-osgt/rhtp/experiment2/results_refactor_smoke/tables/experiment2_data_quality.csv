@@ -1,0 +1,2 @@
+severity,game,check,detail
+WARNING,IPD,insufficient_seeds,seeds=1; SEM cannot be estimated

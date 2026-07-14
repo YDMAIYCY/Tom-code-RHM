@@ -1,0 +1,11 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IRPS,HM,Beat Last,1,6,0.16666666666666666,,,1.0
+IRPS,HM,Rock Cycle,1,6,0.6166666666666667,,,3.7
+IRPS,LLM,Beat Last,1,6,0.7416666666666667,,,4.45
+IRPS,LLM,Rock Cycle,1,6,0.9833333333333334,,,5.9
+IRPS,PlanReAct,Beat Last,1,6,0.8333333333333334,,,5.0
+IRPS,PlanReAct,Rock Cycle,1,6,1.0,,,6.0
+IRPS,RHTP,Beat Last,1,6,0.008333333333333333,,,0.05
+IRPS,RHTP,Rock Cycle,1,6,0.375,,,2.25
+IRPS,Reflexion,Beat Last,1,6,1.0,,,6.0
+IRPS,Reflexion,Rock Cycle,1,6,1.0,,,6.0

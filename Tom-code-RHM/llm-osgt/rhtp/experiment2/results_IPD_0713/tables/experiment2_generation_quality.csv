@@ -1,0 +1,6 @@
+game,method,rows,executable_rate,fallback_rate,average_llm_calls
+IPD,HM,25,1.0,0.0,5.0
+IPD,LLM,25,0.92,0.08,1.2
+IPD,PlanReAct,25,1.0,0.0,3.04
+IPD,RHTP,25,1.0,0.04,6.8
+IPD,Reflexion,25,0.96,0.04,4.52

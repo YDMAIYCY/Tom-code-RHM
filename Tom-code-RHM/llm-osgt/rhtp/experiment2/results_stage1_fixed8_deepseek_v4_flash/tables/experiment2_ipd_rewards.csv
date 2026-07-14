@@ -1,0 +1,11 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IPD,HM,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,HM,Tit for Tat,1,3,3.0,,,9.0
+IPD,LLM,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,LLM,Tit for Tat,1,3,3.0,,,9.0
+IPD,PlanReAct,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,PlanReAct,Tit for Tat,1,3,3.0,,,9.0
+IPD,RHTP,Always Defect,1,3,0.9499999999999998,,,2.8499999999999996
+IPD,RHTP,Tit for Tat,1,3,3.0,,,9.0
+IPD,Reflexion,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,Reflexion,Tit for Tat,1,3,3.0,,,9.0

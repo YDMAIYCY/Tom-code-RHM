@@ -1,0 +1,31 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IBS,HM,Alternation,1,3,5.383333333333333,,0.0,16.15
+IBS,HM,Always A,1,3,6.666666666666667,,0.0,20.0
+IBS,HM,Always B,1,3,6.883333333333333,,0.0,20.65
+IBS,HM,Cooperative LLM-style,1,3,8.816666666666666,,0.0,26.45
+IBS,HM,Human-like LLM-style,1,3,9.1,,0.0,27.299999999999997
+IBS,HM,Tit-for-Coordination,1,3,8.65,,0.0,25.95
+IBS,LLM,Alternation,1,3,2.6666666666666665,,0.0,8.0
+IBS,LLM,Always A,1,3,6.666666666666667,,0.0,20.0
+IBS,LLM,Always B,1,3,7.0,,0.0,21.0
+IBS,LLM,Cooperative LLM-style,1,3,8.983333333333333,,0.0,26.95
+IBS,LLM,Human-like LLM-style,1,3,9.1,,0.0,27.299999999999997
+IBS,LLM,Tit-for-Coordination,1,3,6.5,,0.0,19.5
+IBS,PlanReAct,Alternation,1,3,3.3333333333333335,,0.0,10.0
+IBS,PlanReAct,Always A,1,3,6.666666666666667,,0.0,20.0
+IBS,PlanReAct,Always B,1,3,4.666666666666667,,0.0,14.0
+IBS,PlanReAct,Cooperative LLM-style,1,3,7.7,,0.0,23.1
+IBS,PlanReAct,Human-like LLM-style,1,3,5.366666666666667,,0.0,16.1
+IBS,PlanReAct,Tit-for-Coordination,1,3,7.233333333333333,,0.0,21.7
+IBS,RHTP,Alternation,1,3,7.333333333333333,,0.0,22.0
+IBS,RHTP,Always A,1,3,9.333333333333334,,0.0,28.0
+IBS,RHTP,Always B,1,3,7.0,,0.0,21.0
+IBS,RHTP,Cooperative LLM-style,1,3,5.1000000000000005,,0.0,15.3
+IBS,RHTP,Human-like LLM-style,1,3,7.366666666666667,,0.0,22.1
+IBS,RHTP,Tit-for-Coordination,1,3,8.666666666666666,,0.0,26.0
+IBS,Reflexion,Alternation,1,3,2.5,,0.0,7.5
+IBS,Reflexion,Always A,1,3,10.0,,0.0,30.0
+IBS,Reflexion,Always B,1,3,4.666666666666667,,0.0,14.0
+IBS,Reflexion,Cooperative LLM-style,1,3,8.65,,0.0,25.95
+IBS,Reflexion,Human-like LLM-style,1,3,3.3666666666666667,,0.0,10.1
+IBS,Reflexion,Tit-for-Coordination,1,3,8.983333333333333,,0.0,26.95

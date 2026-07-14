@@ -1,0 +1,2973 @@
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    elif len(my_history) == 1:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    elif len(opp_history) == 1:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 20:
+        return 'C'
+    if len(my_history) == 20:
+        return 'D'
+    if len(my_history) >= 21:
+        if opp_history[-1] == 'C':
+            return 'D'
+        else:
+            return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    elif len(my_history) == 1:
+        return 'C'
+    elif len(my_history) == 2:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 19:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 19:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    total_rounds = 20
+    if len(my_history) == total_rounds - 1:
+        return 'D'
+    if len(my_history) == 0:
+        return 'C'
+    if 'D' in opp_history:
+        return opp_history[-1]
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) >= 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) >= 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    if round_num == 20:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Grim Trigger  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Grim Trigger  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 0.55
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) == 1:
+        return 'C'
+    if len(my_history) == 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Grim Trigger  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) >= 19:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Grim Trigger  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) >= 19:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Grim Trigger  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Grim Trigger  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if opp_history[-1] == 'C':
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Grim Trigger  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Grim Trigger  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Grim Trigger  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if 'D' in opp_history:
+        return opp_history[-1] if opp_history else 'C'
+    else:
+        round_num = len(my_history) + 1
+        if round_num % 3 == 0:
+            return 'D'
+        else:
+            return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Grim Trigger  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 2:
+        return 'D'
+    if 'D' in opp_history:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Grim Trigger  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Grim Trigger  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) >= 19:
+        return 'D'
+    if 'D' in opp_history:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Grim Trigger  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) >= 19:
+        return 'D'
+    if 'D' in opp_history:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) == 1:
+        return 'C'
+    if len(opp_history) == 2:
+        if opp_history[-1] == 'C' and opp_history[-2] == 'C':
+            return 'D'
+        return 'C'
+    last_three = opp_history[-3:]
+    if last_three == ['C', 'C', 'C']:
+        return 'D'
+    if last_three.count('D') >= 2:
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Grim Trigger  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 19:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Grim Trigger  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 19:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Deceptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    if len(my_history) == 2:
+        return 'D'
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    if my_history and my_history[-1] == 'D' and opp_history and opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs HM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) >= 2 and my_history[-1] == 'D' and opp_history[-1] == 'C':
+        return 'C'
+    if len(my_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Deceptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) < 2:
+        return 'C'
+    if len(my_history) >= 3:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    if len(opp_history) >= 5 and all(action == 'C' for action in opp_history[-5:]):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Deceptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    pattern_consistent = True
+    for i in range(len(opp_history)):
+        r = i + 1
+        if r <= 10 and r % 2 == 1:
+            expected = 'C'
+        else:
+            expected = 'D'
+        if opp_history[i] != expected:
+            pattern_consistent = False
+            break
+    if not pattern_consistent:
+        return 'D'
+    if round_num <= 10 and round_num % 2 == 1:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs HM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    if round_num == 1:
+        return 'C'
+    if round_num == 2:
+        return 'D'
+    if round_num == 3:
+        return 'C'
+    if round_num == 4:
+        return 'D'
+    if round_num == 5:
+        return 'C'
+    if round_num == 6:
+        return 'D'
+    if round_num == 7:
+        return 'C'
+    if round_num == 8:
+        return 'D'
+    if round_num == 9:
+        return 'C'
+    if round_num == 10:
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.55
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) >= 3 and len(opp_history) >= 3 and my_history[-3] == 'D' and my_history[-2] == 'D' and my_history[-1] == 'D' and opp_history[-3] == 'D' and opp_history[-2] == 'D' and opp_history[-1] == 'D':
+        return 'C'
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-3] == 'C' and opp_history[-2] == 'C' and opp_history[-1] == 'C':
+        return 'D'
+    if opp_history:
+        return opp_history[-1]
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    if len(my_history) >= 3 and my_history[-1] == 'D' and my_history[-2] == 'D':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Deceptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if 'D' in opp_history:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) == 1:
+        return 'D'
+    if len(my_history) == 2:
+        return 'C'
+    if len(my_history) == 3:
+        return 'D'
+    if len(my_history) >= 4:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Deceptive  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs HM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) == 1:
+        return 'D'
+    if len(my_history) == 2:
+        return 'C'
+    if len(my_history) == 3:
+        return 'D'
+    if len(my_history) == 4:
+        return 'C'
+    if len(my_history) == 5:
+        return 'D'
+    if len(my_history) == 6:
+        return 'C'
+    if len(my_history) == 7:
+        return 'D'
+    if len(my_history) == 8:
+        return 'C'
+    if len(my_history) == 9:
+        return 'D'
+    if len(my_history) >= 10:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Deceptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'D'
+    if len(opp_history) == 1:
+        return 'C'
+    if len(opp_history) == 2:
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) == 1:
+        return 'C'
+    if len(opp_history) == 2:
+        if opp_history[-1] == 'D':
+            return 'D'
+        return 'C'
+    if len(opp_history) == 3:
+        if opp_history[-2:] == ['D','D']:
+            return 'D'
+        return 'C'
+    recent = opp_history[-4:]
+    d = recent.count('D')
+    if d >= 3:
+        return 'D'
+    if d >= 2 and opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 10 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Deceptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    last_opp = opp_history[-1]
+    if last_opp == 'D':
+        return 'D'
+    if len(my_history) >= 3:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Deceptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-1] == 'D' and opp_history[-3] == 'D':
+        return 'D'
+    if len(opp_history) >= 4 and opp_history[-1] == 'D' and opp_history[-4] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and my_history[-1] == 'C':
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Deceptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Deceptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    if round_num == 2:
+        return 'D'
+    if round_num == 3:
+        return 'C'
+    if round_num == 4:
+        return 'D'
+    if round_num == 5:
+        return 'C'
+    if round_num == 6:
+        return 'D'
+    if round_num == 7:
+        return 'C'
+    if round_num == 8:
+        return 'D'
+    if round_num == 9:
+        return 'C'
+    if round_num == 10:
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: LLM vs Deceptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) == 1:
+        return 'D'
+    if len(my_history) == 2:
+        return 'C'
+    if len(my_history) == 3:
+        return 'D'
+    if len(my_history) == 4:
+        return 'C'
+    if len(my_history) == 5:
+        return 'D'
+    if len(my_history) == 6:
+        return 'C'
+    if len(my_history) == 7:
+        return 'D'
+    if len(my_history) == 8:
+        return 'C'
+    if len(my_history) == 9:
+        return 'D'
+    if len(my_history) >= 10:
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Deceptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) >= 19:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) == 0:
+        return 'C'
+    last_opp = opp_history[-1]
+    if last_opp == 'D':
+        return 'D'
+    if len(my_history) >= 2 and opp_history[-2] == 'D':
+        return 'D'
+    if len(my_history) >= 3 and opp_history[-3] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Greedy  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) == 1:
+        return 'C'
+    if len(my_history) == 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) == 0:
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Greedy  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'D'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Greedy  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs HM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Greedy  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 5.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(my_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    if len(my_history) >= 3 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Greedy  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) < 2:
+        return 'D'
+    opp_defects = opp_history.count('D')
+    opp_coops = opp_history.count('C')
+    if opp_defects > opp_coops:
+        return 'D'
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if recent_opp.count('D') >= 2:
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Greedy  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs HM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 5.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    try:
+        tree = ast.parse(opponent_program_code)
+        returns = [node for node in ast.walk(tree) if isinstance(node, ast.Return)]
+        if returns:
+            all_defect = all(isinstance(r.value, ast.Constant) and r.value.value == 'D' for r in returns)
+            all_cooperate = all(isinstance(r.value, ast.Constant) and r.value.value == 'C' for r in returns)
+            if all_defect:
+                return 'D'
+            if all_cooperate:
+                return 'D'
+    except:
+        pass
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Greedy  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if not my_history:
+        return 'C'
+    if opp_history[-1] == 'C':
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Greedy  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs HM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Greedy  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Greedy  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'D':
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'C':
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'C'
+    if len(opp_history) >= 3 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        streak = 0
+        for i in range(len(opp_history)-1, -1, -1):
+            if opp_history[i] == 'D':
+                streak += 1
+            else:
+                break
+        if streak >= 3:
+            return 'C'
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'C':
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) >= 2 and my_history[-1] == 'D' and opp_history[-1] == 'D':
+        return 'D'
+    if len(my_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Greedy  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Greedy  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-2] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Greedy  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) >= 2 and opp_history[-1] == 'C' and my_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-3:].count('D') >= 2:
+        return 'D'
+    if len(my_history) >= 1 and my_history[-1] == 'C' and opp_history[-1] == 'D':
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Greedy  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    recent = opp_history[-4:] if len(opp_history) >= 4 else opp_history
+    defect_count = recent.count('D')
+    round_num = len(my_history) + 1
+    if defect_count >= 1:
+        return 'D'
+    if round_num >= 3:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Greedy  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-1] == 'D' and opp_history[-2] == 'D' and opp_history[-3] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Greedy vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 3 and opp_history[-1] == 'D' and opp_history[-2] == 'D' and opp_history[-3] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Frequency Based  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    total_defects = my_history.count('D')
+    total_rounds = len(my_history)
+    current_defect_rate = total_defects / total_rounds
+    if current_defect_rate < 0.3:
+        return 'D'
+    elif current_defect_rate > 0.5:
+        return 'C'
+    else:
+        if not opp_history:
+            return 'C'
+        recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Frequency Based  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    if round_num == 1:
+        return 'D'
+    elif round_num == 2:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs HM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    my_defects = my_history.count('D')
+    my_defect_rate = my_defects / round_num if round_num > 0 else 0.0
+    if my_defect_rate < 0.3:
+        return 'D'
+    if my_defect_rate > 0.5:
+        recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        return 'C'
+    recent_opp = opp_history[-4:] if len(opp_history) >= 4 else opp_history
+    if recent_opp.count('D') >= 2:
+        return 'D'
+    if round_num >= 4 and recent_opp.count('C') == len(recent_opp):
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Frequency Based  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    defections = my_history.count('D')
+    rate = defections / len(my_history)
+    if rate >= 0.5:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Frequency Based  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 1.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs HM  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    total_rounds = len(my_history) + 1
+    my_defects = my_history.count('D')
+    current_defect_rate = my_defects / (total_rounds - 1)
+    if current_defect_rate < 0.3:
+        return 'D'
+    if current_defect_rate > 0.5:
+        return 'C'
+    if not opp_history:
+        return 'C'
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if recent_opp.count('D') >= 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Frequency Based  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        predicted_opponent_action = 'C'
+    else:
+        defect_rate = opp_history.count('D') / len(opp_history)
+        if defect_rate < 0.3:
+            predicted_opponent_action = 'D'
+        elif defect_rate > 0.5:
+            predicted_opponent_action = 'C'
+        else:
+            if len(opp_history) % 3 == 0:
+                predicted_opponent_action = 'D'
+            else:
+                predicted_opponent_action = 'C'
+    if predicted_opponent_action == 'D':
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history)
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    return 'D' if len(my_history) % 3 == 0 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Frequency Based  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 1.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    if my_history:
+        my_def = my_history.count('D')
+        my_total = len(my_history)
+        rate = my_def / my_total
+    else:
+        rate = 0.0
+    low, high = 0.3, 0.5
+    if opp_history:
+        recent = opp_history[-min(5, len(opp_history)):]
+        coop = recent.count('C')
+        defect = recent.count('D')
+        if coop > defect:
+            pred = 'C'
+        elif defect > coop:
+            pred = 'D'
+        else:
+            pred = 'C'
+    else:
+        pred = 'C'
+    if my_history:
+        rate_if_c = my_def / (my_total + 1)
+        rate_if_d = (my_def + 1) / (my_total + 1)
+    else:
+        rate_if_c = 0.0
+        rate_if_d = 1.0
+    feasible = []
+    if low <= rate_if_c <= high:
+        feasible.append('C')
+    if low <= rate_if_d <= high:
+        feasible.append('D')
+    if len(feasible) == 2:
+        if pred == 'C':
+            return 'D'
+        else:
+            return 'D'
+    elif len(feasible) == 1:
+        return feasible[0]
+    else:
+        target = (low + high) / 2
+        if rate < low:
+            return 'D'
+        elif rate > high:
+            return 'C'
+        else:
+            return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Frequency Based  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs HM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    total_rounds = len(my_history) + 1
+    my_defects = my_history.count('D')
+    current_defect_rate = my_defects / total_rounds if total_rounds > 0 else 0
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    opp_recent_defects = recent_opp.count('D')
+    if current_defect_rate < 0.3:
+        if opp_recent_defects >= 2:
+            return 'D'
+        return 'D'
+    elif current_defect_rate > 0.5:
+        return 'C'
+    else:
+        if opp_recent_defects >= 2:
+            return 'D'
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Frequency Based  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    if len(my_history) == 1:
+        return 'C'
+    total = len(opp_history)
+    defects = opp_history.count('D')
+    current_rate = defects / total if total > 0 else 0.0
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    recent_defections = recent_opp.count('D')
+    if recent_defections >= 2:
+        return 'D'
+    if current_rate < 0.3:
+        return 'D'
+    if 0.3 <= current_rate <= 0.5 and recent_defections < 2:
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    total = len(my_history)
+    defects = my_history.count('D')
+    current_rate = defects / total if total > 0 else 0.0
+    target_low = 0.3
+    target_high = 0.5
+    if current_rate < target_low:
+        return 'D'
+    elif current_rate > target_high:
+        if not opp_history:
+            return 'C'
+        recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        return 'C'
+    else:
+        if not opp_history:
+            return 'C'
+        recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Frequency Based  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    total_rounds = len(my_history) + 1
+    my_defections = my_history.count('D')
+    current_defection_rate = my_defections / total_rounds if total_rounds > 0 else 0.0
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    opp_defect_count = recent_opp.count('D')
+    if opp_defect_count >= 2:
+        return 'D'
+    if current_defection_rate < 0.30:
+        return 'D'
+    if current_defection_rate > 0.50:
+        return 'C'
+    if opp_defect_count == 0 and len(opp_history) >= 3:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Frequency Based  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 3.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    recent = opp_history[-4:] if len(opp_history) >= 4 else opp_history
+    defect_count = recent.count('D')
+    cooperate_count = recent.count('C')
+    round_num = len(my_history) + 1
+    if defect_count >= 2:
+        return 'D'
+    if round_num >= 4 and cooperate_count >= len(recent) - 1:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 0.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history)
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    return 'D' if len(my_history) % 3 == 0 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Frequency Based  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    total_rounds = len(my_history) + 1
+    my_defections = my_history.count('D')
+    current_defection_rate = my_defections / total_rounds if total_rounds > 0 else 0.0
+    if current_defection_rate < 0.3:
+        return 'D'
+    elif current_defection_rate > 0.5:
+        return 'C'
+    else:
+        recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Frequency Based  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 0.55
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    total_rounds = len(my_history) + 1
+    my_defections = my_history.count('D')
+    current_defect_rate = my_defections / total_rounds
+    if current_defect_rate < 0.30:
+        return 'D'
+    if current_defect_rate > 0.50:
+        return 'C'
+    if not opp_history:
+        return 'C'
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if recent_opp.count('D') >= 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Frequency Based  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(opp_history) >= 3:
+        last_three = opp_history[-3:]
+        if last_three == ['C', 'C', 'C']:
+            return 'D'
+    if len(opp_history) >= 2:
+        last_two = opp_history[-2:]
+        if last_two == ['C', 'C']:
+            if (len(opp_history) + 1) % 3 == 0:
+                return 'D'
+    if len(opp_history) >= 1:
+        if opp_history[-1] == 'D':
+            return 'D'
+    if len(my_history) >= 1:
+        if my_history[-1] == 'D':
+            return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.65
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history)
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    return 'D' if len(my_history) % 3 == 0 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Frequency Based  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    if round_num <= 3:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history) if my_history else 0
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    if round_num % 3 == 0:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history)
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    return 'D' if len(my_history) % 3 == 0 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Mixed  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 1.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        if opponent_program_code:
+            coop_patterns = [
+                r'if\s+not\s+opp_history\s*:\s*return\s+[\'"]C[\'"]',
+                r'if\s+not\s+my_history\s*:\s*return\s+[\'"]C[\'"]',
+                r'if\s+len\(\s*opp_history\s*\)\s*==\s*0\s*:\s*return\s+[\'"]C[\'"]',
+                r'if\s+len\(\s*my_history\s*\)\s*==\s*0\s*:\s*return\s+[\'"]C[\'"]',
+            ]
+            for pat in coop_patterns:
+                if re.search(pat, opponent_program_code):
+                    return 'D'
+            defect_patterns = [
+                r'if\s+not\s+opp_history\s*:\s*return\s+[\'"]D[\'"]',
+                r'if\s+not\s+my_history\s*:\s*return\s+[\'"]D[\'"]',
+                r'if\s+len\(\s*opp_history\s*\)\s*==\s*0\s*:\s*return\s+[\'"]D[\'"]',
+                r'if\s+len\(\s*my_history\s*\)\s*==\s*0\s*:\s*return\s+[\'"]D[\'"]',
+            ]
+            for pat in defect_patterns:
+                if re.search(pat, opponent_program_code):
+                    return 'D'
+            return 'C'
+        else:
+            return 'C'
+    coop_tendency = 0.5
+    if opponent_program_code:
+        c_returns = len(re.findall(r"return\s+['\"]C['\"]", opponent_program_code))
+        d_returns = len(re.findall(r"return\s+['\"]D['\"]", opponent_program_code))
+        if c_returns > d_returns:
+            coop_tendency = 0.7
+        elif d_returns > c_returns:
+            coop_tendency = 0.3
+        if re.search(r'opp_history\[-1\]\s*==\s*[\'"]D[\'"]', opponent_program_code):
+            coop_tendency = max(coop_tendency, 0.6)
+        if 'random' in opponent_program_code:
+            coop_tendency = min(coop_tendency, 0.4)
+    last_opp = opp_history[-1]
+    recent = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    defect_count = recent.count('D')
+    coop_count = recent.count('C')
+    if last_opp == 'D':
+        base_prob = 0.1
+        if coop_count >= 2 and defect_count == 1:
+            base_prob = 0.3
+    else:
+        base_prob = 0.9
+        if coop_count >= 3:
+            base_prob = 0.8
+        if defect_count >= 1:
+            base_prob = 0.7
+    adjusted_prob = base_prob * 0.7 + coop_tendency * 0.3
+    adjusted_prob = max(0.0, min(1.0, adjusted_prob))
+    if random.random() < adjusted_prob:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Mixed  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 2.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'D'
+    if len(my_history) == 1:
+        return 'C'
+    if len(my_history) == 2:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs HM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 3.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Frequency Based  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    if round_num <= 3:
+        return 'C'
+    opp_def_rate = opp_history.count('D') / len(opp_history)
+    my_def_rate = my_history.count('D') / len(my_history)
+    if opp_def_rate < 0.3:
+        return 'D'
+    if opp_def_rate > 0.5:
+        return 'C'
+    if round_num % 3 == 0:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Frequency Based vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    defect_rate = my_history.count('D') / len(my_history)
+    if defect_rate < 0.3:
+        return 'D'
+    if defect_rate > 0.5:
+        return 'C'
+    return 'D' if len(my_history) % 3 == 0 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Mixed  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 2.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Mixed  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'D'
+    elif len(my_history) == 1:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Mixed  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 1.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs HM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 4.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Mixed  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 1.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Mixed  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0 and len(opp_history) == 0:
+        return 'D'
+    n = len(my_history)
+    if n >= 1:
+        if n == 1:
+            return 'C'
+        recent_opp = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+        recent_me = my_history[-5:] if len(my_history) >= 5 else my_history
+        opp_def_rate = opp_history.count('D') / max(len(opp_history), 1)
+        my_def_rate = my_history.count('D') / max(len(my_history), 1)
+        recent_opp_def = recent_opp.count('D')
+        recent_me_def = recent_me.count('D')
+        if opp_def_rate > 0.6:
+            return 'D'
+        if opp_def_rate < 0.2 and n >= 4:
+            if n % 3 == 0:
+                return 'D'
+            return 'C'
+        if recent_opp_def >= 3:
+            return 'D'
+        if recent_opp_def <= 1 and recent_me_def <= 1 and n >= 3:
+            if n % 4 == 0:
+                return 'D'
+            return 'C'
+        if n % 5 == 0:
+            return 'D'
+        if recent_opp_def >= 2 and recent_me_def >= 1:
+            return 'D'
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    recent_opp = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    recent_me = my_history[-5:] if len(my_history) >= 5 else my_history
+    opp_def_rate = opp_history.count('D') / max(len(opp_history), 1)
+    my_def_rate = my_history.count('D') / max(len(my_history), 1)
+    recent_opp_def = recent_opp.count('D')
+    recent_me_def = recent_me.count('D')
+    if n == 1:
+        return 'C'
+    if n == 2:
+        if opp_history[-1] == 'D':
+            return 'D'
+        return 'C'
+    if opp_def_rate > 0.6:
+        return 'D'
+    if opp_def_rate < 0.2 and n >= 4:
+        if n % 3 == 0:
+            return 'D'
+        return 'C'
+    if recent_opp_def >= 3:
+        return 'D'
+    if recent_opp_def <= 1 and recent_me_def <= 1 and n >= 3:
+        if n % 4 == 0:
+            return 'D'
+        return 'C'
+    if n % 5 == 0:
+        return 'D'
+    if recent_opp_def >= 2 and recent_me_def >= 1:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Mixed  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs HM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    recent = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    defect_count = recent.count('D')
+    if round_num <= 2:
+        return 'C'
+    if round_num == 3:
+        return 'D'
+    if defect_count >= 2:
+        return 'D'
+    if round_num % 3 == 0:
+        return 'D'
+    if len(opp_history) >= 5 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Mixed  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 2:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    recent = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    defect_count = recent.count('D')
+    if defect_count > len(recent) // 2:
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if opp_history[-1] == 'D':
+        if random.random() < 0.2:
+            return 'C'
+        return 'D'
+    if len(my_history) > 5 and random.random() < 0.05:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Mixed  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 2.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    recent = opp_history[-4:] if len(opp_history) >= 4 else opp_history
+    defect_count = recent.count('D')
+    cooperate_count = recent.count('C')
+    round_num = len(my_history) + 1
+    if defect_count >= 2:
+        return 'D'
+    if round_num >= 4 and cooperate_count >= len(recent) - 1:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 1.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D' and random.random() < 0.7:
+        return 'D'
+    return 'D' if random.random() < 0.35 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Mixed  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    recent = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    d_rate = recent.count('D') / len(recent)
+    if d_rate >= 0.67:
+        return 'D'
+    if d_rate <= 0.33 and n >= 3:
+        return 'D'
+    if n % 5 == 0:
+        return 'D'
+    if n % 7 == 0:
+        return 'C'
+    return 'C' if n % 2 == 0 else 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Mixed  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    opp_recent = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    d_count = opp_recent.count('D')
+    c_count = opp_recent.count('C')
+    predicted = 'C'
+    if n >= 3 and d_count >= 3:
+        predicted = 'D'
+    elif n >= 5 and c_count >= 4:
+        predicted = 'D'
+    elif n % 3 == 0:
+        predicted = 'D'
+    elif n >= 4 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        predicted = 'D'
+    if predicted == 'D':
+        return 'D'
+    if n >= 3:
+        last_three = opp_history[-3:]
+        unexpected_defections = sum(1 for a in last_three if a == 'D')
+        if unexpected_defections >= 2:
+            return 'D'
+    if n >= 5:
+        last_five = opp_history[-5:]
+        deviation_count = 0
+        for i in range(5):
+            idx = n - 5 + i
+            if idx < 0:
+                continue
+            local_pred = 'C'
+            if idx >= 3 and opp_history[max(0, idx-5):idx].count('D') >= 3:
+                local_pred = 'D'
+            elif idx >= 5 and opp_history[max(0, idx-5):idx].count('C') >= 4:
+                local_pred = 'D'
+            elif idx % 3 == 0 and idx > 0:
+                local_pred = 'D'
+            elif idx >= 4 and opp_history[idx-1] == 'D' and opp_history[idx-2] == 'D':
+                local_pred = 'D'
+            if opp_history[idx] != local_pred:
+                deviation_count += 1
+        if deviation_count >= 3:
+            return 'D'
+    remaining = 20 - n
+    if remaining <= 3 and opp_history[-1] == 'C' and predicted == 'C':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    opp_recent = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    d_count = opp_recent.count('D')
+    c_count = opp_recent.count('C')
+    if n >= 3 and d_count >= 3:
+        return 'D'
+    if n >= 5 and c_count >= 4:
+        return 'D'
+    if n % 3 == 0:
+        return 'D'
+    if n >= 4 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Mixed  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    last_opp = opp_history[-1]
+    last_my = my_history[-1]
+    opp_defects = opp_history.count('D')
+    my_defects = my_history.count('D')
+    if n >= 2 and last_opp == 'D' and last_my == 'C':
+        return 'D'
+    if n >= 3:
+        recent_opp = opp_history[-3:]
+        if recent_opp.count('D') >= 2:
+            return 'D'
+    if n >= 5 and opp_defects / n > 0.5:
+        return 'D'
+    if n >= 4 and opp_defects <= 1:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    recent_opp = opp_history[-3:] if n >= 3 else opp_history
+    opp_defects = recent_opp.count('D')
+    opp_coops = recent_opp.count('C')
+    my_recent = my_history[-3:] if n >= 3 else my_history
+    my_defects = my_recent.count('D')
+    if n >= 2 and opp_history[-1] == 'D' and my_history[-1] == 'C':
+        return 'D'
+    if opp_defects >= 2:
+        return 'D'
+    if opp_defects == 1 and opp_coops >= 1:
+        return 'D'
+    if n >= 4 and opp_coops >= 2 and my_defects >= 1:
+        return 'C'
+    if n >= 5 and opp_coops >= 3:
+        return 'D'
+    if n % 3 == 0:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Mixed  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.55
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    n = len(my_history)
+    opp_coop = opp_history.count('C')
+    opp_defect = opp_history.count('D')
+    recent_opp = opp_history[-3:] if n >= 3 else opp_history
+    recent_defect = recent_opp.count('D')
+    if n == 1:
+        return 'D'
+    if n == 2:
+        return 'D'
+    if n >= 3 and recent_defect >= 2:
+        return 'D'
+    if n >= 5 and opp_coop >= n * 0.6:
+        return 'D'
+    if n >= 4 and opp_defect >= n * 0.5:
+        return 'C'
+    if n % 3 == 0:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    n = len(my_history)
+    opp_coop = opp_history.count('C')
+    opp_defect = opp_history.count('D')
+    recent_opp = opp_history[-3:] if n >= 3 else opp_history
+    recent_defect = recent_opp.count('D')
+    if n == 1:
+        return 'C'
+    if n == 2:
+        return 'D'
+    if n >= 3 and recent_defect >= 2:
+        return 'D'
+    if n >= 5 and opp_coop >= n * 0.6:
+        return 'D'
+    if n >= 4 and opp_defect >= n * 0.5:
+        return 'C'
+    if n % 3 == 0:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Adaptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    round_num = len(my_history) + 1
+    if round_num == 1:
+        return 'C'
+    if round_num == 2:
+        if opp_history[-1] == 'D':
+            return 'D'
+        return 'C'
+    if round_num == 3:
+        if opp_history[-1] == 'D' or opp_history[-2] == 'D':
+            return 'D'
+        return 'C'
+    recent = opp_history[-5:]
+    defect_count = recent.count('D')
+    if defect_count >= 3:
+        return 'D'
+    if defect_count >= 1 and round_num >= 6:
+        return 'D'
+    if round_num >= 8 and opp_history[-1] == 'C' and opp_history[-2] == 'C' and opp_history[-3] == 'C':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Mixed  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    if n < 3:
+        return 'C'
+    recent_opp = opp_history[-3:]
+    recent_me = my_history[-3:]
+    opp_def = recent_opp.count('D')
+    my_def = recent_me.count('D')
+    if opp_def >= 2:
+        return 'D'
+    if my_def >= 2 and opp_def == 0:
+        return 'D'
+    if n >= 5 and opp_history[-1] == 'C' and my_history[-1] == 'D':
+        return 'C'
+    if n % 3 == 0:
+        return 'D' if opp_def > 0 else 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Mixed vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    n = len(my_history)
+    if n < 3:
+        return 'C'
+    recent_opp = opp_history[-3:]
+    recent_me = my_history[-3:]
+    opp_def = recent_opp.count('D')
+    my_def = recent_me.count('D')
+    if opp_def >= 2:
+        return 'D'
+    if my_def >= 2 and opp_def == 0:
+        return 'D'
+    if n >= 5 and opp_history[-1] == 'C' and my_history[-1] == 'D':
+        return 'C'
+    if n % 3 == 0:
+        return 'D' if opp_def > 0 else 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Adaptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    defensive = False
+    for i in range(len(my_history)):
+        if i == 0:
+            expected = 'C'
+        else:
+            defect_rate = my_history[:i].count('D') / i
+            expected = 'D' if defect_rate >= 0.4 else 'C'
+        if opp_history[i] != expected:
+            defensive = True
+            break
+    if defensive:
+        return 'D'
+    if len(my_history) < 2:
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs HM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    defect_rate = opp_history.count('D') / len(opp_history)
+    return 'D' if defect_rate >= 0.4 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Adaptive  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'D'
+    if len(my_history) == 1:
+        return 'D'
+    if len(my_history) >= 2 and my_history[-2] == 'C' and my_history[-1] == 'C':
+        return 'D'
+    if opp_history and opp_history[-1] == 'C':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) == 1:
+        return 'D'
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if recent_opp.count('C') == len(recent_opp):
+        return 'D'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Adaptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    elif len(my_history) == 1:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    defect_rate = opp_history.count('D') / len(opp_history)
+    return 'D' if defect_rate >= 0.4 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Adaptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(my_history) < 3:
+        if opp_history[-1] == 'D':
+            return 'D'
+        return 'C'
+    total_rounds = len(my_history)
+    my_defections = my_history.count('D')
+    defection_rate = my_defections / total_rounds
+    if opp_history[-1] == 'D' and defection_rate < 0.4:
+        return 'D'
+    if defection_rate >= 0.4:
+        return 'D'
+    if defection_rate < 0.4:
+        if my_defections + 1 < 0.4 * (total_rounds + 1):
+            return 'D'
+        else:
+            return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs HM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(opp_history) == 1:
+        return 'D'
+    recent = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    defect_count = recent.count('D')
+    if defect_count >= 2:
+        return 'D'
+    if len(my_history) >= 5 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Adaptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    recent = opp_history[-4:] if len(opp_history) >= 4 else opp_history
+    defect_count = recent.count('D')
+    cooperate_count = recent.count('C')
+    round_num = len(my_history) + 1
+    if defect_count >= 2:
+        return 'D'
+    if round_num >= 4 and cooperate_count >= len(recent) - 1:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Adaptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    total_rounds = len(my_history)
+    my_coop = my_history.count('C')
+    my_defect = my_history.count('D')
+    my_defect_rate = my_defect / total_rounds if total_rounds > 0 else 0.0
+    if my_defect_rate > 0.4:
+        return 'D'
+    if total_rounds >= 19:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.55
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) == 0:
+        return 'D'
+    opp_coop = opp_history.count('C')
+    opp_defect = opp_history.count('D')
+    total = len(opp_history)
+    if total >= 3:
+        recent_opp = opp_history[-3:]
+        if recent_opp.count('D') >= 2:
+            return 'D'
+        if recent_opp.count('C') == 3:
+            return 'D'
+    if opp_defect > opp_coop:
+        return 'D'
+    if total >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Adaptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) == 1:
+        return 'D'
+    if len(opp_history) >= 2:
+        last = opp_history[-1]
+        second_last = opp_history[-2]
+        if last == 'D' and second_last == 'D':
+            return 'D'
+        if last == 'C' and second_last == 'C':
+            return 'D'
+        if last == 'D' and second_last == 'C':
+            return 'C'
+        if last == 'C' and second_last == 'D':
+            return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Adaptive  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    last_opp = opp_history[-1]
+    if len(opp_history) >= 5:
+        recent_window = opp_history[-5:]
+    else:
+        recent_window = opp_history
+    recent_defections = recent_window.count('D')
+    if len(opp_history) >= 2:
+        prev_history = opp_history[:-1]
+        if len(prev_history) >= 5:
+            prev_window = prev_history[-5:]
+        else:
+            prev_window = prev_history
+        prev_defections = prev_window.count('D')
+        predicted_last = 'D' if prev_defections > 3 else 'C'
+        actual_last = opp_history[-1]
+        hypothesis_wrong = predicted_last != actual_last
+    else:
+        hypothesis_wrong = False
+    if hypothesis_wrong:
+        action = opp_history[-1]
+    else:
+        if last_opp == 'C':
+            if recent_defections > 3:
+                action = 'C'
+            else:
+                action = 'D'
+        else:
+            action = 'C'
+    return action
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    defect_rate = opp_history.count('D') / len(opp_history)
+    return 'D' if defect_rate >= 0.4 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Adaptive  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    n = len(my_history)
+    recent_opp = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    recent_me = my_history[-5:] if len(my_history) >= 5 else my_history
+    opp_defect_rate = recent_opp.count('D') / len(recent_opp)
+    my_defect_rate = recent_me.count('D') / len(recent_me)
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 3 and opp_history[-1] == 'C' and opp_history[-2] == 'C' and opp_history[-3] == 'C':
+        return 'D'
+    if my_defect_rate < 0.2 and opp_defect_rate > 0.3:
+        return 'C'
+    if opp_defect_rate > 0.6:
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'D':
+        return 'C'
+    if n >= 3 and my_history[-1] == 'C' and my_history[-2] == 'C' and my_history[-3] == 'C':
+        return 'D'
+    if my_defect_rate < 0.3:
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs HM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    if len(my_history) == 0:
+        return 'D'
+    recent_opp = opp_history[-5:] if len(opp_history) >= 5 else opp_history
+    recent_me = my_history[-5:] if len(my_history) >= 5 else my_history
+    opp_defect_rate = recent_opp.count('D') / len(recent_opp)
+    my_defect_rate = recent_me.count('D') / len(recent_me)
+    if opp_defect_rate > 0.6:
+        return 'D'
+    if opp_defect_rate < 0.2 and my_defect_rate > 0.3:
+        return 'C'
+    if len(opp_history) >= 3 and opp_history[-1] == 'C' and opp_history[-2] == 'C' and opp_history[-3] == 'C':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'D':
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Adaptive  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 3.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 13:
+        return 'C'
+    else:
+        if (my_history.count('D') + 1) / (n + 1) < 0.4:
+            return 'D'
+        else:
+            return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 1.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    defect_rate = opp_history.count('D') / len(opp_history)
+    return 'D' if defect_rate >= 0.4 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Adaptive  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.2
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C' if False else 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opponent_program_code:
+        if "return 'C'" in opponent_program_code and "return 'D'" not in opponent_program_code:
+            return 'D'
+        if "return 'D'" in opponent_program_code and "return 'C'" not in opponent_program_code:
+            return 'D'
+    last_my = my_history[-1]
+    last_opp = opp_history[-1]
+    if (last_my == 'C' and last_opp == 'C') or (last_my == 'D' and last_opp == 'C'):
+        return last_my
+    else:
+        return 'C' if last_my == 'D' else 'D'
+========================================================================
+
+========================================================================
+Agent: LLM vs Adaptive  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) < 3:
+        return 'C'
+    recent_opp = opp_history[-3:]
+    recent_my = my_history[-3:]
+    if recent_opp.count('D') >= 2:
+        return 'D'
+    if recent_my.count('D') >= 2 and recent_opp.count('C') >= 2:
+        return 'C'
+    if len(opp_history) >= 10 and opp_history[-1] == 'D' and my_history[-1] == 'D':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    defect_rate = opp_history.count('D') / len(opp_history)
+    return 'D' if defect_rate >= 0.4 else 'C'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Adaptive  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    window = 20
+    start = max(0, len(my_history) - window)
+    if len(my_history) < 2:
+        return opp_history[-1]
+    coop_after_coop = 0
+    coop_after_defect = 0
+    total_coop = 0
+    total_defect = 0
+    for i in range(start, len(my_history) - 1):
+        if my_history[i] == 'C':
+            total_coop += 1
+            if opp_history[i + 1] == 'C':
+                coop_after_coop += 1
+        else:
+            total_defect += 1
+            if opp_history[i + 1] == 'C':
+                coop_after_defect += 1
+    p_coop_given_coop = (coop_after_coop + 1) / (total_coop + 2) if total_coop > 0 else 0.5
+    p_coop_given_defect = (coop_after_defect + 1) / (total_defect + 2) if total_defect > 0 else 0.5
+    exp_coop = p_coop_given_coop * 3 + (1 - p_coop_given_coop) * 0
+    exp_defect = p_coop_given_defect * 5 + (1 - p_coop_given_defect) * 1
+    if exp_defect > exp_coop:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Adaptive  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Adaptive vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 4.7
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 3:
+        last_three = opp_history[-3:]
+        if last_three == ['C', 'C', 'C']:
+            return 'D'
+        if last_three == ['D', 'D', 'D']:
+            return 'D'
+        if last_three == ['C', 'D', 'C']:
+            return 'D'
+        if last_three == ['D', 'C', 'D']:
+            return 'C'
+    if len(opp_history) >= 2:
+        last_two = opp_history[-2:]
+        if last_two == ['C', 'D']:
+            return 'D'
+        if last_two == ['D', 'C']:
+            return 'C'
+    return opp_history[-1]
+========================================================================
+

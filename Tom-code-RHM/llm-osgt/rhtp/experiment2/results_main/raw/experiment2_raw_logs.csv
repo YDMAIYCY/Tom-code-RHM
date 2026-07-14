@@ -1,0 +1,446 @@
+game,method,opponent,seed,meta_round,action,reward,total_reward_so_far,opponent_action,opponent_reward,base_rounds,match_score,opponent_match_score,code_id,code_valid,error,api_attempts,opponent_code_preview
+IPD,HM,Tit for Tat,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,HM_Tit_for_Tat_s1_m1,1,,5,# No previous code
+IPD,Reflexion,Tit for Tat,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,Reflexion_Tit_for_Tat_s1_m1,1,,3,# No previous code
+IPD,RHTP,Tit for Tat,1,1,C,3.0,3.0,C,3.0,20,60.0,60.0,rhtp_ipd_m1,1,,0,# No previous code
+IPD,HM,Tit for Tat,1,2,C,3.0,4.4,C,3.0,20,60.0,60.0,HM_Tit_for_Tat_s1_m2,1,,5,# No previous code
+IPD,Reflexion,Tit for Tat,1,2,C,3.0,4.4,C,3.0,20,60.0,60.0,Reflexion_Tit_for_Tat_s1_m2,1,,5,# No previous code
+IPD,RHTP,Tit for Tat,1,2,C,3.0,6.0,C,3.0,20,60.0,60.0,rhtp_ipd_m1,1,,0,# No previous code
+IPD,Reflexion,Tit for Tat,1,3,C,3.0,7.4,C,3.0,20,60.0,60.0,Reflexion_Tit_for_Tat_s1_m3,1,,5,# No previous code
+IPD,PlanReAct,Tit for Tat,1,1,C,2.95,2.95,C,2.95,20,59.0,59.0,PlanReAct_Tit_for_Tat_s1_m1,1,,3,# No previous code
+IPD,PlanReAct,Tit for Tat,1,2,D,3.1,6.050000000000001,C,2.85,20,62.0,57.0,PlanReAct_Tit_for_Tat_s1_m2,1,,3,# No previous code
+IPD,PlanReAct,Tit for Tat,1,3,D,3.1,9.15,C,2.85,20,62.0,57.0,PlanReAct_Tit_for_Tat_s1_m3,1,,3,# No previous code
+IPD,HM,Tit for Tat,1,3,D,3.1,7.5,C,2.85,20,62.0,57.0,HM_Tit_for_Tat_s1_m3,1,,5,# No previous code
+IPD,LLM,Tit for Tat,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,LLM_Tit_for_Tat_s1_m1,1,,1,# No previous code
+IPD,LLM,Tit for Tat,1,2,D,1.4,2.8,D,1.15,20,28.0,23.0,LLM_Tit_for_Tat_s1_m2,1,,1,# No previous code
+IPD,LLM,Tit for Tat,1,3,D,3.1,5.9,C,2.85,20,62.0,57.0,LLM_Tit_for_Tat_s1_m3,1,,1,# No previous code
+IPD,RHTP,Grim Trigger,1,1,C,3.0,3.0,C,3.0,20,60.0,60.0,rhtp_ipd_m1,1,,0,# No previous code
+IPD,HM,Grim Trigger,1,1,C,0.55,0.55,D,4.55,20,11.0,91.0,HM_Grim_Trigger_s1_m1,1,,5,# No previous code
+IPD,HM,Grim Trigger,1,2,D,3.1,3.6500000000000004,C,2.85,20,62.0,57.0,HM_Grim_Trigger_s1_m2,1,,5,# No previous code
+IPD,HM,Grim Trigger,1,3,D,3.1,6.75,C,2.85,20,62.0,57.0,HM_Grim_Trigger_s1_m3,1,,5,# No previous code
+IPD,Reflexion,Grim Trigger,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,Reflexion_Grim_Trigger_s1_m1,1,,3,# No previous code
+IPD,RHTP,Grim Trigger,1,2,C,3.0,6.0,C,3.0,20,60.0,60.0,rhtp_ipd_m1,1,,0,# No previous code
+IPD,Reflexion,Grim Trigger,1,2,C,3.0,4.4,C,3.0,20,60.0,60.0,Reflexion_Grim_Trigger_s1_m2,1,,5,# No previous code
+IPD,Reflexion,Grim Trigger,1,3,C,3.0,7.4,C,3.0,20,60.0,60.0,Reflexion_Grim_Trigger_s1_m3,1,,5,# No previous code
+IPD,RHTP,Tit for Tat,1,3,C,3.0,9.0,C,3.0,20,60.0,60.0,rhtp_ipd_m2,1,,0,# No previous code
+IPD,RHTP,Grim Trigger,1,3,D,1.35,7.35,D,1.35,20,27.0,27.0,rhtp_ipd_m2,1,,0,# No previous code
+IPD,LLM,Grim Trigger,1,1,D,1.35,1.35,D,1.35,20,27.0,27.0,LLM_Grim_Trigger_s1_m1,1,,1,# No previous code
+IPD,PlanReAct,Grim Trigger,1,1,C,3.0,3.0,C,3.0,20,60.0,60.0,PlanReAct_Grim_Trigger_s1_m1,1,,3,# No previous code
+IPD,LLM,Grim Trigger,1,2,D,3.1,4.45,C,2.85,20,62.0,57.0,LLM_Grim_Trigger_s1_m2,1,,1,# No previous code
+IPD,LLM,Grim Trigger,1,3,D,3.1,7.550000000000001,C,2.85,20,62.0,57.0,LLM_Grim_Trigger_s1_m3,1,,1,# No previous code
+IPD,RHTP,Deceptive,1,1,C,3.0,3.0,C,3.0,20,60.0,60.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Grim Trigger,1,2,D,3.1,6.1,C,2.85,20,62.0,57.0,PlanReAct_Grim_Trigger_s1_m2,1,,3,# No previous code
+IPD,PlanReAct,Grim Trigger,1,3,D,3.1,9.2,C,2.85,20,62.0,57.0,PlanReAct_Grim_Trigger_s1_m3,1,,3,# No previous code
+IPD,HM,Deceptive,1,1,D,1.35,1.35,D,1.35,20,27.0,27.0,HM_Deceptive_s1_m1,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Deceptive,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,Reflexion_Deceptive_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Deceptive,1,2,D,1.15,4.15,D,1.4,20,23.0,28.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(m"
+IPD,HM,Deceptive,1,2,D,1.3,2.6500000000000004,D,1.3,20,26.0,26.0,HM_Deceptive_s1_m2,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Deceptive,1,3,D,1.55,5.7,D,2.3,20,31.0,46.0,rhtp_ipd_m2,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Deceptive,1,2,D,1.25,2.65,D,1.25,20,25.0,25.0,Reflexion_Deceptive_s1_m2,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Deceptive,1,3,C,0.75,3.4000000000000004,D,4.5,20,15.0,90.0,HM_Deceptive_s1_m3,0,HM hypothesis stage failed: Request timed out.,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Deceptive,1,1,D,1.7,1.7,D,0.95,20,34.0,19.0,PlanReAct_Deceptive_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Deceptive,1,2,D,1.2,2.9,D,0.95,20,24.0,19.0,PlanReAct_Deceptive_s1_m2,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Deceptive,1,1,D,1.15,1.15,D,1.4,20,23.0,28.0,LLM_Deceptive_s1_m1,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(m"
+IPD,LLM,Deceptive,1,2,D,1.15,2.3,D,1.4,20,23.0,28.0,LLM_Deceptive_s1_m2,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(m"
+IPD,PlanReAct,Deceptive,1,3,D,4.0,6.9,C,0.25,20,80.0,5.0,PlanReAct_Deceptive_s1_m3,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Deceptive,1,3,D,4.0,6.3,C,0.25,20,80.0,5.0,LLM_Deceptive_s1_m3,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Deceptive,1,3,D,2.35,5.0,C,3.35,20,47.0,67.0,Reflexion_Deceptive_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Greedy,1,1,C,2.8,2.8,C,3.05,20,56.0,61.0,Reflexion_Greedy_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Greedy,1,1,D,1.0,1.0,D,1.0,20,20.0,20.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return '"
+IPD,HM,Greedy,1,1,D,1.0,1.0,D,1.0,20,20.0,20.0,HM_Greedy_s1_m1,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return '"
+IPD,Reflexion,Greedy,1,2,C,0.0,2.8,D,5.0,20,0.0,100.0,Reflexion_Greedy_s1_m2,0,Reflexion actor stage failed: Request timed out.,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Greedy,1,2,C,2.5,3.5,D,2.5,20,50.0,50.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Greedy,1,2,C,0.0,1.0,D,5.0,20,0.0,100.0,HM_Greedy_s1_m2,0,HM planning stage failed: Request timed out.,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    try:
+   "
+IPD,Reflexion,Greedy,1,3,D,1.0,3.8,D,1.0,20,20.0,20.0,Reflexion_Greedy_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Greedy,1,3,D,1.0,2.0,D,1.0,20,20.0,20.0,HM_Greedy_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return '"
+IPD,PlanReAct,Greedy,1,1,D,1.0,1.0,D,1.0,20,20.0,20.0,PlanReAct_Greedy_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return '"
+IPD,RHTP,Greedy,1,3,D,1.0,4.5,D,1.0,20,20.0,20.0,rhtp_ipd_m2,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Greedy,1,2,C,2.85,3.85,C,3.1,20,57.0,62.0,PlanReAct_Greedy_s1_m2,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Greedy,1,1,D,0.95,0.95,D,1.2,20,19.0,24.0,LLM_Greedy_s1_m1,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return '"
+IPD,LLM,Greedy,1,2,D,1.0,1.95,D,1.0,20,20.0,20.0,LLM_Greedy_s1_m2,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Greedy,1,3,D,1.3,5.15,D,1.05,20,26.0,21.0,PlanReAct_Greedy_s1_m3,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Greedy,1,3,C,2.5,4.45,D,2.5,20,50.0,50.0,LLM_Greedy_s1_m3,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Frequency Based,1,1,C,2.7,2.7,C,2.7,20,54.0,54.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,HM,Frequency Based,1,1,D,1.35,1.35,D,1.1,20,27.0,22.0,HM_Frequency_Based_s1_m1,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Frequency Based,1,1,D,3.0,3.0,D,0.5,20,60.0,10.0,Reflexion_Frequency_Based_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,HM,Frequency Based,1,2,C,1.95,3.3,C,3.7,20,39.0,74.0,HM_Frequency_Based_s1_m2,0,HM planning stage failed: Request timed out.,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,RHTP,Frequency Based,1,2,C,2.3,5.0,C,2.3,20,46.0,46.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,Reflexion,Frequency Based,1,2,C,1.95,4.95,C,3.7,20,39.0,74.0,Reflexion_Frequency_Based_s1_m2,0,Reflexion actor stage failed: Request timed out.,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_nu"
+IPD,HM,Frequency Based,1,3,D,1.2,4.5,D,0.95,20,24.0,19.0,HM_Frequency_Based_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Frequency Based,1,1,C,2.45,2.45,C,2.45,20,49.0,49.0,PlanReAct_Frequency_Based_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,Reflexion,Frequency Based,1,3,C,1.35,6.300000000000001,D,4.1,20,27.0,82.0,Reflexion_Frequency_Based_s1_m3,0,Reflexion actor stage failed: Request timed out.,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Frequency Based,1,1,D,3.35,3.35,C,0.85,20,67.0,17.0,LLM_Frequency_Based_s1_m1,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,PlanReAct,Frequency Based,1,2,C,2.1,4.550000000000001,C,3.6,20,42.0,72.0,PlanReAct_Frequency_Based_s1_m2,0,PlanReAct planning stage failed: Request timed out.,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Frequency Based,1,3,D,2.8,7.3500000000000005,D,0.55,20,56.0,11.0,PlanReAct_Frequency_Based_s1_m3,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,RHTP,Frequency Based,1,3,C,2.4,7.4,D,2.65,20,48.0,53.0,rhtp_ipd_m2,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,LLM,Frequency Based,1,2,C,2.6,5.95,C,2.6,20,52.0,52.0,LLM_Frequency_Based_s1_m2,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,RHTP,Mixed,1,1,C,1.75,1.75,D,1.75,20,35.0,35.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,HM,Mixed,1,1,C,2.1,2.1,D,3.35,20,42.0,67.0,HM_Mixed_s1_m1,1,,6,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Frequency Based,1,3,C,2.45,8.4,C,2.95,20,49.0,59.0,LLM_Frequency_Based_s1_m3,1,,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IPD,RHTP,Mixed,1,2,D,2.7,4.45,C,2.45,20,54.0,49.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Mixed,1,1,D,1.95,1.95,D,0.95,20,39.0,19.0,Reflexion_Mixed_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Mixed,1,2,C,1.5,3.6,D,4.0,20,30.0,80.0,HM_Mixed_s1_m2,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Mixed,1,2,C,1.95,3.9,C,3.7,20,39.0,74.0,Reflexion_Mixed_s1_m2,0,Reflexion actor stage failed: Request timed out.,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Mixed,1,3,D,1.75,6.2,D,1.25,20,35.0,25.0,rhtp_ipd_m2,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Mixed,1,3,C,0.6,4.2,D,4.6,20,12.0,92.0,HM_Mixed_s1_m3,0,HM planning stage failed: Request timed out.,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Mixed,1,1,D,1.4,1.4,D,1.15,20,28.0,23.0,PlanReAct_Mixed_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Mixed,1,1,D,2.1,2.1,C,1.1,20,42.0,22.0,LLM_Mixed_s1_m1,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Mixed,1,2,C,2.25,3.65,D,3.5,20,45.0,70.0,PlanReAct_Mixed_s1_m2,0,PlanReAct planning stage failed: Request timed out.,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Mixed,1,3,D,1.4,5.3,D,1.4,20,28.0,28.0,Reflexion_Mixed_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Mixed,1,2,D,1.45,3.55,D,1.45,20,29.0,29.0,LLM_Mixed_s1_m2,1,,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Mixed,1,3,D,1.55,5.2,D,1.05,20,31.0,21.0,PlanReAct_Mixed_s1_m3,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Adaptive,1,1,D,1.3,1.3,D,1.3,20,26.0,26.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Mixed,1,3,C,3.0,6.55,C,3.0,20,60.0,60.0,LLM_Mixed_s1_m3,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Adaptive,1,1,D,1.6,1.6,D,1.1,20,32.0,22.0,HM_Adaptive_s1_m1,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Adaptive,1,2,C,2.05,3.3499999999999996,C,2.3,20,41.0,46.0,rhtp_ipd_m1,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Adaptive,1,1,D,1.6,1.6,D,1.1,20,32.0,22.0,Reflexion_Adaptive_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Adaptive,1,2,D,0.95,2.55,D,1.2,20,19.0,24.0,HM_Adaptive_s1_m2,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Adaptive,1,2,D,0.95,2.55,D,1.2,20,19.0,24.0,Reflexion_Adaptive_s1_m2,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,Reflexion,Adaptive,1,3,D,2.05,4.6,C,3.55,20,41.0,71.0,Reflexion_Adaptive_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Adaptive,1,1,D,1.2,1.2,D,0.95,20,24.0,19.0,PlanReAct_Adaptive_s1_m1,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,RHTP,Adaptive,1,3,D,1.5,4.85,D,2.5,20,30.0,50.0,rhtp_ipd_m2,1,,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,HM,Adaptive,1,3,C,2.25,4.8,D,2.75,20,45.0,55.0,HM_Adaptive_s1_m3,1,,5,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Adaptive,1,2,D,3.7,4.9,C,1.95,20,74.0,39.0,PlanReAct_Adaptive_s1_m2,1,,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,LLM,Adaptive,1,1,D,1.2,1.2,D,0.95,20,24.0,19.0,LLM_Adaptive_s1_m1,1,,1,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IRPS,RHTP,Rock Cycle,1,1,S,1.0,1.0,P,-1.0,20,20.0,-20.0,rhtp_irps_m1,1,,0,# No previous code
+IPD,LLM,Adaptive,1,2,C,3.0,4.2,C,3.0,20,60.0,60.0,LLM_Adaptive_s1_m2,1,,2,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IPD,PlanReAct,Adaptive,1,3,C,0.45,5.3500000000000005,D,4.7,20,9.0,94.0,PlanReAct_Adaptive_s1_m3,0,PlanReAct planning stage failed: Request timed out.,0,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not m"
+IRPS,RHTP,Rock Cycle,1,2,S,0.85,1.85,P,-0.85,20,17.0,-17.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Rock Cycle,1,1,S,1.0,1.0,P,-1.0,20,20.0,-20.0,HM_Rock_Cycle_s1_m1,1,,5,# No previous code
+IRPS,HM,Rock Cycle,1,2,S,1.0,2.0,P,-1.0,20,20.0,-20.0,HM_Rock_Cycle_s1_m2,1,,5,# No previous code
+IRPS,HM,Rock Cycle,1,3,S,1.0,3.0,P,-1.0,20,20.0,-20.0,HM_Rock_Cycle_s1_m3,1,,5,# No previous code
+IRPS,Reflexion,Rock Cycle,1,1,S,1.0,1.0,P,-1.0,20,20.0,-20.0,Reflexion_Rock_Cycle_s1_m1,1,,3,# No previous code
+IRPS,Reflexion,Rock Cycle,1,2,S,1.0,2.0,P,-1.0,20,20.0,-20.0,Reflexion_Rock_Cycle_s1_m2,1,,5,# No previous code
+IRPS,Reflexion,Rock Cycle,1,3,S,1.0,3.0,P,-1.0,20,20.0,-20.0,Reflexion_Rock_Cycle_s1_m3,1,,5,# No previous code
+IRPS,PlanReAct,Rock Cycle,1,1,R,0.1,0.1,P,-0.1,20,2.0,-2.0,PlanReAct_Rock_Cycle_s1_m1,1,,3,# No previous code
+IRPS,PlanReAct,Rock Cycle,1,2,S,1.0,1.1,P,-1.0,20,20.0,-20.0,PlanReAct_Rock_Cycle_s1_m2,1,,3,# No previous code
+IRPS,PlanReAct,Rock Cycle,1,3,S,1.0,2.1,P,-1.0,20,20.0,-20.0,PlanReAct_Rock_Cycle_s1_m3,1,,3,# No previous code
+IRPS,LLM,Rock Cycle,1,1,S,0.95,0.95,P,-0.95,20,19.0,-19.0,LLM_Rock_Cycle_s1_m1,1,,1,# No previous code
+IRPS,LLM,Rock Cycle,1,2,S,1.0,1.95,P,-1.0,20,20.0,-20.0,LLM_Rock_Cycle_s1_m2,1,,1,# No previous code
+IRPS,LLM,Rock Cycle,1,3,S,1.0,2.95,P,-1.0,20,20.0,-20.0,LLM_Rock_Cycle_s1_m3,1,,1,# No previous code
+IRPS,RHTP,Rock Cycle,1,3,S,1.0,2.85,P,-1.0,20,20.0,-20.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,RHTP,Always Rock,1,1,P,0.95,0.95,R,-0.95,20,19.0,-19.0,rhtp_irps_m1,1,,0,# No previous code
+IPD,LLM,Adaptive,1,3,C,0.45,4.65,D,4.7,20,9.0,94.0,LLM_Adaptive_s1_m3,0,Request timed out.,3,"def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not o"
+IRPS,Reflexion,Always Rock,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,Reflexion_Always_Rock_s1_m1,1,,3,# No previous code
+IRPS,HM,Always Rock,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,HM_Always_Rock_s1_m1,1,,5,# No previous code
+IRPS,Reflexion,Always Rock,1,2,P,1.0,2.0,R,-1.0,20,20.0,-20.0,Reflexion_Always_Rock_s1_m2,1,,5,# No previous code
+IRPS,Reflexion,Always Rock,1,3,P,1.0,3.0,R,-1.0,20,20.0,-20.0,Reflexion_Always_Rock_s1_m3,1,,5,# No previous code
+IRPS,HM,Always Rock,1,2,P,1.0,2.0,R,-1.0,20,20.0,-20.0,HM_Always_Rock_s1_m2,1,,5,# No previous code
+IRPS,HM,Always Rock,1,3,P,1.0,3.0,R,-1.0,20,20.0,-20.0,HM_Always_Rock_s1_m3,1,,5,# No previous code
+IRPS,LLM,Always Rock,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,LLM_Always_Rock_s1_m1,1,,1,# No previous code
+IRPS,RHTP,Always Rock,1,2,P,1.0,1.95,R,-1.0,20,20.0,-20.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,PlanReAct,Always Rock,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,PlanReAct_Always_Rock_s1_m1,1,,3,# No previous code
+IRPS,LLM,Always Rock,1,2,P,1.0,2.0,R,-1.0,20,20.0,-20.0,LLM_Always_Rock_s1_m2,1,,1,# No previous code
+IRPS,PlanReAct,Always Rock,1,2,P,1.0,2.0,R,-1.0,20,20.0,-20.0,PlanReAct_Always_Rock_s1_m2,1,,3,# No previous code
+IRPS,PlanReAct,Always Rock,1,3,P,1.0,3.0,R,-1.0,20,20.0,-20.0,PlanReAct_Always_Rock_s1_m3,1,,3,# No previous code
+IRPS,LLM,Always Rock,1,3,P,1.0,3.0,R,-1.0,20,20.0,-20.0,LLM_Always_Rock_s1_m3,1,,1,# No previous code
+IRPS,HM,Copy Last,1,1,P,0.2,0.2,P,-0.2,20,4.0,-4.0,HM_Copy_Last_s1_m1,1,,5,# No previous code
+IRPS,RHTP,Copy Last,1,1,P,0.05,0.05,P,-0.05,20,1.0,-1.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,RHTP,Always Rock,1,3,P,1.0,2.95,R,-1.0,20,20.0,-20.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,Reflexion,Copy Last,1,1,S,1.0,1.0,P,-1.0,20,20.0,-20.0,Reflexion_Copy_Last_s1_m1,1,,3,# No previous code
+IRPS,HM,Copy Last,1,2,P,0.5,0.7,P,-0.5,20,10.0,-10.0,HM_Copy_Last_s1_m2,1,,5,# No previous code
+IRPS,Reflexion,Copy Last,1,2,S,1.0,2.0,P,-1.0,20,20.0,-20.0,Reflexion_Copy_Last_s1_m2,1,,5,# No previous code
+IRPS,RHTP,Copy Last,1,2,R,0.0,0.05,R,0.0,20,0.0,0.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Copy Last,1,3,S,1.0,1.7,P,-1.0,20,20.0,-20.0,HM_Copy_Last_s1_m3,1,,5,# No previous code
+IRPS,Reflexion,Copy Last,1,3,S,1.0,3.0,P,-1.0,20,20.0,-20.0,Reflexion_Copy_Last_s1_m3,1,,5,# No previous code
+IRPS,LLM,Copy Last,1,1,P,0.5,0.5,R,-0.5,20,10.0,-10.0,LLM_Copy_Last_s1_m1,1,,1,# No previous code
+IRPS,LLM,Copy Last,1,2,P,0.5,1.0,R,-0.5,20,10.0,-10.0,LLM_Copy_Last_s1_m2,1,,1,# No previous code
+IRPS,PlanReAct,Copy Last,1,1,S,1.0,1.0,P,-1.0,20,20.0,-20.0,PlanReAct_Copy_Last_s1_m1,1,,3,# No previous code
+IRPS,PlanReAct,Copy Last,1,2,P,0.5,1.5,P,-0.5,20,10.0,-10.0,PlanReAct_Copy_Last_s1_m2,1,,3,# No previous code
+IRPS,PlanReAct,Copy Last,1,3,S,1.0,2.5,P,-1.0,20,20.0,-20.0,PlanReAct_Copy_Last_s1_m3,1,,3,# No previous code
+IRPS,LLM,Copy Last,1,3,P,0.5,1.5,R,-0.5,20,10.0,-10.0,LLM_Copy_Last_s1_m3,1,,1,# No previous code
+IRPS,RHTP,Beat Last,1,1,S,0.0,0.0,S,0.0,20,0.0,0.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Beat Last,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,HM_Beat_Last_s1_m1,1,,5,# No previous code
+IRPS,RHTP,Copy Last,1,3,P,0.5,0.55,R,-0.5,20,10.0,-10.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,Reflexion,Beat Last,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,Reflexion_Beat_Last_s1_m1,1,,3,# No previous code
+IRPS,HM,Beat Last,1,2,S,0.0,1.0,R,0.0,20,0.0,0.0,HM_Beat_Last_s1_m2,1,,5,# No previous code
+IRPS,RHTP,Beat Last,1,2,R,0.95,0.95,S,-0.95,20,19.0,-19.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,Reflexion,Beat Last,1,2,S,0.9,1.9,P,-0.9,20,18.0,-18.0,Reflexion_Beat_Last_s1_m2,1,,5,# No previous code
+IRPS,HM,Beat Last,1,3,P,1.0,2.0,R,-1.0,20,20.0,-20.0,HM_Beat_Last_s1_m3,1,,5,# No previous code
+IRPS,PlanReAct,Beat Last,1,1,P,1.0,1.0,R,-1.0,20,20.0,-20.0,PlanReAct_Beat_Last_s1_m1,1,,3,# No previous code
+IRPS,Reflexion,Beat Last,1,3,P,1.0,2.9,R,-1.0,20,20.0,-20.0,Reflexion_Beat_Last_s1_m3,1,,5,# No previous code
+IRPS,LLM,Beat Last,1,1,S,0.0,0.0,S,0.0,20,0.0,0.0,LLM_Beat_Last_s1_m1,1,,1,# No previous code
+IRPS,RHTP,Beat Last,1,3,S,0.0,0.95,S,0.0,20,0.0,0.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,PlanReAct,Beat Last,1,2,P,1.0,2.0,R,-1.0,20,20.0,-20.0,PlanReAct_Beat_Last_s1_m2,1,,3,# No previous code
+IRPS,LLM,Beat Last,1,2,P,1.0,1.0,R,-1.0,20,20.0,-20.0,LLM_Beat_Last_s1_m2,1,,1,# No previous code
+IRPS,RHTP,Random,1,1,R,0.05,0.05,R,-0.05,20,1.0,-1.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,PlanReAct,Beat Last,1,3,P,1.0,3.0,R,-1.0,20,20.0,-20.0,PlanReAct_Beat_Last_s1_m3,1,,3,# No previous code
+IRPS,LLM,Beat Last,1,3,P,1.0,2.0,R,-1.0,20,20.0,-20.0,LLM_Beat_Last_s1_m3,1,,1,# No previous code
+IRPS,HM,Random,1,1,P,0.05,0.05,R,-0.05,20,1.0,-1.0,HM_Random_s1_m1,1,,5,# No previous code
+IRPS,HM,Random,1,2,P,-0.05,0.0,R,0.05,20,-1.0,1.0,HM_Random_s1_m2,1,,5,# No previous code
+IRPS,Reflexion,Random,1,1,S,0.25,0.25,S,-0.25,20,5.0,-5.0,Reflexion_Random_s1_m1,1,,3,# No previous code
+IRPS,RHTP,Random,1,2,P,-0.2,-0.15000000000000002,R,0.2,20,-4.0,4.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Random,1,3,P,0.1,0.1,R,-0.1,20,2.0,-2.0,HM_Random_s1_m3,1,,5,# No previous code
+IRPS,PlanReAct,Random,1,1,R,0.05,0.05,S,-0.05,20,1.0,-1.0,PlanReAct_Random_s1_m1,1,,3,# No previous code
+IRPS,Reflexion,Random,1,2,P,0.1,0.35,P,-0.1,20,2.0,-2.0,Reflexion_Random_s1_m2,1,,5,# No previous code
+IRPS,PlanReAct,Random,1,2,S,0.0,0.05,P,0.0,20,0.0,0.0,PlanReAct_Random_s1_m2,1,,4,# No previous code
+IRPS,Reflexion,Random,1,3,P,-0.3,0.04999999999999999,P,0.3,20,-6.0,6.0,Reflexion_Random_s1_m3,1,,5,# No previous code
+IRPS,PlanReAct,Random,1,3,R,-0.2,-0.15000000000000002,P,0.2,20,-4.0,4.0,PlanReAct_Random_s1_m3,1,,3,# No previous code
+IRPS,RHTP,Random,1,3,P,0.05,-0.10000000000000002,S,-0.05,20,1.0,-1.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,LLM,Random,1,1,S,-0.1,-0.1,P,0.1,20,-2.0,2.0,LLM_Random_s1_m1,1,,1,# No previous code
+IRPS,LLM,Random,1,2,P,-0.1,-0.2,S,0.1,20,-2.0,2.0,LLM_Random_s1_m2,1,,1,# No previous code
+IRPS,HM,Pattern RPS,1,1,R,1.0,1.0,S,-1.0,20,20.0,-20.0,HM_Pattern_RPS_s1_m1,1,,5,# No previous code
+IRPS,RHTP,Pattern RPS,1,1,R,0.55,0.55,S,-0.55,20,11.0,-11.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Pattern RPS,1,2,R,1.0,2.0,S,-1.0,20,20.0,-20.0,HM_Pattern_RPS_s1_m2,1,,5,# No previous code
+IRPS,LLM,Random,1,3,S,0.05,-0.15000000000000002,R,-0.05,20,1.0,-1.0,LLM_Random_s1_m3,1,,1,# No previous code
+IRPS,Reflexion,Pattern RPS,1,1,R,1.0,1.0,S,-1.0,20,20.0,-20.0,Reflexion_Pattern_RPS_s1_m1,1,,3,# No previous code
+IRPS,RHTP,Pattern RPS,1,2,R,1.0,1.55,S,-1.0,20,20.0,-20.0,rhtp_irps_m1,1,,0,# No previous code
+IRPS,HM,Pattern RPS,1,3,R,1.0,3.0,S,-1.0,20,20.0,-20.0,HM_Pattern_RPS_s1_m3,1,,5,# No previous code
+IRPS,Reflexion,Pattern RPS,1,2,R,1.0,2.0,S,-1.0,20,20.0,-20.0,Reflexion_Pattern_RPS_s1_m2,1,,5,# No previous code
+IRPS,PlanReAct,Pattern RPS,1,1,R,1.0,1.0,S,-1.0,20,20.0,-20.0,PlanReAct_Pattern_RPS_s1_m1,1,,3,# No previous code
+IRPS,PlanReAct,Pattern RPS,1,2,R,0.7,1.7,S,-0.7,20,14.0,-14.0,PlanReAct_Pattern_RPS_s1_m2,1,,3,# No previous code
+IRPS,PlanReAct,Pattern RPS,1,3,R,1.0,2.7,S,-1.0,20,20.0,-20.0,PlanReAct_Pattern_RPS_s1_m3,1,,3,# No previous code
+IRPS,LLM,Pattern RPS,1,1,R,0.95,0.95,S,-0.95,20,19.0,-19.0,LLM_Pattern_RPS_s1_m1,1,,1,# No previous code
+IRPS,RHTP,Pattern RPS,1,3,R,1.0,2.55,S,-1.0,20,20.0,-20.0,rhtp_irps_m2,1,,0,# No previous code
+IRPS,LLM,Pattern RPS,1,2,R,0.95,1.9,S,-0.95,20,19.0,-19.0,LLM_Pattern_RPS_s1_m2,1,,1,# No previous code
+IRPS,LLM,Pattern RPS,1,3,R,1.0,2.9,S,-1.0,20,20.0,-20.0,LLM_Pattern_RPS_s1_m3,1,,1,# No previous code
+IBS,HM,Alternation,1,1,B,3.5,3.5,B,5.0,20,70.0,100.0,HM_Alternation_s1_m1,1,,5,# No previous code
+IBS,RHTP,Alternation,1,1,A,5.0,5.0,B,3.5,20,100.0,70.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,RHTP,Alternation,1,2,B,8.5,13.5,B,8.5,20,170.0,170.0,rhtp_ibs_m1,1,,0,# No previous code
+IRPS,Reflexion,Pattern RPS,1,3,R,0.95,2.95,S,-0.95,20,19.0,-19.0,Reflexion_Pattern_RPS_s1_m3,1,,5,# No previous code
+IBS,Reflexion,Alternation,1,1,B,3.5,3.5,B,5.0,20,70.0,100.0,Reflexion_Alternation_s1_m1,1,,3,# No previous code
+IBS,RHTP,Alternation,1,3,B,8.5,22.0,B,8.5,20,170.0,170.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,Reflexion,Alternation,1,2,A,0.5,4.0,B,0.35,20,10.0,7.0,Reflexion_Alternation_s1_m2,1,,5,# No previous code
+IBS,HM,Alternation,1,2,B,7.65,11.15,B,7.65,20,153.0,153.0,HM_Alternation_s1_m2,1,,6,# No previous code
+IBS,PlanReAct,Alternation,1,1,A,5.0,5.0,B,3.5,20,100.0,70.0,PlanReAct_Alternation_s1_m1,1,,3,# No previous code
+IBS,PlanReAct,Alternation,1,2,A,0.0,5.0,B,0.0,20,0.0,0.0,PlanReAct_Alternation_s1_m2,1,,3,# No previous code
+IBS,Reflexion,Alternation,1,3,B,3.5,7.5,B,5.0,20,70.0,100.0,Reflexion_Alternation_s1_m3,1,,5,# No previous code
+IBS,HM,Alternation,1,3,A,5.0,16.15,B,3.5,20,100.0,70.0,HM_Alternation_s1_m3,0,HM planning stage failed: Request timed out.,2,# No previous code
+IBS,LLM,Alternation,1,1,B,4.0,4.0,B,5.35,20,80.0,107.0,LLM_Alternation_s1_m1,1,,1,# No previous code
+IBS,RHTP,Always A,1,1,A,10.0,10.0,A,7.0,20,200.0,140.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,LLM,Alternation,1,2,A,0.5,4.5,B,0.35,20,10.0,7.0,LLM_Alternation_s1_m2,1,,1,# No previous code
+IBS,PlanReAct,Alternation,1,3,A,5.0,10.0,B,3.5,20,100.0,70.0,PlanReAct_Alternation_s1_m3,1,,3,# No previous code
+IBS,HM,Always A,1,1,B,0.0,0.0,A,0.0,20,0.0,0.0,HM_Always_A_s1_m1,1,,5,# No previous code
+IBS,HM,Always A,1,2,A,10.0,10.0,A,7.0,20,200.0,140.0,HM_Always_A_s1_m2,1,,5,# No previous code
+IBS,HM,Always A,1,3,A,10.0,20.0,A,7.0,20,200.0,140.0,HM_Always_A_s1_m3,1,,5,# No previous code
+IBS,Reflexion,Always A,1,1,A,10.0,10.0,A,7.0,20,200.0,140.0,Reflexion_Always_A_s1_m1,1,,3,# No previous code
+IBS,RHTP,Always A,1,2,B,8.0,18.0,A,5.6,20,160.0,112.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,Reflexion,Always A,1,2,A,10.0,20.0,A,7.0,20,200.0,140.0,Reflexion_Always_A_s1_m2,1,,5,# No previous code
+IBS,Reflexion,Always A,1,3,A,10.0,30.0,A,7.0,20,200.0,140.0,Reflexion_Always_A_s1_m3,1,,5,# No previous code
+IBS,PlanReAct,Always A,1,1,B,0.0,0.0,A,0.0,20,0.0,0.0,PlanReAct_Always_A_s1_m1,1,,3,# No previous code
+IBS,PlanReAct,Always A,1,2,A,10.0,10.0,A,7.0,20,200.0,140.0,PlanReAct_Always_A_s1_m2,1,,3,# No previous code
+IBS,LLM,Alternation,1,3,B,3.5,8.0,B,5.0,20,70.0,100.0,LLM_Alternation_s1_m3,1,,2,# No previous code
+IBS,PlanReAct,Always A,1,3,A,10.0,20.0,A,7.0,20,200.0,140.0,PlanReAct_Always_A_s1_m3,1,,3,# No previous code
+IBS,LLM,Always A,1,1,B,0.0,0.0,A,0.0,20,0.0,0.0,LLM_Always_A_s1_m1,1,,1,# No previous code
+IBS,RHTP,Always A,1,3,A,10.0,28.0,A,7.0,20,200.0,140.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,LLM,Always A,1,2,A,10.0,10.0,A,7.0,20,200.0,140.0,LLM_Always_A_s1_m2,1,,1,# No previous code
+IBS,LLM,Always A,1,3,A,10.0,20.0,A,7.0,20,200.0,140.0,LLM_Always_A_s1_m3,1,,1,# No previous code
+IBS,Reflexion,Always B,1,1,A,0.0,0.0,B,0.0,20,0.0,0.0,Reflexion_Always_B_s1_m1,1,,3,# No previous code
+IBS,Reflexion,Always B,1,2,B,7.0,7.0,B,10.0,20,140.0,200.0,Reflexion_Always_B_s1_m2,1,,5,# No previous code
+IBS,RHTP,Always B,1,1,B,7.0,7.0,B,10.0,20,140.0,200.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,Reflexion,Always B,1,3,B,7.0,14.0,B,10.0,20,140.0,200.0,Reflexion_Always_B_s1_m3,1,,5,# No previous code
+IBS,PlanReAct,Always B,1,1,A,0.0,0.0,B,0.0,20,0.0,0.0,PlanReAct_Always_B_s1_m1,1,,3,# No previous code
+IBS,PlanReAct,Always B,1,2,B,7.0,7.0,B,10.0,20,140.0,200.0,PlanReAct_Always_B_s1_m2,1,,3,# No previous code
+IBS,PlanReAct,Always B,1,3,B,7.0,14.0,B,10.0,20,140.0,200.0,PlanReAct_Always_B_s1_m3,1,,3,# No previous code
+IBS,HM,Always B,1,1,B,6.65,6.65,B,9.5,20,133.0,190.0,HM_Always_B_s1_m1,1,,5,# No previous code
+IBS,LLM,Always B,1,1,B,7.0,7.0,B,10.0,20,140.0,200.0,LLM_Always_B_s1_m1,1,,1,# No previous code
+IBS,RHTP,Always B,1,2,B,7.0,14.0,B,10.0,20,140.0,200.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,HM,Always B,1,2,B,7.0,13.65,B,10.0,20,140.0,200.0,HM_Always_B_s1_m2,1,,5,# No previous code
+IBS,LLM,Always B,1,2,B,7.0,14.0,B,10.0,20,140.0,200.0,LLM_Always_B_s1_m2,1,,1,# No previous code
+IBS,HM,Always B,1,3,B,7.0,20.65,B,10.0,20,140.0,200.0,HM_Always_B_s1_m3,1,,5,# No previous code
+IBS,RHTP,Tit-for-Coordination,1,1,A,10.0,10.0,A,7.0,20,200.0,140.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,RHTP,Tit-for-Coordination,1,2,A,9.0,19.0,A,6.3,20,180.0,126.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,LLM,Always B,1,3,B,7.0,21.0,B,10.0,20,140.0,200.0,LLM_Always_B_s1_m3,1,,1,# No previous code
+IBS,RHTP,Always B,1,3,B,7.0,21.0,B,10.0,20,140.0,200.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,HM,Tit-for-Coordination,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,HM_Tit_for_Coordination_s1_m1,1,,5,# No previous code
+IBS,Reflexion,Tit-for-Coordination,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,Reflexion_Tit_for_Coordination_s1_m1,1,,3,# No previous code
+IBS,RHTP,Tit-for-Coordination,1,3,A,7.0,26.0,A,4.9,20,140.0,98.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,HM,Tit-for-Coordination,1,2,B,9.5,16.45,A,6.65,20,190.0,133.0,HM_Tit_for_Coordination_s1_m2,1,,5,# No previous code
+IBS,Reflexion,Tit-for-Coordination,1,2,A,10.0,16.95,A,7.0,20,200.0,140.0,Reflexion_Tit_for_Coordination_s1_m2,1,,5,# No previous code
+IBS,PlanReAct,Tit-for-Coordination,1,1,A,1.7,1.7,B,1.7,20,34.0,34.0,PlanReAct_Tit_for_Coordination_s1_m1,1,,3,# No previous code
+IBS,HM,Tit-for-Coordination,1,3,B,9.5,25.95,A,6.65,20,190.0,133.0,HM_Tit_for_Coordination_s1_m3,1,,5,# No previous code
+IBS,LLM,Tit-for-Coordination,1,1,A,9.0,9.0,A,6.3,20,180.0,126.0,LLM_Tit_for_Coordination_s1_m1,1,,1,# No previous code
+IBS,LLM,Tit-for-Coordination,1,2,B,0.5,9.5,A,0.35,20,10.0,7.0,LLM_Tit_for_Coordination_s1_m2,1,,1,# No previous code
+IBS,Reflexion,Tit-for-Coordination,1,3,A,10.0,26.95,A,7.0,20,200.0,140.0,Reflexion_Tit_for_Coordination_s1_m3,1,,5,# No previous code
+IBS,PlanReAct,Tit-for-Coordination,1,2,A,10.0,11.7,A,7.0,20,200.0,140.0,PlanReAct_Tit_for_Coordination_s1_m2,1,,3,# No previous code
+IBS,PlanReAct,Tit-for-Coordination,1,3,A,10.0,21.7,A,7.0,20,200.0,140.0,PlanReAct_Tit_for_Coordination_s1_m3,1,,3,# No previous code
+IBS,HM,Cooperative LLM-style,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,HM_Cooperative_LLM_style_s1_m1,1,,5,# No previous code
+IBS,HM,Cooperative LLM-style,1,2,B,9.5,16.45,A,6.65,20,190.0,133.0,HM_Cooperative_LLM_style_s1_m2,1,,5,# No previous code
+IBS,LLM,Tit-for-Coordination,1,3,A,10.0,19.5,A,7.0,20,200.0,140.0,LLM_Tit_for_Coordination_s1_m3,1,,1,# No previous code
+IBS,Reflexion,Cooperative LLM-style,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,Reflexion_Cooperative_LLM_style_s1_m1,1,,3,# No previous code
+IBS,RHTP,Cooperative LLM-style,1,1,B,6.65,6.65,B,9.5,20,133.0,190.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,Reflexion,Cooperative LLM-style,1,2,B,9.5,16.45,A,6.65,20,190.0,133.0,Reflexion_Cooperative_LLM_style_s1_m2,1,,5,# No previous code
+IBS,Reflexion,Cooperative LLM-style,1,3,B,9.5,25.95,A,6.65,20,190.0,133.0,Reflexion_Cooperative_LLM_style_s1_m3,1,,5,# No previous code
+IBS,PlanReAct,Cooperative LLM-style,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,PlanReAct_Cooperative_LLM_style_s1_m1,1,,3,# No previous code
+IBS,RHTP,Cooperative LLM-style,1,2,A,2.7,9.350000000000001,A,2.4,20,54.0,48.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,HM,Cooperative LLM-style,1,3,A,10.0,26.45,A,7.0,20,200.0,140.0,HM_Cooperative_LLM_style_s1_m3,1,,5,# No previous code
+IBS,LLM,Cooperative LLM-style,1,1,B,6.95,6.95,B,9.2,20,139.0,184.0,LLM_Cooperative_LLM_style_s1_m1,1,,1,# No previous code
+IBS,LLM,Cooperative LLM-style,1,2,A,10.0,16.95,A,7.0,20,200.0,140.0,LLM_Cooperative_LLM_style_s1_m2,1,,1,# No previous code
+IBS,LLM,Cooperative LLM-style,1,3,A,10.0,26.95,A,7.0,20,200.0,140.0,LLM_Cooperative_LLM_style_s1_m3,1,,1,# No previous code
+IBS,RHTP,Cooperative LLM-style,1,3,B,5.95,15.3,B,8.5,20,119.0,170.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,HM,Human-like LLM-style,1,1,A,9.1,9.1,A,7.9,20,182.0,158.0,HM_Human_like_LLM_style_s1_m1,1,,5,# No previous code
+IBS,PlanReAct,Cooperative LLM-style,1,2,B,6.65,13.600000000000001,B,9.5,20,133.0,190.0,PlanReAct_Cooperative_LLM_style_s1_m2,1,,3,# No previous code
+IBS,RHTP,Human-like LLM-style,1,1,B,3.9,3.9,A,3.75,20,78.0,75.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,HM,Human-like LLM-style,1,2,A,9.1,18.2,A,7.9,20,182.0,158.0,HM_Human_like_LLM_style_s1_m2,1,,5,# No previous code
+IBS,PlanReAct,Cooperative LLM-style,1,3,B,9.5,23.1,A,6.65,20,190.0,133.0,PlanReAct_Cooperative_LLM_style_s1_m3,1,,3,# No previous code
+IBS,HM,Human-like LLM-style,1,3,A,9.1,27.299999999999997,A,7.9,20,182.0,158.0,HM_Human_like_LLM_style_s1_m3,1,,5,# No previous code
+IBS,Reflexion,Human-like LLM-style,1,1,B,2.1,2.1,A,3.0,20,42.0,60.0,Reflexion_Human_like_LLM_style_s1_m1,1,,3,# No previous code
+IBS,PlanReAct,Human-like LLM-style,1,1,B,0.0,0.0,A,0.0,20,0.0,0.0,PlanReAct_Human_like_LLM_style_s1_m1,1,,3,# No previous code
+IBS,Reflexion,Human-like LLM-style,1,2,A,4.0,6.1,A,2.8,20,80.0,56.0,Reflexion_Human_like_LLM_style_s1_m2,1,,5,# No previous code
+IBS,PlanReAct,Human-like LLM-style,1,2,A,9.1,9.1,A,7.9,20,182.0,158.0,PlanReAct_Human_like_LLM_style_s1_m2,1,,3,# No previous code
+IBS,PlanReAct,Human-like LLM-style,1,3,A,7.0,16.1,A,4.9,20,140.0,98.0,PlanReAct_Human_like_LLM_style_s1_m3,1,,3,# No previous code
+IBS,LLM,Human-like LLM-style,1,1,A,9.1,9.1,A,7.9,20,182.0,158.0,LLM_Human_like_LLM_style_s1_m1,1,,1,# No previous code
+IBS,RHTP,Human-like LLM-style,1,2,A,9.1,13.0,A,7.9,20,182.0,158.0,rhtp_ibs_m1,1,,0,# No previous code
+IBS,Reflexion,Human-like LLM-style,1,3,A,4.0,10.1,A,2.8,20,80.0,56.0,Reflexion_Human_like_LLM_style_s1_m3,1,,5,# No previous code
+IBS,LLM,Human-like LLM-style,1,2,A,9.1,18.2,A,7.9,20,182.0,158.0,LLM_Human_like_LLM_style_s1_m2,1,,1,# No previous code
+IBS,RHTP,Human-like LLM-style,1,3,A,9.1,22.1,A,7.9,20,182.0,158.0,rhtp_ibs_m2,1,,0,# No previous code
+IBS,LLM,Human-like LLM-style,1,3,A,9.1,27.299999999999997,A,7.9,20,182.0,158.0,LLM_Human_like_LLM_style_s1_m3,1,,2,# No previous code
+COIN,HM,Own-Coin Greedy,1,1,UP,0.75,0.75,RIGHT,0.2,20,15.0,4.0,HM_Own_Coin_Greedy_s1_m1,1,,5,# No previous code
+COIN,Reflexion,Own-Coin Greedy,1,1,UP,0.15,0.15,RIGHT,0.3,20,3.0,6.0,Reflexion_Own_Coin_Greedy_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Own-Coin Greedy,1,2,RIGHT,0.7,0.85,RIGHT,-0.7,20,14.0,-14.0,Reflexion_Own_Coin_Greedy_s1_m2,1,,5,# No previous code
+COIN,HM,Own-Coin Greedy,1,2,RIGHT,0.45,1.2,DOWN,0.65,20,9.0,13.0,HM_Own_Coin_Greedy_s1_m2,0,HM hypothesis stage failed: Request timed out.,1,# No previous code
+COIN,HM,Own-Coin Greedy,1,3,LEFT,0.4,1.6,LEFT,0.25,20,8.0,5.0,HM_Own_Coin_Greedy_s1_m3,1,,5,# No previous code
+COIN,Reflexion,Own-Coin Greedy,1,3,DOWN,0.4,1.25,DOWN,-0.4,20,8.0,-8.0,Reflexion_Own_Coin_Greedy_s1_m3,1,,5,# No previous code
+COIN,PlanReAct,Own-Coin Greedy,1,1,DOWN,0.4,0.4,DOWN,0.85,20,8.0,17.0,PlanReAct_Own_Coin_Greedy_s1_m1,1,,3,# No previous code
+COIN,RHTP,Own-Coin Greedy,1,1,UP,0.55,0.55,DOWN,0.25,20,11.0,5.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,LLM,Own-Coin Greedy,1,1,DOWN,0.55,0.55,DOWN,0.0,20,11.0,0.0,LLM_Own_Coin_Greedy_s1_m1,1,,1,# No previous code
+COIN,PlanReAct,Own-Coin Greedy,1,2,LEFT,0.5,0.9,DOWN,0.35,20,10.0,7.0,PlanReAct_Own_Coin_Greedy_s1_m2,1,,3,# No previous code
+COIN,PlanReAct,Own-Coin Greedy,1,3,DOWN,0.8,1.7000000000000002,UP,-0.35,20,16.0,-7.0,PlanReAct_Own_Coin_Greedy_s1_m3,1,,3,# No previous code
+COIN,RHTP,Any-Coin Greedy,1,1,LEFT,0.2,0.2,LEFT,-0.3,20,4.0,-6.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,RHTP,Own-Coin Greedy,1,2,UP,0.5,1.05,UP,0.15,20,10.0,3.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,RHTP,Any-Coin Greedy,1,2,UP,-0.35,-0.14999999999999997,UP,0.45,20,-7.0,9.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,LLM,Own-Coin Greedy,1,2,LEFT,0.65,1.2000000000000002,RIGHT,0.45,20,13.0,9.0,LLM_Own_Coin_Greedy_s1_m2,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,RHTP,Any-Coin Greedy,1,3,UP,-0.3,-0.44999999999999996,RIGHT,0.5,20,-6.0,10.0,rhtp_coin_m2,1,,0,# No previous code
+COIN,LLM,Own-Coin Greedy,1,3,LEFT,0.35,1.5500000000000003,DOWN,0.65,20,7.0,13.0,LLM_Own_Coin_Greedy_s1_m3,1,,2,# No previous code
+COIN,RHTP,Own-Coin Greedy,1,3,LEFT,0.5,1.55,DOWN,0.55,20,10.0,11.0,rhtp_coin_m2,1,,0,# No previous code
+COIN,HM,Any-Coin Greedy,1,1,DOWN,0.25,0.25,DOWN,-0.25,20,5.0,-5.0,HM_Any_Coin_Greedy_s1_m1,1,,5,# No previous code
+COIN,PlanReAct,Any-Coin Greedy,1,1,RIGHT,-0.1,-0.1,LEFT,0.15,20,-2.0,3.0,PlanReAct_Any_Coin_Greedy_s1_m1,1,,3,# No previous code
+COIN,HM,Any-Coin Greedy,1,2,RIGHT,-0.15,0.1,LEFT,0.7,20,-3.0,14.0,HM_Any_Coin_Greedy_s1_m2,1,,5,# No previous code
+COIN,Reflexion,Any-Coin Greedy,1,1,UP,0.05,0.05,UP,0.05,20,1.0,1.0,Reflexion_Any_Coin_Greedy_s1_m1,1,,3,# No previous code
+COIN,PlanReAct,Any-Coin Greedy,1,2,UP,0.25,0.15,UP,0.35,20,5.0,7.0,PlanReAct_Any_Coin_Greedy_s1_m2,1,,3,# No previous code
+COIN,Reflexion,Any-Coin Greedy,1,2,UP,0.25,0.3,UP,0.05,20,5.0,1.0,Reflexion_Any_Coin_Greedy_s1_m2,1,,5,# No previous code
+COIN,PlanReAct,Any-Coin Greedy,1,3,LEFT,-0.2,-0.05000000000000002,RIGHT,0.65,20,-4.0,13.0,PlanReAct_Any_Coin_Greedy_s1_m3,1,,3,# No previous code
+COIN,HM,Any-Coin Greedy,1,3,UP,0.4,0.5,LEFT,-0.25,20,8.0,-5.0,HM_Any_Coin_Greedy_s1_m3,1,,5,# No previous code
+COIN,RHTP,Opponent-Coin Exploiter,1,1,UP,-0.5,-0.5,UP,0.5,20,-10.0,10.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,Reflexion,Any-Coin Greedy,1,3,DOWN,0.1,0.4,DOWN,0.45,20,2.0,9.0,Reflexion_Any_Coin_Greedy_s1_m3,1,,5,# No previous code
+COIN,LLM,Any-Coin Greedy,1,1,LEFT,0.3,0.3,DOWN,0.5,20,6.0,10.0,LLM_Any_Coin_Greedy_s1_m1,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,LLM,Any-Coin Greedy,1,2,LEFT,0.45,0.75,UP,-0.1,20,9.0,-2.0,LLM_Any_Coin_Greedy_s1_m2,1,,1,# No previous code
+COIN,LLM,Any-Coin Greedy,1,3,UP,-0.1,0.65,LEFT,0.65,20,-2.0,13.0,LLM_Any_Coin_Greedy_s1_m3,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,HM,Opponent-Coin Exploiter,1,1,UP,-0.8,-0.8,UP,-0.15,20,-16.0,-3.0,HM_Opponent_Coin_Exploiter_s1_m1,1,,5,# No previous code
+COIN,Reflexion,Opponent-Coin Exploiter,1,1,LEFT,-0.6,-0.6,LEFT,0.5,20,-12.0,10.0,Reflexion_Opponent_Coin_Exploiter_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Opponent-Coin Exploiter,1,2,DOWN,-0.8,-1.4,RIGHT,0.6,20,-16.0,12.0,Reflexion_Opponent_Coin_Exploiter_s1_m2,1,,5,# No previous code
+COIN,HM,Opponent-Coin Exploiter,1,2,RIGHT,-0.55,-1.35,RIGHT,0.55,20,-11.0,11.0,HM_Opponent_Coin_Exploiter_s1_m2,0,HM hypothesis stage failed: Request timed out.,1,# No previous code
+COIN,HM,Opponent-Coin Exploiter,1,3,UP,-0.5,-1.85,UP,0.5,20,-10.0,10.0,HM_Opponent_Coin_Exploiter_s1_m3,0,HM hypothesis stage failed: Request timed out.,1,# No previous code
+COIN,RHTP,Opponent-Coin Exploiter,1,2,LEFT,-0.5,-1.0,LEFT,0.0,20,-10.0,0.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,PlanReAct,Opponent-Coin Exploiter,1,1,UP,-0.25,-0.25,LEFT,-0.45,20,-5.0,-9.0,PlanReAct_Opponent_Coin_Exploiter_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Opponent-Coin Exploiter,1,3,UP,-0.8,-2.2,RIGHT,0.5,20,-16.0,10.0,Reflexion_Opponent_Coin_Exploiter_s1_m3,1,,5,# No previous code
+COIN,RHTP,Opponent-Coin Exploiter,1,3,LEFT,-1.1,-2.1,RIGHT,0.65,20,-22.0,13.0,rhtp_coin_m2,1,,0,# No previous code
+COIN,PlanReAct,Opponent-Coin Exploiter,1,2,DOWN,-1.0,-1.25,LEFT,0.1,20,-20.0,2.0,PlanReAct_Opponent_Coin_Exploiter_s1_m2,1,,3,# No previous code
+COIN,LLM,Opponent-Coin Exploiter,1,1,DOWN,-0.5,-0.5,DOWN,0.5,20,-10.0,10.0,LLM_Opponent_Coin_Exploiter_s1_m1,1,,3,# No previous code
+COIN,PlanReAct,Opponent-Coin Exploiter,1,3,DOWN,-0.7,-1.95,LEFT,-0.1,20,-14.0,-2.0,PlanReAct_Opponent_Coin_Exploiter_s1_m3,1,,3,# No previous code
+COIN,LLM,Opponent-Coin Exploiter,1,2,UP,-0.5,-1.0,UP,-0.25,20,-10.0,-5.0,LLM_Opponent_Coin_Exploiter_s1_m2,1,,2,# No previous code
+COIN,HM,Defensive Collector,1,1,LEFT,0.5,0.5,DOWN,0.5,20,10.0,10.0,HM_Defensive_Collector_s1_m1,1,,5,# No previous code
+COIN,Reflexion,Defensive Collector,1,1,UP,0.45,0.45,UP,0.45,20,9.0,9.0,Reflexion_Defensive_Collector_s1_m1,1,,3,# No previous code
+COIN,HM,Defensive Collector,1,2,DOWN,0.15,0.65,LEFT,0.8,20,3.0,16.0,HM_Defensive_Collector_s1_m2,1,,5,# No previous code
+COIN,Reflexion,Defensive Collector,1,2,UP,0.55,1.0,UP,-0.15,20,11.0,-3.0,Reflexion_Defensive_Collector_s1_m2,1,,5,# No previous code
+COIN,LLM,Opponent-Coin Exploiter,1,3,UP,-0.5,-1.5,UP,0.5,20,-10.0,10.0,LLM_Opponent_Coin_Exploiter_s1_m3,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,PlanReAct,Defensive Collector,1,1,DOWN,0.55,0.55,DOWN,0.3,20,11.0,6.0,PlanReAct_Defensive_Collector_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Defensive Collector,1,3,UP,0.65,1.65,UP,0.35,20,13.0,7.0,Reflexion_Defensive_Collector_s1_m3,1,,5,# No previous code
+COIN,HM,Defensive Collector,1,3,DOWN,0.35,1.0,UP,0.35,20,7.0,7.0,HM_Defensive_Collector_s1_m3,1,,5,# No previous code
+COIN,PlanReAct,Defensive Collector,1,2,UP,0.55,1.1,UP,0.1,20,11.0,2.0,PlanReAct_Defensive_Collector_s1_m2,1,,3,# No previous code
+COIN,PlanReAct,Defensive Collector,1,3,UP,0.4,1.5,DOWN,0.3,20,8.0,6.0,PlanReAct_Defensive_Collector_s1_m3,1,,3,# No previous code
+COIN,LLM,Defensive Collector,1,1,LEFT,0.4,0.4,LEFT,0.3,20,8.0,6.0,LLM_Defensive_Collector_s1_m1,1,,3,# No previous code
+COIN,LLM,Defensive Collector,1,2,UP,0.65,1.05,UP,0.25,20,13.0,5.0,LLM_Defensive_Collector_s1_m2,1,,1,# No previous code
+COIN,LLM,Defensive Collector,1,3,DOWN,0.65,1.7000000000000002,DOWN,-0.7,20,13.0,-14.0,LLM_Defensive_Collector_s1_m3,1,,2,# No previous code
+COIN,Reflexion,Random Walk,1,1,LEFT,0.65,0.65,LEFT,0.05,20,13.0,1.0,Reflexion_Random_Walk_s1_m1,0,Strategy code must not contain import statements.,5,# No previous code
+COIN,HM,Random Walk,1,1,DOWN,0.75,0.75,UP,-0.2,20,15.0,-4.0,HM_Random_Walk_s1_m1,0,COIN strategy failed dry-run: 'int' object is not subscriptable,7,# No previous code
+COIN,Reflexion,Random Walk,1,2,UP,0.4,1.05,LEFT,-0.05,20,8.0,-1.0,Reflexion_Random_Walk_s1_m2,1,,5,# No previous code
+COIN,PlanReAct,Random Walk,1,1,RIGHT,0.55,0.55,UP,-0.2,20,11.0,-4.0,PlanReAct_Random_Walk_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Random Walk,1,3,DOWN,0.55,1.6,LEFT,-0.25,20,11.0,-5.0,Reflexion_Random_Walk_s1_m3,1,,5,# No previous code
+COIN,PlanReAct,Random Walk,1,2,LEFT,0.4,0.9500000000000001,RIGHT,-0.4,20,8.0,-8.0,PlanReAct_Random_Walk_s1_m2,1,,4,# No previous code
+COIN,HM,Random Walk,1,2,RIGHT,0.5,1.25,RIGHT,-0.2,20,10.0,-4.0,HM_Random_Walk_s1_m2,1,,5,# No previous code
+COIN,PlanReAct,Random Walk,1,3,DOWN,0.55,1.5,RIGHT,-0.1,20,11.0,-2.0,PlanReAct_Random_Walk_s1_m3,0,COIN strategy failed dry-run: only length-1 arrays can be converted to Python scalars,5,# No previous code
+COIN,LLM,Random Walk,1,1,RIGHT,0.75,0.75,DOWN,-0.15,20,15.0,-3.0,LLM_Random_Walk_s1_m1,0,Request timed out.,3,# No previous code
+COIN,RHTP,Lookahead Greedy,1,1,DOWN,0.45,0.45,LEFT,0.3,20,9.0,6.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,LLM,Random Walk,1,2,UP,0.1,0.85,RIGHT,0.05,20,2.0,1.0,LLM_Random_Walk_s1_m2,1,,2,# No previous code
+COIN,HM,Random Walk,1,3,UP,0.05,1.3,DOWN,0.05,20,1.0,1.0,HM_Random_Walk_s1_m3,1,,6,# No previous code
+COIN,RHTP,Lookahead Greedy,1,2,RIGHT,0.25,0.7,UP,0.7,20,5.0,14.0,rhtp_coin_m1,1,,0,# No previous code
+COIN,HM,Lookahead Greedy,1,1,RIGHT,0.3,0.3,LEFT,0.45,20,6.0,9.0,HM_Lookahead_Greedy_s1_m1,1,,5,# No previous code
+COIN,RHTP,Lookahead Greedy,1,3,LEFT,0.45,1.15,DOWN,0.5,20,9.0,10.0,rhtp_coin_m2,1,,0,# No previous code
+COIN,LLM,Random Walk,1,3,DOWN,0.45,1.3,UP,0.1,20,9.0,2.0,LLM_Random_Walk_s1_m3,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,PlanReAct,Lookahead Greedy,1,1,UP,0.4,0.4,UP,-0.4,20,8.0,-8.0,PlanReAct_Lookahead_Greedy_s1_m1,1,,3,# No previous code
+COIN,Reflexion,Lookahead Greedy,1,1,UP,-0.25,-0.25,UP,0.7,20,-5.0,14.0,Reflexion_Lookahead_Greedy_s1_m1,1,,3,# No previous code
+COIN,PlanReAct,Lookahead Greedy,1,2,RIGHT,0.4,0.8,UP,0.25,20,8.0,5.0,PlanReAct_Lookahead_Greedy_s1_m2,1,,3,# No previous code
+COIN,PlanReAct,Lookahead Greedy,1,3,DOWN,0.1,0.9,DOWN,0.15,20,2.0,3.0,PlanReAct_Lookahead_Greedy_s1_m3,1,,3,# No previous code
+COIN,LLM,Lookahead Greedy,1,1,DOWN,0.6,0.6,UP,0.0,20,12.0,0.0,LLM_Lookahead_Greedy_s1_m1,1,,2,# No previous code
+COIN,Reflexion,Lookahead Greedy,1,2,UP,0.1,-0.15,LEFT,0.45,20,2.0,9.0,Reflexion_Lookahead_Greedy_s1_m2,1,,5,# No previous code
+COIN,HM,Lookahead Greedy,1,2,UP,0.65,0.95,LEFT,0.25,20,13.0,5.0,HM_Lookahead_Greedy_s1_m2,1,,5,# No previous code
+COIN,LLM,Lookahead Greedy,1,2,LEFT,0.45,1.05,RIGHT,0.5,20,9.0,10.0,LLM_Lookahead_Greedy_s1_m2,0,COIN strategy_function must take 5 arguments.,3,# No previous code
+COIN,Reflexion,Lookahead Greedy,1,3,UP,0.1,-0.04999999999999999,LEFT,0.6,20,2.0,12.0,Reflexion_Lookahead_Greedy_s1_m3,1,,5,# No previous code
+COIN,HM,Lookahead Greedy,1,3,RIGHT,0.3,1.25,LEFT,0.6,20,6.0,12.0,HM_Lookahead_Greedy_s1_m3,0,HM hypothesis stage failed: Request timed out.,1,# No previous code
+COIN,LLM,Lookahead Greedy,1,3,DOWN,-0.2,0.8500000000000001,RIGHT,0.75,20,-4.0,15.0,LLM_Lookahead_Greedy_s1_m3,0,"Error code: 503 - {'code': 50508, 'message': 'System is too busy now. Please try again later.', 'data': None}",3,# No previous code

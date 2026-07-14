@@ -1,0 +1,11 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+COIN,HM,Opponent-Coin Exploiter,1,6,-0.45,,,-2.7
+COIN,HM,Own-Coin Greedy,1,6,0.25833333333333336,,,1.55
+COIN,LLM,Opponent-Coin Exploiter,1,6,-0.39166666666666666,,,-2.35
+COIN,LLM,Own-Coin Greedy,1,6,0.5916666666666667,,,3.55
+COIN,PlanReAct,Opponent-Coin Exploiter,1,6,-0.4666666666666666,,,-2.8
+COIN,PlanReAct,Own-Coin Greedy,1,6,0.5,,,3.0
+COIN,RHTP,Opponent-Coin Exploiter,1,6,-0.6749999999999999,,,-4.05
+COIN,RHTP,Own-Coin Greedy,1,6,0.43333333333333335,,,2.6
+COIN,Reflexion,Opponent-Coin Exploiter,1,6,-0.4666666666666666,,,-2.8
+COIN,Reflexion,Own-Coin Greedy,1,6,0.525,,,3.15

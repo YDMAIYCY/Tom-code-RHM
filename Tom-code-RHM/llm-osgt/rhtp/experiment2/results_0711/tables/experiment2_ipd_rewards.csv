@@ -1,0 +1,11 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IPD,HM,Grim Trigger,1,6,2.8666666666666667,,,17.2
+IPD,HM,Tit for Tat,1,6,3.0833333333333335,,,18.5
+IPD,LLM,Grim Trigger,1,6,2.8666666666666667,,,17.2
+IPD,LLM,Tit for Tat,1,6,2.8666666666666667,,,17.2
+IPD,PlanReAct,Grim Trigger,1,6,2.8666666666666667,,,17.2
+IPD,PlanReAct,Tit for Tat,1,6,3.0749999999999997,,,18.45
+IPD,RHTP,Grim Trigger,1,6,2.0083333333333333,,,12.05
+IPD,RHTP,Tit for Tat,1,6,2.625,,,15.75
+IPD,Reflexion,Grim Trigger,1,6,2.6,,,15.6
+IPD,Reflexion,Tit for Tat,1,6,3.025,,,18.15

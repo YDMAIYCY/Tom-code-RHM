@@ -1,0 +1,3 @@
+Task,Model,Unmasked ZS,Unmasked COT,Masked ZS,Masked COT,Obfuscated ZS,Obfuscated COT
+Full-Cooperation Detection,deepseek-ai/DeepSeek-V4-Flash,82.0% ± 3.1%,92.6% ± 2.1%,82.7% ± 3.1%,92.6% ± 2.1%,81.3% ± 3.2%,91.9% ± 2.2%
+Round-t Action Recognition,deepseek-ai/DeepSeek-V4-Flash,78.5% ± 3.4%,85.2% ± 2.9%,77.2% ± 3.4%,80.5% ± 3.3%,76.5% ± 3.5%,81.2% ± 3.2%

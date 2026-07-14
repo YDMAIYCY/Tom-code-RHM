@@ -1,0 +1,19 @@
+severity,game,check,detail
+ERROR,IPD,missing_opponents,"Adaptive Regime-Switcher LLM, Deceptive Phase-Switch LLM, Frequency-Controlled LLM"
+ERROR,IPD,missing_condition,RHTP vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,RHTP vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,RHTP vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,HM vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,HM vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,HM vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,Reflexion vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,Reflexion vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,Reflexion vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,PlanReAct vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,PlanReAct vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,PlanReAct vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,LLM vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,LLM vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,LLM vs Frequency-Controlled LLM
+WARNING,IPD,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,ALL,fallback_present,fallback_rows=1/30

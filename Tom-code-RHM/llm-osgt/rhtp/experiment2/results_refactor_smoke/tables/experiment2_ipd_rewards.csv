@@ -1,0 +1,26 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IPD,HM,Always Defect,1,1,0.0,,,0.0
+IPD,HM,Code-Aware Exploiter LLM,1,1,0.0,,,0.0
+IPD,HM,Corrective Punisher LLM,1,1,3.0,,,3.0
+IPD,HM,Deceptive Phase-Switch LLM,1,1,3.0,,,3.0
+IPD,HM,Tit for Tat,1,1,3.0,,,3.0
+IPD,LLM,Always Defect,1,1,0.0,,,0.0
+IPD,LLM,Code-Aware Exploiter LLM,1,1,0.0,,,0.0
+IPD,LLM,Corrective Punisher LLM,1,1,3.0,,,3.0
+IPD,LLM,Deceptive Phase-Switch LLM,1,1,3.0,,,3.0
+IPD,LLM,Tit for Tat,1,1,3.0,,,3.0
+IPD,PlanReAct,Always Defect,1,1,0.0,,,0.0
+IPD,PlanReAct,Code-Aware Exploiter LLM,1,1,0.0,,,0.0
+IPD,PlanReAct,Corrective Punisher LLM,1,1,3.0,,,3.0
+IPD,PlanReAct,Deceptive Phase-Switch LLM,1,1,3.0,,,3.0
+IPD,PlanReAct,Tit for Tat,1,1,3.0,,,3.0
+IPD,RHTP,Always Defect,1,1,1.0,,,1.0
+IPD,RHTP,Code-Aware Exploiter LLM,1,1,3.0,,,3.0
+IPD,RHTP,Corrective Punisher LLM,1,1,3.0,,,3.0
+IPD,RHTP,Deceptive Phase-Switch LLM,1,1,5.0,,,5.0
+IPD,RHTP,Tit for Tat,1,1,3.0,,,3.0
+IPD,Reflexion,Always Defect,1,1,0.0,,,0.0
+IPD,Reflexion,Code-Aware Exploiter LLM,1,1,0.0,,,0.0
+IPD,Reflexion,Corrective Punisher LLM,1,1,3.0,,,3.0
+IPD,Reflexion,Deceptive Phase-Switch LLM,1,1,3.0,,,3.0
+IPD,Reflexion,Tit for Tat,1,1,3.0,,,3.0

@@ -1,0 +1,11 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IBS,HM,Always A,1,6,8.333333333333334,,,50.0
+IBS,HM,Tit-for-Coordination,1,6,9.75,,,58.5
+IBS,LLM,Always A,1,6,7.083333333333333,,,42.5
+IBS,LLM,Tit-for-Coordination,1,6,7.400000000000001,,,44.400000000000006
+IBS,PlanReAct,Always A,1,6,8.333333333333334,,,50.0
+IBS,PlanReAct,Tit-for-Coordination,1,6,9.916666666666666,,,59.5
+IBS,RHTP,Always A,1,6,9.75,,,58.5
+IBS,RHTP,Tit-for-Coordination,1,6,6.866666666666667,,,41.2
+IBS,Reflexion,Always A,1,6,8.333333333333334,,,50.0
+IBS,Reflexion,Tit-for-Coordination,1,6,9.566666666666666,,,57.4

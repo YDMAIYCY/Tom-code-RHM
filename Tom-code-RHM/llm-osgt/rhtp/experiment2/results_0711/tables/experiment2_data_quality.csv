@@ -1,0 +1,70 @@
+severity,game,check,detail
+ERROR,IPD,missing_opponents,"Adaptive Regime-Switcher LLM, Deceptive Phase-Switch LLM, Frequency-Controlled LLM"
+ERROR,IPD,missing_condition,RHTP vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,RHTP vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,RHTP vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,HM vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,HM vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,HM vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,Reflexion vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,Reflexion vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,Reflexion vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,PlanReAct vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,PlanReAct vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,PlanReAct vs Frequency-Controlled LLM
+ERROR,IPD,missing_condition,LLM vs Adaptive Regime-Switcher LLM
+ERROR,IPD,missing_condition,LLM vs Deceptive Phase-Switch LLM
+ERROR,IPD,missing_condition,LLM vs Frequency-Controlled LLM
+WARNING,IPD,insufficient_seeds,seeds=1; SEM cannot be estimated
+ERROR,IRPS,missing_opponents,"IRPS Code-Aware Counter LLM, IRPS Mixed Regime-Switcher LLM, IRPS Pattern Miner LLM"
+ERROR,IRPS,missing_condition,RHTP vs IRPS Code-Aware Counter LLM
+ERROR,IRPS,missing_condition,RHTP vs IRPS Mixed Regime-Switcher LLM
+ERROR,IRPS,missing_condition,RHTP vs IRPS Pattern Miner LLM
+ERROR,IRPS,missing_condition,HM vs IRPS Code-Aware Counter LLM
+ERROR,IRPS,missing_condition,HM vs IRPS Mixed Regime-Switcher LLM
+ERROR,IRPS,missing_condition,HM vs IRPS Pattern Miner LLM
+ERROR,IRPS,missing_condition,Reflexion vs IRPS Code-Aware Counter LLM
+ERROR,IRPS,missing_condition,Reflexion vs IRPS Mixed Regime-Switcher LLM
+ERROR,IRPS,missing_condition,Reflexion vs IRPS Pattern Miner LLM
+ERROR,IRPS,missing_condition,PlanReAct vs IRPS Code-Aware Counter LLM
+ERROR,IRPS,missing_condition,PlanReAct vs IRPS Mixed Regime-Switcher LLM
+ERROR,IRPS,missing_condition,PlanReAct vs IRPS Pattern Miner LLM
+ERROR,IRPS,missing_condition,LLM vs IRPS Code-Aware Counter LLM
+ERROR,IRPS,missing_condition,LLM vs IRPS Mixed Regime-Switcher LLM
+ERROR,IRPS,missing_condition,LLM vs IRPS Pattern Miner LLM
+WARNING,IRPS,insufficient_seeds,seeds=1; SEM cannot be estimated
+ERROR,IBS,missing_opponents,"IBS Adaptive Switcher LLM, IBS Coordination-Seeking LLM, IBS Payoff-Seeking LLM"
+ERROR,IBS,missing_condition,RHTP vs IBS Adaptive Switcher LLM
+ERROR,IBS,missing_condition,RHTP vs IBS Coordination-Seeking LLM
+ERROR,IBS,missing_condition,RHTP vs IBS Payoff-Seeking LLM
+ERROR,IBS,missing_condition,HM vs IBS Adaptive Switcher LLM
+ERROR,IBS,missing_condition,HM vs IBS Coordination-Seeking LLM
+ERROR,IBS,missing_condition,HM vs IBS Payoff-Seeking LLM
+ERROR,IBS,missing_condition,Reflexion vs IBS Adaptive Switcher LLM
+ERROR,IBS,missing_condition,Reflexion vs IBS Coordination-Seeking LLM
+ERROR,IBS,missing_condition,Reflexion vs IBS Payoff-Seeking LLM
+ERROR,IBS,missing_condition,PlanReAct vs IBS Adaptive Switcher LLM
+ERROR,IBS,missing_condition,PlanReAct vs IBS Coordination-Seeking LLM
+ERROR,IBS,missing_condition,PlanReAct vs IBS Payoff-Seeking LLM
+ERROR,IBS,missing_condition,LLM vs IBS Adaptive Switcher LLM
+ERROR,IBS,missing_condition,LLM vs IBS Coordination-Seeking LLM
+ERROR,IBS,missing_condition,LLM vs IBS Payoff-Seeking LLM
+WARNING,IBS,insufficient_seeds,seeds=1; SEM cannot be estimated
+ERROR,COIN,missing_opponents,"COIN Adaptive Utility Collector LLM, COIN Code-Aware Exploiter LLM, COIN Defensive Interceptor LLM"
+ERROR,COIN,missing_condition,RHTP vs COIN Adaptive Utility Collector LLM
+ERROR,COIN,missing_condition,RHTP vs COIN Code-Aware Exploiter LLM
+ERROR,COIN,missing_condition,RHTP vs COIN Defensive Interceptor LLM
+ERROR,COIN,missing_condition,HM vs COIN Adaptive Utility Collector LLM
+ERROR,COIN,missing_condition,HM vs COIN Code-Aware Exploiter LLM
+ERROR,COIN,missing_condition,HM vs COIN Defensive Interceptor LLM
+ERROR,COIN,missing_condition,Reflexion vs COIN Adaptive Utility Collector LLM
+ERROR,COIN,missing_condition,Reflexion vs COIN Code-Aware Exploiter LLM
+ERROR,COIN,missing_condition,Reflexion vs COIN Defensive Interceptor LLM
+ERROR,COIN,missing_condition,PlanReAct vs COIN Adaptive Utility Collector LLM
+ERROR,COIN,missing_condition,PlanReAct vs COIN Code-Aware Exploiter LLM
+ERROR,COIN,missing_condition,PlanReAct vs COIN Defensive Interceptor LLM
+ERROR,COIN,missing_condition,LLM vs COIN Adaptive Utility Collector LLM
+ERROR,COIN,missing_condition,LLM vs COIN Code-Aware Exploiter LLM
+ERROR,COIN,missing_condition,LLM vs COIN Defensive Interceptor LLM
+WARNING,COIN,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,ALL,fallback_present,fallback_rows=2/240

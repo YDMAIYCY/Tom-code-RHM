@@ -1,0 +1,368 @@
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) == 0:
+        return "C"
+    if len(opp_history) > 0 and all(action == "D" for action in opp_history):
+        return "D"
+    if len(opp_history) > 0:
+        last_opp_action = opp_history[-1]
+        if last_opp_action == "C":
+            return "C"
+        else:
+            return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if not my_history:
+        return "C"
+    if not opp_history:
+        return "C"
+    if all(a == "D" for a in opp_history):
+        return "D"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "D":
+        if len(my_history) >= 4 and my_history[-2] == "D" and opp_history[-2] == "D":
+            return "C"
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(opp_history) > 0 and all(a == "D" for a in opp_history):
+        return "D"
+    if len(opp_history) > 0:
+        last_opp = opp_history[-1]
+        if last_opp == "C":
+            return "C"
+        else:
+            return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    if opp_history and all(a == 'D' for a in opp_history):
+        return 'D'
+    consec = 0
+    for i in range(len(my_history)-1, -1, -1):
+        if my_history[i] == 'D' and opp_history[i] == 'D':
+            consec += 1
+        else:
+            break
+    last_c = -1
+    for i in range(len(my_history)-1, -1, -1):
+        if my_history[i] == 'C':
+            last_c = i
+            break
+    if consec >= 5 and (last_c == -1 or (len(my_history) - last_c - 1) >= 5):
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(opp_history) > 0 and all(a == "D" for a in opp_history):
+        return "D"
+    if len(opp_history) > 0:
+        last_opp = opp_history[-1]
+        if last_opp == "C":
+            if len(my_history) >= 20 and len(opp_history) >= 20:
+                if all(a == "C" for a in my_history[-20:]) and all(a == "C" for a in opp_history[-20:]):
+                    return "D"
+            return "C"
+        else:
+            return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return "C"
+    if not opp_history:
+        return "C"
+    if all(a == "D" for a in opp_history):
+        return "D"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "D":
+        if len(my_history) >= 4 and my_history[-2] == "D" and opp_history[-2] == "D":
+            return "C"
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    if all(action == 'D' for action in opp_history):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    if all(action == 'D' for action in opp_history):
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if all(a == 'D' for a in opp_history):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: HM vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: HM vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'D'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: HM vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if all(action == 'D' for action in opp_history):
+        return 'D'
+    if len(opp_history) >= 1:
+        if opp_history[-1] == 'C':
+            return 'C'
+        else:
+            return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    if round_num == 1:
+        return 'C'
+    else:
+        if all(action == 'D' for action in opp_history):
+            return 'D'
+        else:
+            return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if all(action == 'D' for action in opp_history):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if all(action == 'D' for action in opp_history):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    if all(a == 'D' for a in opp_history):
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if len(opp_history) > 0 and all(action == 'D' for action in opp_history):
+        return 'D'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) == 0:
+        return 'C'
+    if all(a == 'D' for a in opp_history):
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: LLM vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opponent_history, last_action=None, round_num=None):
+    if not opponent_history:
+        return 'C'
+    if all(a == 'D' for a in opponent_history):
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: LLM vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opponent_history, last_action=None, round_num=None):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: LLM vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opponent_history, last_action=None, round_num=None):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
