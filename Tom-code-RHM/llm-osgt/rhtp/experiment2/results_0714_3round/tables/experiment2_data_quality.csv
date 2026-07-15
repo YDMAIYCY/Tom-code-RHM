@@ -1,0 +1,6 @@
+severity,game,check,detail
+WARNING,IPD,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,IRPS,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,IBS,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,COIN,insufficient_seeds,seeds=1; SEM cannot be estimated
+WARNING,ALL,fallback_present,fallback_rows=7/240

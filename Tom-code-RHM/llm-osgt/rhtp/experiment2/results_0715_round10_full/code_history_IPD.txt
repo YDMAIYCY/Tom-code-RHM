@@ -1,0 +1,1760 @@
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 4
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 20:
+        return 'C'
+    if len(my_history) == 20:
+        return 'D'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 4
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 20:
+        return 'C'
+    if n == 20:
+        return 'D'
+    if n <= 22:
+        return 'C'
+    probe_response = opp_history[20]
+    if probe_response == 'D':
+        if opp_history[-1] == 'D':
+            if my_history[-1] == 'D':
+                return 'C'
+            else:
+                return 'D'
+        else:
+            return 'C'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 5
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 5
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 7
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) < 2:
+        return 'C'
+    if opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 7
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    window = 5
+    if len(opp_history) < window:
+        return 'C'
+    recent = opp_history[-window:]
+    if recent.count('C') >= 3:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    window = opp_history[-5:]
+    defection_count = window.count('D')
+    defection_rate = defection_count / len(window)
+    if defection_rate >= 0.3:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 1  |  Meta-round: 10
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) < 2:
+        return 'C'
+    if opp_history[-1] == 'D' and opp_history[-2] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    if len(opp_history) >= 2:
+        if opp_history[-1] == 'D' and opp_history[-2] == 'D':
+            return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 1
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 2  |  Meta-round: 10
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if 'D' not in opp_history:
+        return 'C'
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and opp_history[-2] == 'C':
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 4
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 4
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 5
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 5
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 6
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 7
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 7
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 8
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 9
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit for Tat  |  Seed: 3  |  Meta-round: 10
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 1  |  Meta-round: 10
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 1
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 2
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 4
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 3
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 4
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 5
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 5
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 6
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 6
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 7
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 8
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 7
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 9
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 8
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 2  |  Meta-round: 10
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 9
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always Defect  |  Seed: 3  |  Meta-round: 10
+Action: D  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return "D"
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history) if opp_history else 0
+    if coop_rate >= 0.6:
+        return "D"
+    if len(opp_history) >= 1 and opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 1
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 1
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history)
+    if coop_rate >= 0.6:
+        return "D"
+    recent = opp_history[-3:]
+    if recent.count("D") >= 2:
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 2
+Action: D  |  Reward: 2.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "C"
+    my_coop = my_history.count("C")
+    coop_rate = my_coop / n
+    opp_last = opp_history[-1]
+    if opp_last == "C":
+        if coop_rate < 0.55:
+            return "C"
+        else:
+            return "D"
+    else:
+        if n >= 1 and my_history[-1] == "D":
+            return "C"
+        else:
+            return "D"
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 2.35
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history) if opp_history else 0
+    if coop_rate >= 0.6:
+        return "D"
+    if len(opp_history) >= 1 and opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 3
+Action: D  |  Reward: 2.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "C"
+    my_coop = my_history.count("C")
+    coop_rate = my_coop / n
+    opp_last = opp_history[-1]
+    if opp_last == "C":
+        if coop_rate < 0.55:
+            return "C"
+        else:
+            return "D"
+    else:
+        if n >= 1 and my_history[-1] == "D":
+            return "C"
+        else:
+            return "D"
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 2.35
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    n = len(my_history)
+    if n < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / n if n > 0 else 0
+    if coop_rate >= 0.6:
+        return "D"
+    if n >= 1 and opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 2
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 2
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history)
+    if coop_rate >= 0.6:
+        return "D"
+    recent = opp_history[-3:]
+    if recent.count("D") >= 2:
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 4
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_count = my_history.count('C')
+    new_rate = (coop_count + 1) / (n + 1)
+    if new_rate >= 0.6:
+        return 'D'
+    if opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 4
+Action: C  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / n if n > 0 else 0
+    if coop_rate >= 0.6:
+        return "D"
+    if opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 3
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 3
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history)
+    if coop_rate >= 0.6:
+        return "D"
+    recent = opp_history[-3:]
+    if recent.count("D") >= 2:
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 5
+Action: D  |  Reward: 3.9
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_count = my_history.count('C')
+    new_rate = (coop_count + 1) / (n + 1)
+    if new_rate >= 0.6:
+        return 'D'
+    if opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 5
+Action: C  |  Reward: 1.65
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 4:
+        return "C"
+    opp_coop_rate = opp_history.count("C") / n if n > 0 else 0
+    if opp_coop_rate >= 0.6:
+        return "D"
+    if n >= 2 and opp_history[-1] == "D" and opp_history[-2] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 4
+Action: D  |  Reward: 1.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) < 3:
+        return 'D'
+    recent = opp_history[-3:]
+    if recent.count('C') >= 2:
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 4
+Action: D  |  Reward: 1.85
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_rate = opp_history.count("C") / len(opp_history)
+    if coop_rate >= 0.6:
+        return "D"
+    recent = opp_history[-3:]
+    if recent.count("D") >= 2:
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 5
+Action: D  |  Reward: 2.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) < 3:
+        return 'D'
+    recent = opp_history[-3:]
+    if recent.count('C') >= 2:
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 5
+Action: D  |  Reward: 1.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    cooperation_rate = opp_history.count('C') / len(opp_history) if opp_history else 0.0
+    if cooperation_rate >= 0.6:
+        return 'D'
+    return opp_history[-1] if opp_history else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def opponent_strategy(my_hist, opp_hist):
+        n = len(my_hist)
+        if n < 4:
+            return 'C'
+        coop_rate = opp_hist.count('C') / n if n > 0 else 0
+        if coop_rate >= 0.6:
+            return 'D'
+        if n >= 1 and opp_hist[-1] == 'D':
+            return 'D'
+        return 'C'
+    my_hist_C = my_history + ['C']
+    opp_action_C = opponent_strategy(opp_history, my_hist_C)
+    my_hist_D = my_history + ['D']
+    opp_action_D = opponent_strategy(opp_history, my_hist_D)
+    payoffs = {('C','C'):3, ('C','D'):0, ('D','C'):5, ('D','D'):1}
+    payoff_C = payoffs[('C', opp_action_C)]
+    payoff_D = payoffs[('D', opp_action_D)]
+    if payoff_D > payoff_C:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 6
+Action: D  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 4:
+        return "C"
+    opp_coop_rate = opp_history.count("C") / n if n > 0 else 0
+    if opp_coop_rate >= 0.6:
+        return "D"
+    if n >= 1 and opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 6
+Action: D  |  Reward: 2.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) < 3:
+        return 'D'
+    recent = opp_history[-3:]
+    if recent.count('C') >= 2:
+        return 'C'
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 6
+Action: D  |  Reward: 1.75
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    coop_rate = opp_history.count('C') / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 7
+Action: C  |  Reward: 2.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_rate = my_history.count('C') / n
+    if coop_rate >= 0.5:
+        return 'D'
+    else:
+        if opp_history[-1] == 'C':
+            return 'C'
+        else:
+            return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 7
+Action: D  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    coop_rate = opp_history.count('C') / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 2 and opp_history[-1] == 'C' and all(a == 'D' for a in opp_history[:-1]):
+        return 'D'
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 7
+Action: D  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_number = len(my_history) + 1
+    if round_number % 2 == 1:
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 7
+Action: C  |  Reward: 2.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) > 0 and len(opp_history) % 2 == 1 and opp_history[-1] == 'C':
+        return 'C'
+    else:
+        return 'D'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 9
+Action: C  |  Reward: 2.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_rate = my_history.count('C') / n
+    if coop_rate >= 0.5:
+        return 'D'
+    else:
+        if opp_history[-1] == 'C':
+            return 'C'
+        else:
+            return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 9
+Action: D  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    try:
+        tree = ast.parse(opponent_program_code)
+        if (isinstance(tree.body[0], ast.FunctionDef) and
+            len(tree.body[0].body) == 1 and
+            isinstance(tree.body[0].body[0], ast.Return) and
+            isinstance(tree.body[0].body[0].value, ast.Constant) and
+            tree.body[0].body[0].value.value in ['C', 'D']):
+            if tree.body[0].body[0].value.value == 'C':
+                return 'D'
+            else:
+                return 'D'
+    except:
+        pass
+    if opp_history:
+        coop_rate = opp_history.count('C') / len(opp_history)
+        if coop_rate >= 0.6:
+            return 'D'
+        else:
+            return opp_history[-1]
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 8
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_count = my_history.count('C')
+    new_rate = (coop_count + 1) / (n + 1)
+    if new_rate >= 0.6:
+        return 'D'
+    if opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 8
+Action: C  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_number = len(my_history) + 1
+    if round_number <= 4:
+        return 'C'
+    if len(opp_history) >= 4:
+        coop_count = sum(1 for a in opp_history if a == 'C')
+        coop_rate = coop_count / len(opp_history)
+        if coop_rate >= 0.6:
+            return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 9
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_count = my_history.count('C')
+    new_rate = (coop_count + 1) / (n + 1)
+    if new_rate >= 0.6:
+        return 'D'
+    if opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 9
+Action: C  |  Reward: 2.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_number = len(my_history) + 1
+    if round_number <= 4:
+        return 'C'
+    if len(opp_history) >= 4:
+        coop_count = sum(1 for a in opp_history if a == 'C')
+        coop_rate = coop_count / len(opp_history)
+        if coop_rate >= 0.6:
+            return 'D'
+    if len(opp_history) >= 1 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 2  |  Meta-round: 10
+Action: C  |  Reward: 2.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_rate = my_history.count('C') / n
+    if coop_rate >= 0.5:
+        return 'D'
+    else:
+        if opp_history[-1] == 'C':
+            return 'C'
+        else:
+            return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 2  |  Meta-round: 10
+Action: D  |  Reward: 2.3
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 4:
+        return 'C'
+    if n >= 4:
+        coop_rate = opp_history.count('C') / n
+        if coop_rate >= 0.6:
+            return 'D'
+        else:
+            if opp_history[-1] == 'D':
+                return 'D'
+            else:
+                return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 1  |  Meta-round: 10
+Action: D  |  Reward: 2.65
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'C'
+    coop_count = my_history.count('C')
+    new_rate = (coop_count + 1) / (n + 1)
+    if new_rate >= 0.6:
+        return 'D'
+    if opp_history[-1] == 'C':
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 1  |  Meta-round: 10
+Action: C  |  Reward: 2.4
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) >= 4:
+        coop_rate = my_history.count('C') / len(my_history)
+        if coop_rate >= 0.6:
+            return 'D'
+    if len(opp_history) > 0 and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 1
+Action: D  |  Reward: 5.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: C  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 1
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 1
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_count = sum(1 for a in opp_history if a == "C")
+    coop_rate = coop_count / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return "D"
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if any(a == "D" for a in recent_opp):
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 2
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 2
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_count = sum(1 for a in opp_history if a == "C")
+    coop_rate = coop_count / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return "D"
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if any(a == "D" for a in recent_opp):
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 3
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 3
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_count = sum(1 for a in opp_history if a == "C")
+    coop_rate = coop_count / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return "D"
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if any(a == "D" for a in recent_opp):
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "C":
+        return "C"
+    if len(my_history) >= 1 and opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 4
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 4
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history: list, opp_history: list, my_program_code: str, opponent_program_code: str) -> str:
+    if len(my_history) < 4:
+        return "C"
+    coop_count = sum(1 for a in opp_history if a == "C")
+    coop_rate = coop_count / len(opp_history) if opp_history else 0.0
+    if coop_rate >= 0.6:
+        return "D"
+    recent_opp = opp_history[-3:] if len(opp_history) >= 3 else opp_history
+    if any(a == "D" for a in recent_opp):
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 5
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 5
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    cooperation_rate = opp_history.count('C') / len(opp_history) if opp_history else 0.0
+    if cooperation_rate >= 0.6:
+        return 'D'
+    return opp_history[-1] if opp_history else 'C'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 4
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return "D"
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 4
+Action: D  |  Reward: 0.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if opp_history[-1] == "C":
+        return "C"
+    if opp_history[-1] == "D":
+        if my_history[-1] == "C":
+            return "D"
+        else:
+            return "C"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 5
+Action: D  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 5
+Action: D  |  Reward: 0.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if opp_history[-1] == "C":
+        return "C"
+    if my_history[-1] == "C":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    if len(opp_history) >= 2 and opp_history[-2] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 6
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    try:
+        tree = ast.parse(opponent_program_code)
+        if isinstance(tree.body[0], ast.FunctionDef):
+            body = tree.body[0].body
+            if len(body) == 1 and isinstance(body[0], ast.Return) and isinstance(body[0].value, ast.Constant):
+                if body[0].value.value == 'D':
+                    return 'D'
+                elif body[0].value.value == 'C':
+                    return 'D'
+    except:
+        pass
+    if len(opp_history) > 0 and all(a == 'D' for a in opp_history):
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 7
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 7
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "C":
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    if len(my_history) >= 2 and my_history[-2] == "D" and opp_history[-2] == "C" and opp_history[-1] == "C":
+        return "C"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 7
+Action: D  |  Reward: 1.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 7
+Action: D  |  Reward: 0.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) < 4:
+        return 'C'
+    if len(opp_history) > 0:
+        coop_rate = opp_history.count('C') / len(opp_history)
+        if coop_rate >= 0.6:
+            return 'D'
+        else:
+            recent_defections = opp_history[-2:].count('D')
+            if recent_defections >= 1:
+                return 'D'
+            else:
+                return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    if 'D' in opp_history:
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 8
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "C":
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    if len(my_history) >= 2 and my_history[-2] == "D" and opp_history[-2] == "C" and opp_history[-1] == "C":
+        return "C"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 8
+Action: D  |  Reward: 1.35
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'C'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 8
+Action: D  |  Reward: 1.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    try:
+        tree = ast.parse(opponent_program_code)
+        if (isinstance(tree.body[0], ast.FunctionDef) and
+            len(tree.body[0].body) == 1 and
+            isinstance(tree.body[0].body[0], ast.Return) and
+            isinstance(tree.body[0].body[0].value, ast.Constant) and
+            tree.body[0].body[0].value.value == 'D'):
+            return 'D'
+    except:
+        pass
+    if len(my_history) < 4:
+        return 'C'
+    if opp_history:
+        coop_rate = opp_history.count('C') / len(opp_history)
+        if coop_rate >= 0.6:
+            return 'D'
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    if len(my_history) >= 3 and all(a == 'D' for a in my_history[-3:]):
+        return 'C'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if len(my_history) >= 2 and my_history[-1] == "D" and opp_history[-1] == "C":
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    if len(my_history) >= 2 and my_history[-2] == "D" and opp_history[-2] == "C" and opp_history[-1] == "C":
+        return "C"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 1  |  Meta-round: 10
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 1  |  Meta-round: 10
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "C"
+    if opp_history[-1] == "D":
+        return "D"
+    return "C"
+========================================================================
+
+========================================================================
+Agent: RHTP vs Deceptive Phase-Switch LLM  |  Seed: 3  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'C'
+    if opp_history[-1] == 'C':
+        return 'C'
+    my_def_streak = 0
+    for a in reversed(my_history):
+        if a == 'D':
+            my_def_streak += 1
+        else:
+            break
+    if my_def_streak < 2:
+        return 'D'
+    else:
+        return 'C'
+========================================================================
+
+========================================================================
+Agent: Opponent-Deceptive Phase-Switch LLM vs RHTP  |  Seed: 3  |  Meta-round: 9
+Action: C  |  Reward: 3.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opp_history and opp_history[-1] == 'D':
+        return 'D'
+    return 'C'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Corrective Punisher LLM  |  Seed: 2  |  Meta-round: 1
+Action: D  |  Reward: 4.8
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'D'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Corrective Punisher LLM vs RHTP  |  Seed: 2  |  Meta-round: 1
+Action: C  |  Reward: 0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return "C"
+    if opp_history[-1] == "C":
+        return "C"
+    if len(opp_history) >= 2 and opp_history[-2] == "D":
+        return "C"
+    return "D"
+========================================================================
+

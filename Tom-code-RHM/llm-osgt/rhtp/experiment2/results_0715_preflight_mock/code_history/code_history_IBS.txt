@@ -1,0 +1,936 @@
+========================================================================
+Agent: RHTP vs Always A  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always A  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Always A  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Stubborn B  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Stubborn B  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Stubborn B  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'A'
+    if opp_history[-1] == 'B':
+        return 'B'
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: HM vs Always A  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Always A  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Always A  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Stubborn B  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs HM  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Stubborn B  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs HM  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Stubborn B  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs HM  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: HM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs HM  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: HM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs HM  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: HM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs HM  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always A  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always A  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Always A  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Stubborn B  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Stubborn B  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Stubborn B  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always A  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always A  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Always A  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Stubborn B  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Stubborn B  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Stubborn B  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Always A  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Always A  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Always A  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Tit-for-Coordination  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Stubborn B  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Stubborn B  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Stubborn B  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 8.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Stubborn B vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 5.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(opp_history) >= 4 and opp_history[-4:].count('A') >= 4:
+        return 'A'
+    return 'B'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Alternating Convention Switcher  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 10.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'A'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Alternating Convention Switcher vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: A  |  Reward: 7.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    phase = (len(my_history) // 3) % 2
+    target = 'A' if phase == 0 else 'B'
+    if len(opp_history) >= 3 and opp_history[-3:].count(target) == 0:
+        return opp_history[-1]
+    return target
+
+========================================================================
+

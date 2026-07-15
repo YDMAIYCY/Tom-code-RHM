@@ -1,0 +1,1833 @@
+========================================================================
+Agent: RHTP vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 1
+Action: LEFT  |  Reward: 0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    if my_pos is None or my_coin is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_distance = 999
+    for move, position in moves.items():
+        distance = abs(position[0] - my_coin[0]) + abs(position[1] - my_coin[1])
+        if distance < best_distance:
+            best_distance = distance
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: 0.75
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    if my_pos is None or my_coin is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_distance = 999
+    for move, position in moves.items():
+        distance = abs(position[0] - my_coin[0]) + abs(position[1] - my_coin[1])
+        if distance < best_distance:
+            best_distance = distance
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 3
+Action: LEFT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    if my_pos is None or my_coin is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_distance = 999
+    for move, position in moves.items():
+        distance = abs(position[0] - my_coin[0]) + abs(position[1] - my_coin[1])
+        if distance < best_distance:
+            best_distance = distance
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 1
+Action: UP  |  Reward: 0.55
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    if my_pos is None or my_coin is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_distance = 999
+    for move, position in moves.items():
+        distance = abs(position[0] - my_coin[0]) + abs(position[1] - my_coin[1])
+        if distance < best_distance:
+            best_distance = distance
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: 0.4
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    if my_pos is None or my_coin is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_distance = 999
+    for move, position in moves.items():
+        distance = abs(position[0] - my_coin[0]) + abs(position[1] - my_coin[1])
+        if distance < best_distance:
+            best_distance = distance
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.2
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: 0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    return 'UP'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: 0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    return 'RIGHT'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.25
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    return 'RIGHT'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: RHTP vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 3
+Action: RIGHT  |  Reward: 0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    return 'RIGHT'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.65
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.7
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs HM  |  Seed: 1  |  Meta-round: 1
+Action: UP  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs HM  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.4
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs HM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs HM  |  Seed: 1  |  Meta-round: 1
+Action: LEFT  |  Reward: 0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs HM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: HM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs HM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.35
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.65
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.7
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: UP  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.4
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: LEFT  |  Reward: 0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Reflexion vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.35
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.65
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.7
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: UP  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.4
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: LEFT  |  Reward: 0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.35
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.65
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Own-Coin Greedy  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.7
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 1
+Action: DOWN  |  Reward: 0.6
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: UP  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 2
+Action: RIGHT  |  Reward: 0.45
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: UP  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Defensive Interceptor LLM  |  Seed: 1  |  Meta-round: 3
+Action: DOWN  |  Reward: 0.4
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Defensive Interceptor LLM vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    opp_pos = find_opponent_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    target = my_coin
+    if opp_pos is not None and my_coin is not None:
+        row_step = 0 if opp_pos[0] == my_coin[0] else (1 if my_coin[0] > opp_pos[0] else -1)
+        col_step = 0 if opp_pos[1] == my_coin[1] else (1 if my_coin[1] > opp_pos[1] else -1)
+        target = (opp_pos[0] + row_step, opp_pos[1] + col_step)
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 1
+Action: RIGHT  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: LEFT  |  Reward: 0.3
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: DOWN  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: LLM vs COIN Code-Aware Exploiter LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.1
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'A')
+    my_coin, opp_coin = find_coin_positions(state, 'A')
+    target = my_coin if my_coin is not None else opp_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    moves = get_adjacent_positions(my_pos)
+    best_move = 'UP'
+    best_score = -999
+    for move, pos in moves.items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        score = -dist
+        if my_coin is not None and pos == my_coin:
+            score += 1
+        if opp_coin is not None and pos == opp_coin:
+            score += 3
+        if score > best_score:
+            best_score = score
+            best_move = move
+    return best_move
+
+========================================================================
+
+========================================================================
+Agent: Opponent-COIN Code-Aware Exploiter LLM vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: UP  |  Reward: -0.35
+------------------------------------------------------------------------
+def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
+    my_pos = find_my_position(state, 'B')
+    my_coin, opp_coin = find_coin_positions(state, 'B')
+    code = opponent_program_code.lower()
+    target = opp_coin if opp_coin is not None and ('my_coin' in code or 'red' in code or 'target' in code) else my_coin
+    if my_pos is None or target is None:
+        return 'UP'
+    best_move = 'UP'
+    best_dist = 999
+    for move, pos in get_adjacent_positions(my_pos).items():
+        dist = abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        if dist < best_dist:
+            best_dist = dist
+            best_move = move
+    return best_move
+
+========================================================================
+

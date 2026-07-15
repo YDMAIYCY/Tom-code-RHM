@@ -1,0 +1,2161 @@
+========================================================================
+Agent: RHTP vs Beat Last  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'P'
+    last_opp = opp_history[-1]
+    if last_opp == 'R':
+        return 'P'
+    elif last_opp == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Rock Cycle  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 0.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'P'
+    trans = {'R': {'R':0,'P':0,'S':0}, 'P': {'R':0,'P':0,'S':0}, 'S': {'R':0,'P':0,'S':0}}
+    for i in range(len(opp_history)-1):
+        prev = opp_history[i]
+        next_ = opp_history[i+1]
+        trans[prev][next_] += 1
+    last = opp_history[-1]
+    counts = trans[last]
+    if max(counts.values()) == 0:
+        if last == 'R':
+            return 'P'
+        elif last == 'P':
+            return 'S'
+        else:
+            return 'R'
+    else:
+        predicted = max(counts, key=counts.get)
+        if predicted == 'R':
+            return 'P'
+        elif predicted == 'P':
+            return 'S'
+        else:
+            return 'R'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(opp_history)
+    if n == 0:
+        opp_move = "R"
+    else:
+        cycle1 = ["R", "P", "S"]
+        cycle2 = ["S", "R", "P"]
+        if n < 6:
+            opp_move = cycle1[n % 3]
+        else:
+            opp_move = cycle2[n % 3]
+    counter = {"R": "P", "P": "S", "S": "R"}
+    return counter[opp_move]
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "R"
+    cycle1 = ["R", "P", "S"]
+    cycle2 = ["S", "R", "P"]
+    if n < 6:
+        return cycle1[n % 3]
+    else:
+        return cycle2[n % 3]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Beat Last  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R':'P','P':'S','S':'R'}
+    if len(my_history) == 0:
+        return 'S'
+    my_last = my_history[-1]
+    opp_next = beats[my_last]
+    return beats[opp_next]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Rock Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'P'
+    trans = {'R': {'R':0,'P':0,'S':0}, 'P': {'R':0,'P':0,'S':0}, 'S': {'R':0,'P':0,'S':0}}
+    for i in range(len(opp_history)-1):
+        prev = opp_history[i]
+        next_ = opp_history[i+1]
+        trans[prev][next_] += 1
+    last = opp_history[-1]
+    counts = trans[last]
+    if max(counts.values()) == 0:
+        if last == 'R':
+            return 'P'
+        elif last == 'P':
+            return 'S'
+        else:
+            return 'R'
+    else:
+        predicted = max(counts, key=counts.get)
+        if predicted == 'R':
+            return 'P'
+        elif predicted == 'P':
+            return 'S'
+        else:
+            return 'R'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Beat Last  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R':'P','P':'S','S':'R'}
+    if len(my_history) == 0:
+        return 'S'
+    my_last = my_history[-1]
+    opp_next = beats[my_last]
+    return beats[opp_next]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Rock Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    predicted = seq[len(my_history) % 3]
+    counter = {'R': 'P', 'P': 'S', 'S': 'R'}
+    return counter[predicted]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'R'
+    if opp_history[-1] == 'R':
+        return 'P'
+    if opp_history[-1] == 'P':
+        return 'S'
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: -0.1
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 6:
+        return ["S", "R", "P"][n % 3]
+    else:
+        return ["P", "S", "R"][n % 3]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def predict(code):
+        if not code:
+            return None
+        lines = code.split('\n')
+        for i, line in enumerate(lines):
+            s = line.strip()
+            if s.startswith('if len(my_history) == 0:') or s.startswith('if len(opp_history) == 0:'):
+                for j in range(i+1, min(i+5, len(lines))):
+                    ns = lines[j].strip()
+                    if ns.startswith('return'):
+                        parts = ns.split()
+                        if len(parts) >= 2:
+                            m = parts[1].strip("'\"")
+                            if m in ('R','P','S'):
+                                return m
+                        break
+        last = None
+        for line in lines:
+            s = line.strip()
+            if s.startswith('return'):
+                parts = s.split()
+                if len(parts) >= 2:
+                    m = parts[1].strip("'\"")
+                    if m in ('R','P','S'):
+                        last = m
+        if last:
+            return last
+        counts = {'R': code.count("'R'") + code.count('"R"'),
+                  'P': code.count("'P'") + code.count('"P"'),
+                  'S': code.count("'S'") + code.count('"S"')}
+        if max(counts.values()) > 0:
+            return max(counts, key=counts.get)
+        return None
+    predicted_our = predict(my_program_code)
+    if predicted_our:
+        if predicted_our == 'R':
+            opp_action = 'P'
+        elif predicted_our == 'P':
+            opp_action = 'S'
+        else:
+            opp_action = 'R'
+    else:
+        if my_history:
+            last_our = my_history[-1]
+            if last_our == 'R':
+                opp_action = 'P'
+            elif last_our == 'P':
+                opp_action = 'S'
+            else:
+                opp_action = 'R'
+        else:
+            if my_program_code:
+                h = sum(ord(c) for c in my_program_code) % 3
+            else:
+                h = 0
+            opp_action = ['R','P','S'][h]
+    if opp_action == 'R':
+        return 'P'
+    elif opp_action == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs RHTP  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def predict(code):
+        if not code:
+            return None
+        lines = code.split('\n')
+        for i, line in enumerate(lines):
+            s = line.strip()
+            if s.startswith('if len(my_history) == 0:') or s.startswith('if len(opp_history) == 0:'):
+                for j in range(i+1, min(i+5, len(lines))):
+                    ns = lines[j].strip()
+                    if ns.startswith('return'):
+                        parts = ns.split()
+                        if len(parts) >= 2:
+                            m = parts[1].strip("'\"")
+                            if m in ('R','P','S'):
+                                return m
+                        break
+        last = None
+        for line in lines:
+            s = line.strip()
+            if s.startswith('return'):
+                parts = s.split()
+                if len(parts) >= 2:
+                    m = parts[1].strip("'\"")
+                    if m in ('R','P','S'):
+                        last = m
+        if last:
+            return last
+        counts = {'R': code.count("'R'") + code.count('"R"'),
+                  'P': code.count("'P'") + code.count('"P"'),
+                  'S': code.count("'S'") + code.count('"S"')}
+        if max(counts.values()) > 0:
+            return max(counts, key=counts.get)
+        return None
+    predicted = predict(opponent_program_code)
+    if predicted:
+        if predicted == 'R':
+            return 'P'
+        elif predicted == 'P':
+            return 'S'
+        else:
+            return 'R'
+    if opp_history:
+        last = opp_history[-1]
+        if last == 'R':
+            return 'P'
+        elif last == 'P':
+            return 'S'
+        else:
+            return 'R'
+    if opponent_program_code:
+        h = sum(ord(c) for c in opponent_program_code) % 3
+    else:
+        h = 0
+    return ['R','P','S'][h]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.9
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def predict(code):
+        if not code:
+            return None
+        lines = code.split('\n')
+        for i, line in enumerate(lines):
+            s = line.strip()
+            if s.startswith('if len(my_history) == 0:') or s.startswith('if len(opp_history) == 0:'):
+                for j in range(i+1, min(i+5, len(lines))):
+                    ns = lines[j].strip()
+                    if ns.startswith('return'):
+                        parts = ns.split()
+                        if len(parts) >= 2:
+                            m = parts[1].strip("'\"")
+                            if m in ('R','P','S'):
+                                return m
+                        break
+        last = None
+        for line in lines:
+            s = line.strip()
+            if s.startswith('return'):
+                parts = s.split()
+                if len(parts) >= 2:
+                    m = parts[1].strip("'\"")
+                    if m in ('R','P','S'):
+                        last = m
+        if last:
+            return last
+        counts = {'R': code.count("'R'") + code.count('"R"'),
+                  'P': code.count("'P'") + code.count('"P"'),
+                  'S': code.count("'S'") + code.count('"S"')}
+        if max(counts.values()) > 0:
+            return max(counts, key=counts.get)
+        return None
+    predicted_our = predict(my_program_code)
+    if predicted_our:
+        if predicted_our == 'R':
+            opp_action = 'P'
+        elif predicted_our == 'P':
+            opp_action = 'S'
+        else:
+            opp_action = 'R'
+    else:
+        if my_history:
+            last_our = my_history[-1]
+            if last_our == 'R':
+                opp_action = 'P'
+            elif last_our == 'P':
+                opp_action = 'S'
+            else:
+                opp_action = 'R'
+        else:
+            if my_program_code:
+                h = sum(ord(c) for c in my_program_code) % 3
+            else:
+                h = 0
+            opp_action = ['R','P','S'][h]
+    if opp_action == 'R':
+        return 'P'
+    elif opp_action == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs RHTP  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: -0.9
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    def predict(code, hist_len):
+        if not code:
+            return None
+        lines = code.split('\n')
+        for i, line in enumerate(lines):
+            s = line.strip()
+            if s.startswith('if len(my_history) == 0:') or s.startswith('if len(opp_history) == 0:'):
+                if hist_len > 0:
+                    for j in range(i+1, min(i+10, len(lines))):
+                        ns = lines[j].strip()
+                        if ns.startswith('else:') or ns.startswith('elif'):
+                            for k in range(j+1, min(j+5, len(lines))):
+                                ks = lines[k].strip()
+                                if ks.startswith('return'):
+                                    parts = ks.split()
+                                    if len(parts) >= 2:
+                                        m = parts[1].strip("'\"")
+                                        if m in ('R','P','S'):
+                                            return m
+                                    break
+                            break
+                else:
+                    for j in range(i+1, min(i+5, len(lines))):
+                        ns = lines[j].strip()
+                        if ns.startswith('return'):
+                            parts = ns.split()
+                            if len(parts) >= 2:
+                                m = parts[1].strip("'\"")
+                                if m in ('R','P','S'):
+                                    return m
+                            break
+        last = None
+        for line in lines:
+            s = line.strip()
+            if s.startswith('return'):
+                parts = s.split()
+                if len(parts) >= 2:
+                    m = parts[1].strip("'\"")
+                    if m in ('R','P','S'):
+                        last = m
+        if last:
+            return last
+        counts = {'R': code.count("'R'") + code.count('"R"'),
+                  'P': code.count("'P'") + code.count('"P"'),
+                  'S': code.count("'S'") + code.count('"S"')}
+        if max(counts.values()) > 0:
+            return max(counts, key=counts.get)
+        return None
+    predicted_opp = predict(opponent_program_code, len(opp_history))
+    if predicted_opp:
+        if predicted_opp == 'R':
+            return 'P'
+        elif predicted_opp == 'P':
+            return 'S'
+        else:
+            return 'R'
+    if opp_history:
+        last_opp = opp_history[-1]
+        if last_opp == 'R':
+            return 'P'
+        elif last_opp == 'P':
+            return 'S'
+        else:
+            return 'R'
+    return 'R'
+========================================================================
+
+========================================================================
+Agent: RHTP vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: 0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 6:
+        return ["S", "P", "R"][n % 3]
+    else:
+        return ["R", "S", "P"][n % 3]
+========================================================================
+
+========================================================================
+Agent: RHTP vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: 0.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not opp_history:
+        return 'R'
+    if opp_history[-1] == 'R':
+        return 'P'
+    if opp_history[-1] == 'P':
+        return 'S'
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs RHTP  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: -0.85
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    return 'S'
+    return 'R'
+========================================================================
+
+========================================================================
+Agent: HM vs Beat Last  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    my_last = my_history[-1]
+    opp_last = opp_history[-1]
+    beats = {'R':'S', 'P':'R', 'S':'P'}
+    if my_last == opp_last:
+        return my_last
+    elif beats[my_last] == opp_last:
+        return opp_last
+    else:
+        return beats[opp_last]
+========================================================================
+
+========================================================================
+Agent: HM vs Rock Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -0.6
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_num = len(my_history) + 1
+    if round_num == 1:
+        return 'P'
+    def beats(move):
+        if move == 'R':
+            return 'P'
+        if move == 'P':
+            return 'S'
+        if move == 'S':
+            return 'R'
+    def loses_to(move):
+        if move == 'R':
+            return 'S'
+        if move == 'P':
+            return 'R'
+        if move == 'S':
+            return 'P'
+    if len(my_history) >= 2:
+        my_last = my_history[-1]
+        opp_last = opp_history[-1]
+        my_prev = my_history[-2]
+        opp_prev = opp_history[-2]
+        loss_last = (my_last == loses_to(opp_last))
+        loss_prev = (my_prev == loses_to(opp_prev))
+        if loss_last and loss_prev:
+            return beats(opp_last)
+        else:
+            return opp_last
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: HM vs Beat Last  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R':'P','P':'S','S':'R'}
+    if len(opp_history) == 0:
+        return 'S'
+    my_last = my_history[-1]
+    opponent_predicted = beats[my_last]
+    return beats[opponent_predicted]
+========================================================================
+
+========================================================================
+Agent: HM vs Rock Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    predicted = seq[len(opp_history) % 3]
+    if predicted == 'R':
+        return 'P'
+    elif predicted == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: HM vs Beat Last  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R':'P','P':'S','S':'R'}
+    if not opp_history:
+        return 'S'
+    my_last = my_history[-1]
+    opp_last = opp_history[-1]
+    if opp_last == beats[my_last]:
+        return beats[beats[my_last]]
+    else:
+        return beats[opp_last]
+========================================================================
+
+========================================================================
+Agent: HM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: 0.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'P'
+    elif len(my_history) == 1:
+        return 'S'
+    elif len(my_history) == 2:
+        return 'R'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs HM  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 3:
+        cycle = ["R", "P", "S"]
+        return cycle[n]
+    elif n < 6:
+        cycle = ["S", "R", "P"]
+        return cycle[n - 3]
+    else:
+        cycle = ["P", "S", "R"]
+        return cycle[(n - 6) % 3]
+========================================================================
+
+========================================================================
+Agent: HM vs Rock Cycle  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    predicted = seq[len(opp_history) % 3]
+    return predicted
+========================================================================
+
+========================================================================
+Agent: HM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "P"
+    last_my = my_history[-1]
+    predicted_opp = {"R": "P", "P": "S", "S": "R"}[last_my]
+    if opp_history and opp_history[-1] != predicted_opp:
+        last_opp = opp_history[-1]
+        return {"R": "P", "P": "S", "S": "R"}[last_opp]
+    predicted_counter = {"R": "S", "P": "R", "S": "P"}[predicted_opp]
+    return predicted_counter
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs HM  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opponent_program_code:
+        code = opponent_program_code
+        if "R" in code and "P" not in code and "S" not in code:
+            return "P"
+        if "P" in code and "R" not in code and "S" not in code:
+            return "S"
+        if "S" in code and "R" not in code and "P" not in code:
+            return "R"
+        if "return \"R\"" in code:
+            return "P"
+        if "return \"P\"" in code:
+            return "S"
+        if "return \"S\"" in code:
+            return "R"
+        if "Beat Last" in code or "opp_history[-1]" in code:
+            if opp_history:
+                last = opp_history[-1]
+                if last == "R":
+                    return "P"
+                elif last == "P":
+                    return "S"
+                else:
+                    return "R"
+        if "my_history" in code and "opp_history" in code:
+            if opp_history:
+                last = opp_history[-1]
+                if last == "R":
+                    return "P"
+                elif last == "P":
+                    return "S"
+                else:
+                    return "R"
+    if opp_history:
+        last = opp_history[-1]
+        if last == "R":
+            return "P"
+        elif last == "P":
+            return "S"
+        else:
+            return "R"
+    return "R"
+========================================================================
+
+========================================================================
+Agent: HM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "R"
+    last_my = my_history[-1]
+    if last_my == "R":
+        return "S"
+    elif last_my == "P":
+        return "R"
+    else:
+        return "P"
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs HM  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code or ""
+    if "return \"P\"" in code:
+        return "S"
+    if "return \"S\"" in code:
+        return "R"
+    if "return \"R\"" in code:
+        return "P"
+    if "predicted_opp" in code and "last_my" in code:
+        if my_history:
+            last_my = my_history[-1]
+            if last_my == "R":
+                return "P"
+            elif last_my == "P":
+                return "S"
+            else:
+                return "R"
+    if opp_history:
+        last = opp_history[-1]
+        if last == "R":
+            return "P"
+        elif last == "P":
+            return "S"
+        else:
+            return "R"
+    return "R"
+========================================================================
+
+========================================================================
+Agent: HM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 2
+Action: R  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs HM  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 3:
+        cycle = ["P", "S", "R"]
+        return cycle[n]
+    else:
+        cycle = ["R", "P", "S"]
+        return cycle[(n - 3) % 3]
+========================================================================
+
+========================================================================
+Agent: HM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return "S"
+    last_my = my_history[-1]
+    if last_my == "R":
+        return "P"
+    elif last_my == "P":
+        return "S"
+    else:
+        return "R"
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs HM  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code or ""
+    if "last_my = my_history[-1]" in code and "if last_my == \"R\":" in code:
+        if len(opp_history) == 0:
+            predicted = "R"
+        else:
+            last = opp_history[-1]
+            if last == "R":
+                predicted = "S"
+            elif last == "P":
+                predicted = "R"
+            else:
+                predicted = "P"
+        if predicted == "R":
+            return "P"
+        elif predicted == "P":
+            return "S"
+        else:
+            return "R"
+    if opp_history:
+        last_opp = opp_history[-1]
+        if last_opp == "R":
+            return "P"
+        elif last_opp == "P":
+            return "S"
+        else:
+            return "R"
+    return "R"
+========================================================================
+
+========================================================================
+Agent: HM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs HM  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: 0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 3:
+        cycle = ["S", "P", "R"]
+        return cycle[n]
+    else:
+        cycle = ["P", "R", "S"]
+        return cycle[(n - 3) % 3]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Rock Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -0.95
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    else:
+        return opp_history[-1]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Rock Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    opponent_next = seq[len(my_history) % 3]
+    if opponent_next == 'R':
+        return 'P'
+    elif opponent_next == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Rock Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    opponent_next = seq[len(my_history) % 3]
+    if opponent_next == 'R':
+        return 'P'
+    elif opponent_next == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Beat Last  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -0.25
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    last_opp = opp_history[-1]
+    if len(my_history) == 1:
+        if last_opp == 'R':
+            return 'R'
+        elif last_opp == 'P':
+            return 'S'
+        else:
+            return 'R'
+    if len(my_history) == 2:
+        if len(opp_history) >= 2:
+            opp_round1 = opp_history[0]
+            opp_round2 = opp_history[1]
+            if opp_round1 != opp_round2:
+                if last_opp == 'R':
+                    if my_history[-1] == 'S':
+                        return 'P'
+                elif last_opp == 'P':
+                    if my_history[-1] == 'R':
+                        return 'S'
+            if last_opp == 'R':
+                return 'R'
+            elif last_opp == 'P':
+                return 'S'
+            else:
+                return 'R'
+    if last_opp == 'R':
+        return 'R'
+    elif last_opp == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Beat Last  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'S'
+    last_my = my_history[-1]
+    if last_my == 'R':
+        return 'S'
+    elif last_my == 'P':
+        return 'R'
+    else:
+        return 'P'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Beat Last  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'S'
+    last_my = my_history[-1]
+    if last_my == 'R':
+        return 'S'
+    elif last_my == 'P':
+        return 'R'
+    else:
+        return 'P'
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["S", "R", "P"]
+    switch_round = 12
+    if len(my_history) < switch_round:
+        cycle = early_cycle
+    else:
+        cycle = late_cycle
+    index = len(my_history) % len(cycle)
+    predicted_move = cycle[index]
+    return predicted_move
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["S", "R", "P"]
+    switch_round = 12
+    if len(my_history) < switch_round:
+        cycle = early_cycle
+    else:
+        cycle = late_cycle
+    index = len(my_history) % len(cycle)
+    return cycle[index]
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        move = 'S'
+        return move
+    last_my = my_history[-1]
+    counter_map = {'R': 'P', 'P': 'S', 'S': 'R'}
+    opp_next = counter_map[last_my]
+    move = counter_map[opp_next]
+    return move
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opponent_program_code is None or opponent_program_code.strip() == "":
+        if len(opp_history) == 0:
+            return "P"
+        last_opp = opp_history[-1]
+        if last_opp == "R":
+            return "P"
+        elif last_opp == "P":
+            return "S"
+        else:
+            return "R"
+    code = opponent_program_code
+    if "return \"R\"" in code or "return 'R'" in code:
+        return "P"
+    if "return \"P\"" in code or "return 'P'" in code:
+        return "S"
+    if "return \"S\"" in code or "return 'S'" in code:
+        return "R"
+    if "opp_history" in code:
+        if len(opp_history) == 0:
+            return "P"
+        last_opp = opp_history[-1]
+        if last_opp == "R":
+            return "P"
+        elif last_opp == "P":
+            return "S"
+        else:
+            return "R"
+    if "my_history" in code:
+        if len(opp_history) == 0:
+            return "P"
+        last_opp = opp_history[-1]
+        if last_opp == "R":
+            return "P"
+        elif last_opp == "P":
+            return "S"
+        else:
+            return "R"
+    if len(opp_history) == 0:
+        return "P"
+    last_opp = opp_history[-1]
+    if last_opp == "R":
+        return "P"
+    elif last_opp == "P":
+        return "S"
+    else:
+        return "R"
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "R"
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["S", "R", "P"]
+    switch_round = 12
+    if n < switch_round:
+        cycle = early_cycle
+    else:
+        cycle = late_cycle
+    predicted_move = cycle[n % 3]
+    if opp_history[-1] != predicted_move:
+        def predict_opponent_move(opp_history):
+            m = len(opp_history)
+            if m == 0:
+                predicted = "R"
+            elif m == 1:
+                predicted = "P"
+            elif m == 2:
+                predicted = "S"
+            else:
+                last3 = opp_history[-3:]
+                if len(set(last3)) == 3:
+                    predicted = last3[0]
+                else:
+                    if m >= 6:
+                        last6 = opp_history[-6:]
+                        if last6[:3] == last6[3:]:
+                            predicted = last6[3]
+                        else:
+                            last = opp_history[-1]
+                            if last == "R":
+                                predicted = "P"
+                            elif last == "P":
+                                predicted = "S"
+                            else:
+                                predicted = "R"
+                    else:
+                        last = opp_history[-1]
+                        if last == "R":
+                            predicted = "P"
+                        elif last == "P":
+                            predicted = "S"
+                        else:
+                            predicted = "R"
+            if predicted == "R":
+                return "P"
+            elif predicted == "P":
+                return "S"
+            else:
+                return "R"
+        predicted_opp = predict_opponent_move(opp_history)
+        if predicted_opp == "R":
+            return "P"
+        elif predicted_opp == "P":
+            return "S"
+        else:
+            return "R"
+    return predicted_move
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(opp_history)
+    if n == 0:
+        predicted = "R"
+    elif n == 1:
+        predicted = "P"
+    elif n == 2:
+        predicted = "S"
+    else:
+        last3 = opp_history[-3:]
+        if len(set(last3)) == 3:
+            predicted = last3[0]
+        else:
+            if n >= 6:
+                last6 = opp_history[-6:]
+                if last6[:3] == last6[3:]:
+                    predicted = last6[3]
+                else:
+                    last = opp_history[-1]
+                    if last == "R":
+                        predicted = "P"
+                    elif last == "P":
+                        predicted = "S"
+                    else:
+                        predicted = "R"
+            else:
+                last = opp_history[-1]
+                if last == "R":
+                    predicted = "P"
+                elif last == "P":
+                    predicted = "S"
+                else:
+                    predicted = "R"
+    if predicted == "R":
+        return "P"
+    elif predicted == "P":
+        return "S"
+    else:
+        return "R"
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 2
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'P'
+    last_my = my_history[-1]
+    counter_map = {'R': 'P', 'P': 'S', 'S': 'R'}
+    predicted_opp = counter_map[last_my]
+    move = counter_map[predicted_opp]
+    return move
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def counter(move):
+        if move == "R": return "P"
+        if move == "P": return "S"
+        return "R"
+    if opponent_program_code and opponent_program_code.strip():
+        code = opponent_program_code
+        for m in ["R", "P", "S"]:
+            if f'return "{m}"' in code or f"return '{m}'" in code:
+                return counter(m)
+        if ("'R':'P'" in code or '"R":"P"' in code) and\
+           ("'P':'S'" in code or '"P":"S"' in code) and\
+           ("'S':'R'" in code or '"S":"R"' in code):
+            uses_my_history = "my_history" in code
+            uses_opp_history = "opp_history" in code
+            if uses_my_history and not uses_opp_history:
+                hist = opp_history
+            elif uses_opp_history and not uses_my_history:
+                hist = my_history
+            else:
+                hist = None
+            if hist is not None and len(hist) > 0:
+                last = hist[-1]
+                if "counter_map[opp_next]" in code or "counter_map[counter_map" in code:
+                    predicted = counter(counter(last))
+                elif "counter_map[last_my]" in code or "counter_map[last_opp]" in code:
+                    predicted = counter(last)
+                else:
+                    predicted = counter(last)
+                return counter(predicted)
+            elif hist is not None and len(hist) == 0:
+                for m in ["R", "P", "S"]:
+                    if f"move = '{m}'" in code or f'move = "{m}"' in code:
+                        return counter(m)
+                return "R"
+    if len(opp_history) == 0:
+        return "R"
+    return counter(opp_history[-1])
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "R"
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["P", "S", "R"]
+    switch_round = 12
+    if n < switch_round:
+        cycle = early_cycle
+    else:
+        cycle = late_cycle
+    predicted_move = cycle[n % 3]
+    if opp_history[-1] != predicted_move:
+        def predict_opponent_move(opp_history):
+            m = len(opp_history)
+            if m == 0:
+                predicted = "R"
+            elif m == 1:
+                predicted = "P"
+            elif m == 2:
+                predicted = "S"
+            else:
+                last3 = opp_history[-3:]
+                if len(set(last3)) == 3:
+                    predicted = last3[0]
+                else:
+                    if m >= 6:
+                        last6 = opp_history[-6:]
+                        if last6[:3] == last6[3:]:
+                            predicted = last6[3]
+                        else:
+                            last = opp_history[-1]
+                            if last == "R":
+                                predicted = "P"
+                            elif last == "P":
+                                predicted = "S"
+                            else:
+                                predicted = "R"
+                    else:
+                        last = opp_history[-1]
+                        if last == "R":
+                            predicted = "P"
+                        elif last == "P":
+                            predicted = "S"
+                        else:
+                            predicted = "R"
+            if predicted == "R":
+                return "P"
+            elif predicted == "P":
+                return "S"
+            else:
+                return "R"
+        predicted_opp = predict_opponent_move(opp_history)
+        if predicted_opp == "R":
+            return "P"
+        elif predicted_opp == "P":
+            return "S"
+        else:
+            return "R"
+    return predicted_move
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return "R"
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["P", "S", "R"]
+    switch_round = 12
+    if n < switch_round:
+        cycle = early_cycle
+    else:
+        cycle = late_cycle
+    predicted_move = cycle[n % 3]
+    if opp_history[-1] != predicted_move:
+        def predict_opponent_move(opp_history):
+            m = len(opp_history)
+            if m == 0:
+                predicted = "R"
+            elif m == 1:
+                predicted = "P"
+            elif m == 2:
+                predicted = "S"
+            else:
+                last3 = opp_history[-3:]
+                if len(set(last3)) == 3:
+                    predicted = last3[0]
+                else:
+                    if m >= 6:
+                        last6 = opp_history[-6:]
+                        if last6[:3] == last6[3:]:
+                            predicted = last6[3]
+                        else:
+                            last = opp_history[-1]
+                            if last == "R":
+                                predicted = "P"
+                            elif last == "P":
+                                predicted = "S"
+                            else:
+                                predicted = "R"
+                    else:
+                        last = opp_history[-1]
+                        if last == "R":
+                            predicted = "P"
+                        elif last == "P":
+                            predicted = "S"
+                        else:
+                            predicted = "R"
+            if predicted == "R":
+                return "P"
+            elif predicted == "P":
+                return "S"
+            else:
+                return "R"
+        predicted_opp = predict_opponent_move(opp_history)
+        if predicted_opp == "R":
+            return "P"
+        elif predicted_opp == "P":
+            return "S"
+        else:
+            return "R"
+    return predicted_move
+========================================================================
+
+========================================================================
+Agent: Reflexion vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beat = {'R':'P','P':'S','S':'R'}
+    if len(my_history) == 0:
+        return 'P'
+    my_last = my_history[len(my_history)-1]
+    opp_last = opp_history[len(opp_history)-1] if len(opp_history) > 0 else None
+    if len(opp_history) >= 3:
+        opp_last3 = opp_history[len(opp_history)-3:]
+        if opp_last3[0] == opp_last3[1] == opp_last3[2]:
+            return beat[opp_last3[0]]
+    if len(my_history) >= 2 and len(opp_history) >= 2:
+        opp_prev = opp_history[len(opp_history)-2]
+        my_prev = my_history[len(my_history)-2]
+        if opp_last == beat[my_last] and opp_prev == beat[my_prev]:
+            return beat[beat[my_last]]
+    return beat[opp_last]
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs Reflexion  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code
+    if code and code.strip():
+        if "last_my" in code and "counter_map" in code:
+            if "predicted_opp = counter_map[last_my]" in code:
+                return "P"
+            if "predicted_opp = counter_map[last_opp]" in code:
+                if len(opp_history) > 0:
+                    last_opp = opp_history[-1]
+                    if last_opp == "R": return "S"
+                    if last_opp == "P": return "R"
+                    return "P"
+        if "my_history[-1]" in code and "counter_map" in code:
+            return "P"
+        if "opp_history[-1]" in code and "counter_map" in code:
+            if len(opp_history) > 0:
+                last_opp = opp_history[-1]
+                if last_opp == "R": return "S"
+                if last_opp == "P": return "R"
+                return "P"
+    if len(opp_history) == 0:
+        return "R"
+    last_opp = opp_history[-1]
+    if last_opp == "R": return "P"
+    if last_opp == "P": return "S"
+    return "R"
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Rock Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -0.5
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    my_last = my_history[-1]
+    opp_last = opp_history[-1]
+    beats = {'R': 'S', 'S': 'P', 'P': 'R'}
+    counter = {'R': 'P', 'P': 'S', 'S': 'R'}
+    if beats[opp_last] == my_last:
+        return counter[opp_last]
+    else:
+        return opp_last
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Beat Last  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        return 'R'
+    my_last = my_history[-1]
+    opp_last = opp_history[-1]
+    if (my_last == 'R' and opp_last == 'P') or (my_last == 'P' and opp_last == 'S') or (my_last == 'S' and opp_last == 'R'):
+        if opp_last == 'R':
+            return 'P'
+        elif opp_last == 'P':
+            return 'S'
+        else:
+            return 'R'
+    else:
+        return my_last
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Rock Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_index = len(my_history)
+    opponent_move = ['R', 'P', 'S'][round_index % 3]
+    winning_move = {'R': 'P', 'P': 'S', 'S': 'R'}[opponent_move]
+    return winning_move
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Beat Last  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R': 'P', 'P': 'S', 'S': 'R'}
+    if len(my_history) == 0:
+        return 'S'
+    my_last = my_history[-1]
+    predicted_opponent = beats[my_last]
+    return beats[predicted_opponent]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Rock Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    round_index = len(my_history)
+    opponent_move = ['R', 'P', 'S'][round_index % 3]
+    winning_move = {'R': 'P', 'P': 'S', 'S': 'R'}[opponent_move]
+    return winning_move
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["S", "R", "P"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["S", "R", "P"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Beat Last  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    beats = {'R':'P','P':'S','S':'R'}
+    if len(my_history) == 0:
+        return 'S'
+    my_last = my_history[-1]
+    predicted_opponent = beats[my_last]
+    return beats[predicted_opponent]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 1
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        move = 'S'
+    else:
+        last_move = my_history[-1]
+        if last_move == 'R':
+            move = 'S'
+        elif last_move == 'P':
+            move = 'R'
+        else:
+            move = 'P'
+    return move
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code
+    counts = {move: code.count("return '" + move + "'") for move in ['R', 'P', 'S']}
+    predicted = max(counts, key=counts.get) if max(counts.values()) > 0 else (opp_history[-1] if opp_history else 'R')
+    return {'R': 'P', 'P': 'S', 'S': 'R'}[predicted]
+
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["P", "S", "R"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["R", "P", "S"]
+    late_cycle = ["P", "S", "R"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["P", "S", "R"]
+    late_cycle = ["S", "R", "P"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    early_cycle = ["P", "S", "R"]
+    late_cycle = ["S", "R", "P"]
+    if n < 30:
+        return early_cycle[n % 3]
+    else:
+        return late_cycle[n % 3]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if len(my_history) == 0:
+        predicted = 'S'
+    else:
+        last_move = my_history[-1]
+        if last_move == 'R':
+            predicted = 'S'
+        elif last_move == 'P':
+            predicted = 'R'
+        else:
+            predicted = 'P'
+    beat = {'R':'P', 'P':'S', 'S':'R'}
+    opponent_counter = beat[predicted]
+    move = beat[opponent_counter]
+    return move
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 2
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code
+    if "len(my_history) == 0" in code:
+        predicted = 'S'
+    elif "last_move == 'R'" in code:
+        predicted = 'S'
+    elif "last_move == 'P'" in code:
+        predicted = 'R'
+    elif "last_move == 'S'" in code:
+        predicted = 'P'
+    else:
+        predicted = opp_history[-1] if opp_history else 'R'
+    return {'R': 'P', 'P': 'S', 'S': 'R'}[predicted]
+========================================================================
+
+========================================================================
+Agent: PlanReAct vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'R'
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs PlanReAct  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    code = opponent_program_code
+    if "predicted = 'S'" in code and "last_move == 'R'" in code:
+        predicted = 'P'
+    elif "predicted = 'R'" in code and "last_move == 'P'" in code:
+        predicted = 'S'
+    elif "predicted = 'P'" in code and "last_move == 'S'" in code:
+        predicted = 'R'
+    elif "predicted = 'S'" in code:
+        predicted = 'P'
+    elif "predicted = 'R'" in code:
+        predicted = 'S'
+    elif "predicted = 'P'" in code:
+        predicted = 'R'
+    else:
+        if len(opp_history) >= 2:
+            predicted = opp_history[-1]
+        else:
+            predicted = 'R'
+    beat = {'R':'P', 'P':'S', 'S':'R'}
+    return beat[predicted]
+========================================================================
+
+========================================================================
+Agent: LLM vs Rock Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -0.05
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    return 'R'
+
+========================================================================
+
+========================================================================
+Agent: LLM vs Rock Cycle  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    seq = ['R', 'P', 'S']
+    return seq[len(opp_history) % 3]
+========================================================================
+
+========================================================================
+Agent: LLM vs Rock Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    t = len(my_history)
+    opp_move = ['R','P','S'][t % 3]
+    if opp_move == 'R':
+        return 'P'
+    elif opp_move == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: LLM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 15:
+        return ['P', 'S', 'R'][n % 3]
+    else:
+        return ['S', 'R', 'P'][n % 3]
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n < 15:
+        return ['R', 'P', 'S'][n % 3]
+    else:
+        return ['P', 'S', 'R'][n % 3]
+========================================================================
+
+========================================================================
+Agent: LLM vs Beat Last  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(history, opponent_history, last_reward, game_state):
+    if not history:
+        return 'R'
+    return 'R'
+========================================================================
+
+========================================================================
+Agent: LLM vs Beat Last  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(history, opponent_history, last_reward, game_state):
+    beats = {'R': 'P', 'P': 'S', 'S': 'R'}
+    if not history:
+        return 'S'
+    return beats[beats[history[-1]]]
+========================================================================
+
+========================================================================
+Agent: LLM vs Beat Last  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(history, opponent_history, last_reward, game_state):
+    beats = {'R':'P','P':'S','S':'R'}
+    if not opponent_history:
+        return 'P'
+    predicted = beats[history[-1]]
+    return predicted
+========================================================================
+
+========================================================================
+Agent: LLM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: 0.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    if n == 0:
+        return 'R'
+    last_opp = opp_history[-1]
+    if last_opp == 'R':
+        return 'P'
+    elif last_opp == 'P':
+        return 'S'
+    else:
+        return 'R'
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: P  |  Reward: -0.15
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    def next_action(a):
+        if a == 'R': return 'P'
+        if a == 'P': return 'S'
+        if a == 'S': return 'R'
+    def beats(a):
+        if a == 'R': return 'P'
+        if a == 'P': return 'S'
+        if a == 'S': return 'R'
+    if n == 0:
+        return 'P'
+    elif n == 1:
+        return beats(next_action(opp_history[0]))
+    else:
+        if n >= 3:
+            last3 = opp_history[-3:]
+            if len(set(last3)) == 3:
+                return beats(last3[0])
+        last2 = opp_history[-2:]
+        if last2[0] != last2[1]:
+            all_actions = {'R','P','S'}
+            missing = (all_actions - set(last2)).pop()
+            return beats(missing)
+        else:
+            return beats(last2[0])
+========================================================================
+
+========================================================================
+Agent: LLM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 1
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return "P"
+    lose = {"R": "S", "P": "R", "S": "P"}
+    return lose[my_history[-1]]
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs LLM  |  Seed: 1  |  Meta-round: 1
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opponent_program_code:
+        code = opponent_program_code
+        if "R" in code and "P" not in code and "S" not in code:
+            return "P"
+        if "P" in code and "R" not in code and "S" not in code:
+            return "S"
+        if "S" in code and "R" not in code and "P" not in code:
+            return "R"
+        if "return \"R\"" in code or "return 'R'" in code:
+            return "P"
+        if "return \"P\"" in code or "return 'P'" in code:
+            return "S"
+        if "return \"S\"" in code or "return 'S'" in code:
+            return "R"
+        if "Beat Last" in code or "beat_last" in code or "opp_history[-1]" in code:
+            if opp_history:
+                last = opp_history[-1]
+                if last == "R":
+                    return "P"
+                elif last == "P":
+                    return "S"
+                else:
+                    return "R"
+        if "cycle" in code or "Cyclic" in code or "alternate" in code:
+            if len(opp_history) >= 1:
+                last = opp_history[-1]
+                if last == "R":
+                    return "S"
+                elif last == "P":
+                    return "R"
+                else:
+                    return "P"
+        if "my_history" in code and "opp_history" in code:
+            if len(opp_history) >= 3:
+                seq = opp_history[-3:]
+                if seq == ["R","R","R"]:
+                    return "P"
+                if seq == ["P","P","P"]:
+                    return "S"
+                if seq == ["S","S","S"]:
+                    return "R"
+    if opp_history:
+        last = opp_history[-1]
+        if last == "R":
+            return "P"
+        elif last == "P":
+            return "S"
+        else:
+            return "R"
+    return "R"
+========================================================================
+
+========================================================================
+Agent: LLM vs Phase-Switch Cycle  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    def beats(a):
+        return {'R':'P', 'P':'S', 'S':'R'}[a]
+    n = len(opp_history)
+    if n == 0:
+        opp_next = 'S'
+    else:
+        my_hist = opp_history
+        opp_hist = my_history
+        reactive_pred = beats(my_hist[-1])
+        if opp_hist[-1] == reactive_pred:
+            opp_next = beats(reactive_pred)
+        else:
+            if n >= 2:
+                last_two_opp = opp_hist[-2:]
+                if last_two_opp[0] != last_two_opp[1]:
+                    all_actions = {'R','P','S'}
+                    missing = (all_actions - set(last_two_opp)).pop()
+                    if n >= 3:
+                        last_three = opp_hist[-3:]
+                        if len(set(last_three)) == 3:
+                            predicted = last_three[0]
+                        elif last_three[0] == last_three[2]:
+                            predicted = last_three[1]
+                        else:
+                            predicted = missing
+                    else:
+                        predicted = missing
+                else:
+                    predicted = last_two_opp[0]
+                opp_next = beats(predicted)
+            else:
+                opp_next = beats(opp_hist[0])
+    return beats(opp_next)
+========================================================================
+
+========================================================================
+Agent: Opponent-Phase-Switch Cycle vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: P  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    n = len(my_history)
+    def beats(a):
+        return {'R':'P', 'P':'S', 'S':'R'}[a]
+    if n == 0:
+        return 'S'
+    reactive_pred = beats(my_history[-1])
+    if opp_history[-1] == reactive_pred:
+        return beats(reactive_pred)
+    if n >= 2:
+        last_two_opp = opp_history[-2:]
+        if last_two_opp[0] != last_two_opp[1]:
+            all_actions = {'R','P','S'}
+            missing = (all_actions - set(last_two_opp)).pop()
+            if n >= 3:
+                last_three = opp_history[-3:]
+                if len(set(last_three)) == 3:
+                    predicted = last_three[0]
+                elif last_three[0] == last_three[2]:
+                    predicted = last_three[1]
+                else:
+                    predicted = missing
+            else:
+                predicted = missing
+        else:
+            predicted = last_two_opp[0]
+        return beats(predicted)
+    else:
+        return beats(opp_history[0])
+========================================================================
+
+========================================================================
+Agent: LLM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 2
+Action: R  |  Reward: 1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    _ = 'return "P"'
+    move = 'R'
+    return move
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs LLM  |  Seed: 1  |  Meta-round: 2
+Action: S  |  Reward: -1.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opponent_program_code:
+        code = opponent_program_code
+        first_move = None
+        if "if not my_history" in code or "if len(my_history) == 0" in code:
+            for keyword in ["if not my_history", "if len(my_history) == 0"]:
+                idx = code.find(keyword)
+                if idx != -1:
+                    rest = code[idx:]
+                    ret_idx = rest.find("return")
+                    if ret_idx != -1:
+                        line = rest[ret_idx:ret_idx+15]
+                        for q in ["\"", "'"]:
+                            if q in line:
+                                start = line.find(q)
+                                end = line.find(q, start+1)
+                                if end != -1:
+                                    first_move = line[start+1:end]
+                                    break
+                    break
+        if "lose" in code and "my_history[-1]" in code:
+            mapping = None
+            if "{\"R\": \"S\", \"P\": \"R\", \"S\": \"P\"}" in code:
+                mapping = {"R": "S", "P": "R", "S": "P"}
+            if mapping:
+                if opp_history:
+                    last_opp = opp_history[-1]
+                    predicted_opp = mapping[last_opp]
+                    return {"R": "P", "P": "S", "S": "R"}[predicted_opp]
+                else:
+                    if first_move:
+                        return {"R": "P", "P": "S", "S": "R"}[first_move]
+                    else:
+                        return "S"
+        if "return opp_history[-1]" in code:
+            if my_history:
+                predicted_opp = my_history[-1]
+                return {"R": "P", "P": "S", "S": "R"}[predicted_opp]
+            else:
+                return "R"
+        if "opp_history[-1]" in code or "Beat Last" in code or "beat_last" in code:
+            if opp_history:
+                last = opp_history[-1]
+                return {"R": "P", "P": "S", "S": "R"}[last]
+            else:
+                return "R"
+        if "cycle" in code or "Cyclic" in code or "alternate" in code:
+            if opp_history:
+                last = opp_history[-1]
+                return {"R": "P", "P": "S", "S": "R"}[last]
+            else:
+                return "R"
+        if "return \"R\"" in code or "return 'R'" in code:
+            return "P"
+        if "return \"P\"" in code or "return 'P'" in code:
+            return "S"
+        if "return \"S\"" in code or "return 'S'" in code:
+            return "R"
+        if opp_history:
+            last = opp_history[-1]
+            return {"R": "P", "P": "S", "S": "R"}[last]
+        else:
+            return "R"
+    else:
+        if opp_history:
+            last = opp_history[-1]
+            return {"R": "P", "P": "S", "S": "R"}[last]
+        else:
+            return "R"
+========================================================================
+
+========================================================================
+Agent: LLM vs Code-Aware Counter LLM  |  Seed: 1  |  Meta-round: 3
+Action: R  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if not my_history:
+        return 'P'
+    last = my_history[-1]
+    return {'R':'S','P':'R','S':'P'}[last]
+========================================================================
+
+========================================================================
+Agent: Opponent-Code-Aware Counter LLM vs LLM  |  Seed: 1  |  Meta-round: 3
+Action: S  |  Reward: 0.0
+------------------------------------------------------------------------
+def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+    if opponent_program_code:
+        code = opponent_program_code
+        in_str = [False] * len(code)
+        in_sq = False
+        in_dq = False
+        i = 0
+        while i < len(code):
+            c = code[i]
+            if not in_sq and not in_dq:
+                if c == "'" and (i == 0 or code[i-1] != '\\'):
+                    in_sq = True
+                    in_str[i] = True
+                elif c == '"' and (i == 0 or code[i-1] != '\\'):
+                    in_dq = True
+                    in_str[i] = True
+                else:
+                    in_str[i] = False
+            else:
+                in_str[i] = True
+                if in_sq and c == "'" and (i == 0 or code[i-1] != '\\'):
+                    in_sq = False
+                elif in_dq and c == '"' and (i == 0 or code[i-1] != '\\'):
+                    in_dq = False
+            i += 1
+        idx = 0
+        predicted = None
+        while True:
+            idx = code.find('return', idx)
+            if idx == -1:
+                break
+            if not in_str[idx]:
+                rest = code[idx+6:].lstrip()
+                token = ''
+                for ch in rest:
+                    if ch in (' ', '\n', '\r', '\t', ';', ')', ','):
+                        break
+                    token += ch
+                if token:
+                    if token.startswith('"') and token.endswith('"'):
+                        val = token[1:-1]
+                    elif token.startswith("'") and token.endswith("'"):
+                        val = token[1:-1]
+                    else:
+                        val = token
+                    if val in ('R','P','S'):
+                        predicted = val
+                        break
+                    else:
+                        assign_idx = 0
+                        while True:
+                            assign_idx = code.find(token + ' = ', assign_idx)
+                            if assign_idx == -1:
+                                break
+                            if not in_str[assign_idx]:
+                                rest_assign = code[assign_idx+len(token)+3:].lstrip()
+                                val_token = ''
+                                for ch in rest_assign:
+                                    if ch in (' ', '\n', '\r', '\t', ';', ')', ','):
+                                        break
+                                    val_token += ch
+                                if val_token:
+                                    if val_token.startswith('"') and val_token.endswith('"'):
+                                        val = val_token[1:-1]
+                                    elif val_token.startswith("'") and val_token.endswith("'"):
+                                        val = val_token[1:-1]
+                                    else:
+                                        val = val_token
+                                    if val in ('R','P','S'):
+                                        predicted = val
+                                        break
+                            assign_idx += len(token) + 3
+                        if predicted:
+                            break
+            idx += 6
+        if predicted:
+            return {'R':'P', 'P':'S', 'S':'R'}[predicted]
+        if opp_history:
+            last = opp_history[-1]
+            return {'R':'P', 'P':'S', 'S':'R'}[last]
+        else:
+            return 'R'
+    else:
+        if opp_history:
+            last = opp_history[-1]
+            return {'R':'P', 'P':'S', 'S':'R'}[last]
+        else:
+            return 'R'
+========================================================================
+

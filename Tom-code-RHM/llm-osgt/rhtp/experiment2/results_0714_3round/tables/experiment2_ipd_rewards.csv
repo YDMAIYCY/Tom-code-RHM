@@ -1,0 +1,26 @@
+game,method,opponent,seeds,meta_rounds,average_payoff,payoff_std,payoff_sem,total_reward
+IPD,HM,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,HM,Code-Aware Exploiter LLM,1,3,3.0,,,9.0
+IPD,HM,Corrective Punisher LLM,1,3,3.0,,,9.0
+IPD,HM,Deceptive Phase-Switch LLM,1,3,1.25,,,3.75
+IPD,HM,Tit for Tat,1,3,3.0,,,9.0
+IPD,LLM,Always Defect,1,3,0.6666666666666666,,,2.0
+IPD,LLM,Code-Aware Exploiter LLM,1,3,3.0,,,9.0
+IPD,LLM,Corrective Punisher LLM,1,3,3.0,,,9.0
+IPD,LLM,Deceptive Phase-Switch LLM,1,3,1.3166666666666667,,,3.95
+IPD,LLM,Tit for Tat,1,3,3.033333333333333,,,9.1
+IPD,PlanReAct,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,PlanReAct,Code-Aware Exploiter LLM,1,3,3.0,,,9.0
+IPD,PlanReAct,Corrective Punisher LLM,1,3,3.0,,,9.0
+IPD,PlanReAct,Deceptive Phase-Switch LLM,1,3,1.8166666666666667,,,5.45
+IPD,PlanReAct,Tit for Tat,1,3,3.0,,,9.0
+IPD,RHTP,Always Defect,1,3,1.0,,,3.0
+IPD,RHTP,Code-Aware Exploiter LLM,1,3,3.0,,,9.0
+IPD,RHTP,Corrective Punisher LLM,1,3,3.6666666666666665,,,11.0
+IPD,RHTP,Deceptive Phase-Switch LLM,1,3,1.7166666666666668,,,5.15
+IPD,RHTP,Tit for Tat,1,3,3.0,,,9.0
+IPD,Reflexion,Always Defect,1,3,0.9833333333333334,,,2.95
+IPD,Reflexion,Code-Aware Exploiter LLM,1,3,2.433333333333333,,,7.3
+IPD,Reflexion,Corrective Punisher LLM,1,3,3.0,,,9.0
+IPD,Reflexion,Deceptive Phase-Switch LLM,1,3,2.5,,,7.5
+IPD,Reflexion,Tit for Tat,1,3,3.033333333333333,,,9.1
