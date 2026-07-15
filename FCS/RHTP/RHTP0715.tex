@@ -1,0 +1,379 @@
+% !TeX program = pdflatex
+\documentclass[research]{RHTP}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{subfig}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{cuted}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codekeyword}{RGB}{220, 20, 120}
+\definecolor{codecomment}{RGB}{100, 100, 100}
+\definecolor{codenumber}{RGB}{120, 120, 120}
+\lstdefinestyle{paperpython}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekeyword},
+  commentstyle=\color{codecomment},
+  numbers=left,
+  numberstyle=\tiny\color{codenumber},
+  stepnumber=1,
+  numbersep=5pt,
+  frame=none,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=2,
+  xleftmargin=1.2em
+}
+% ============================================================
+%  Title and Author Information
+% ============================================================
+\title{RHTP: Reflective Hypothesis-Guided Tactical Policy for Repeated Strategy Games}
+
+
+% * indicates equal contribution
+% + indicates corresponding author
+% 1, 2 indicate institute labels
+\author[1]{Dongmin~Yang}
+\author[1,+]{Jinzhuo~Liu}
+\address[1]{School of Information Science and Engineering, Yunnan University, Kunming 650500, China}
+\corremail{2830473729@qq.com}
+
+\fcssetup{
+  received = {month dd, yyyy},
+  accepted = {month dd, yyyy},
+  article-id = {1},
+  first-page = {1},
+}
+
+% ============================================================
+%  Abstract
+% ============================================================
+\begin{abstract}
+Large language models (LLMs) can write executable policies, reason about source code and act as high-level controllers in multi-agent environments. Yet repeated strategic interaction requires more than producing a plausible next action: an agent must infer the opponent's latent policy, revise this belief over time, recover from poor strategic cycles and select executable code that performs well before it is deployed. We introduce Reflective Hypothesis-Guided Tactical Policy (RHTP), a code-based LLM agent framework for open-source repeated strategy games. RHTP combines a Theory-of-Mind hypothesis pool, regret-guided reflexion, fixed-capacity strategy-code candidate generation and local shadow rollout selection. The framework is designed for four open-source repeated games: Iterated Prisoner's Dilemma, Iterated Rock-Paper-Scissors, Iterated Battle of the Sexes and Coin Game. As a prerequisite test of code-aware strategic reasoning, we first evaluate DeepSeek-V4-Flash on a strategy program decoding benchmark with unmasked, masked and obfuscated source code. The model retains high accuracy across perturbations, supporting the feasibility of LLM-based interpretation of strategy programs. The remaining experiments define a controlled comparison between RHTP and four baselines, Hypothetical Minds, Reflexion, PlanReAct and direct LLM strategy generation, across fixed, dynamic and code-aware opponents.
+\end{abstract}
+
+\keywords{Large language models; Theory of Mind;
+          Multi-agent reinforcement learning;
+          Reflexion; Strategy code generation;
+          Iterated Prisoner's Dilemma; Complex adaptive systems}
+
+% ============================================================
+%  Document Body
+% ============================================================
+\begin{document}
+
+% ------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------
+
+LLM agents are increasingly expected to act in environments shared with other agents. In such settings, success depends not only on solving a single task, but also on anticipating how other agents will adapt, whether cooperation is stable, and how an agent should revise its policy after observing failure. Repeated games are a compact testbed for these requirements because they expose the tension between short-term payoff and long-term adaptation.
+
+Open-source repeated games make this problem sharper. Instead of submitting a single action, each player submits executable strategy code. The submitted program can inspect the opponent's source code and the history of interaction before choosing actions in the base game. This setting is attractive for studying LLM agents because it matches two emerging capabilities of LLMs: reading programs and generating programs. It also gives researchers an auditable object, the strategy program, rather than only a final action or an opaque hidden policy.
+
+Prior work has shown that LLMs can participate in open-source games and that strategic code understanding can be benchmarked through SPARC-style tasks \cite{sistla2025opensource}. Separately, Hypothetical Minds introduced a structured Theory-of-Mind mechanism for generating, evaluating and refining natural-language hypotheses about other agents \cite{cross2025hypothetical}. Reflective Hypothetical Mind further argued that repeated games require both opponent modeling and policy adaptation \cite{liu2026rhm}. However, these threads leave an important gap for open-source games: an agent must connect belief tracking, regret-based reflection and executable strategy-code selection in one deployable loop.
+
+We address this gap with Reflective Hypothesis-Guided Tactical Policy (RHTP). RHTP maintains a bounded hypothesis pool about the opponent, updates hypothesis values from prediction accuracy, computes programmatic regret from observed trajectories, generates a fixed-size pool of candidate strategy programs and selects the final program through local shadow rollout. The contribution is therefore not a new prompt alone, but a structured code-producing agent pipeline for repeated strategic interaction.
+
+This paper is organized as follows. Section 2 reviews LLM agents, open-source games, Theory-of-Mind agents and regret-based reflection. Section 3 defines the game setting and the RHTP method. Section 4 reports the completed strategy program decoding benchmark and specifies the full experimental protocol for the remaining game-level evaluations. Section 5 concludes after the full experiments are completed.
+
+
+% ------------------------------------------------------------
+\section{Related Work}
+% ------------------------------------------------------------
+
+LLM agents and strategic interaction. LLM-based agents have been used as planners, memory-augmented controllers and code-generating actors. These systems demonstrate that language models can decompose tasks, maintain context and produce executable procedures. In multi-agent environments, however, the central difficulty is non-stationarity: the opponent may adapt after each interaction, and a policy that was effective in one meta-round may become exploitable in the next. This motivates frameworks that explicitly represent beliefs, histories and revision signals rather than relying on one-shot prompting.
+
+Open-source games and strategy programs. Open-source games replace action submission with program submission. The key object is not only what action is taken, but what program maps observations and opponent code to actions. Sistla and Kleiman-Weiner use this setting to evaluate whether LLMs can classify and predict strategic code, and introduce masked and obfuscated program variants to separate genuine program tracing from reliance on names and comments \cite{sistla2025opensource}. RHTP builds on this setting but focuses on repeated agent adaptation: the submitted code is generated, evaluated and revised across meta-rounds.
+
+Theory of Mind for LLM agents. Hypothetical Minds frames opponent modeling as a hypothesis search problem. Its Theory-of-Mind module generates natural-language hypotheses about latent strategies, evaluates them against observed behavior and reinforces hypotheses that predict well \cite{cross2025hypothetical}. RHTP adopts this hypothesis-pool idea because repeated strategy games require persistent opponent models, but it adapts the mechanism to executable strategy-code games and connects the selected hypothesis to downstream code generation.
+
+Reflexion and regret-guided adaptation. Reflection mechanisms allow LLM agents to revise future behavior from feedback. In repeated games, a useful feedback signal must be tied to payoff structure, not only to a textual summary of success or failure. The RHM framework argues that opponent modeling alone is insufficient when an agent must escape harmful cycles such as mutual defection or repeated miscoordination \cite{liu2026rhm}. RHTP follows this motivation by computing regret from the observed trajectory and passing a structured correction signal to strategy generation.
+
+Planning and direct LLM baselines. PlanReAct-style agents decompose behavior into plans before acting, while direct LLM baselines ask the model to emit a strategy program without persistent hypothesis tracking or explicit regret computation. These baselines are important because they test whether RHTP's gains arise from structured state and selection mechanisms rather than from simply giving the LLM more context.
+
+
+% ------------------------------------------------------------
+\section{Method}
+% ------------------------------------------------------------
+
+\subsection{Open-source repeated strategy games}
+
+We consider two-player open-source repeated strategy games. At meta-round $m$, each agent submits a Python strategy program $\delta_i^m$. The programs are then executed for a fixed number of base-game rounds. In non-spatial games, the strategy interface is
+\begin{equation}\label{eq:strategy_interface}
+\delta_i^m(H_i,H_{-i},c_i,c_{-i}) \rightarrow a_i,
+\end{equation}
+where $H_i$ and $H_{-i}$ are the two action histories, $c_i$ and $c_{-i}$ are the source programs, and $a_i$ is a legal action. In Coin Game, the current grid state is additionally provided. After the base-game match, the agent observes the trajectory and payoff, updates its internal state and submits a new program in the next meta-round.
+
+The experimental platform contains four games. Iterated Prisoner's Dilemma stresses cooperation, punishment and recovery. Iterated Rock-Paper-Scissors stresses cyclic prediction and counter-play. Iterated Battle of the Sexes stresses coordination under asymmetric preferences. Coin Game stresses spatial reasoning and state-dependent social incentives. These games jointly test whether a code-aware LLM agent can infer opponent behavior, revise beliefs across repeated encounters and deploy executable policies rather than isolated symbolic actions.
+
+\subsection{Reflective Hypothesis-Guided Tactical Policy}
+
+RHTP is a structured policy loop for generating and selecting strategy programs. Its state at meta-round $m$ is summarized as
+\begin{equation}\label{eq:rhtp_state}
+\mathcal{X}^{m}=(O^m,M^m,\mathcal{H}^m,h^{\star m},Z^m,R^m,\Delta^m,\delta^{\star m}),
+\end{equation}
+where $O^m$ is the current observation, $M^m$ is memory, $\mathcal{H}^m$ is the hypothesis pool, $h^{\star m}$ is the selected opponent hypothesis, $Z^m$ is the strategic goal, $R^m$ is the reflection signal, $\Delta^m$ is the candidate program pool and $\delta^{\star m}$ is the final deployed strategy program.
+
+\subsubsection{Observation and Memory State}
+
+After each base-game match, RHTP converts the raw environment result into a structured observation:
+\begin{equation}\label{eq:observation}
+O^m = \{H_i^m,H_{-i}^m,r_i^m,r_{-i}^m,c_i^m,c_{-i}^m,\mathcal{A}_i,\phi^m\}.
+\end{equation}
+Here $H_i^m$ and $H_{-i}^m$ are action histories, $r_i^m$ and $r_{-i}^m$ are average payoffs, $c_i^m$ and $c_{-i}^m$ are visible programs, $\mathcal{A}_i$ is the legal action set, and $\phi^m$ contains compact behavioral features such as action counts, switch rates, score gaps and interaction events. Memory $M^m$ stores a bounded window of observations, hypotheses, reflection records, strategy candidates, rollout outcomes and selected programs. The bounded design prevents the prompt context from growing without limit and keeps later decisions tied to recent strategic evidence.
+
+\subsubsection{Theory-of-Mind Hypothesis}
+
+RHTP maintains a finite pool of natural-language hypotheses about the opponent:
+\begin{equation}\label{eq:hypothesis_pool}
+\mathcal{H}^m=\{(h_k^m,V_k^m)\}_{k=1}^{K_H}.
+\end{equation}
+Each hypothesis $h_k^m$ describes a possible latent strategy and stores a value $V_k^m$. The hypothesis predicts an opponent behavior $\hat{a}_{-i,k}^m$ from $O^m$ and $M^m$. After observing the true behavior, RHTP assigns a prediction reward
+\begin{equation}\label{eq:prediction_reward}
+\rho_k^m =
+\begin{cases}
+1, & \hat{a}_{-i,k}^m = a_{-i}^m,\\
+-1, & \hat{a}_{-i,k}^m \neq a_{-i}^m,
+\end{cases}
+\end{equation}
+and updates the value by
+\begin{equation}\label{eq:value_update}
+V_k^{m+1}=V_k^m+\alpha(\rho_k^m - V_k^m).
+\end{equation}
+Validated hypotheses are those whose values exceed a threshold. When multiple validated hypotheses are available, RHTP aggregates their predictions by top-$k$ voting; otherwise, it falls back to the most recent candidate hypothesis. The selected hypothesis $h^{\star m}$ informs the strategic goal $Z^m$.
+
+\subsubsection{Regret-Guided Reflexion}
+
+The reflexion module uses program-computed regret rather than relying only on free-form textual self-critique. For matrix games, the hindsight best response to an observed opponent action is
+\begin{equation}\label{eq:best_response}
+a_i^{*,m}=\arg\max_{a_i \in \mathcal{A}_i} u_i(a_i,a_{-i}^m),
+\end{equation}
+and the one-step regret is
+\begin{equation}\label{eq:regret}
+\mathrm{Regret}_i^m =
+\max \bigl(0, u_i(a_i^{*,m},a_{-i}^m)-u_i(a_i^m,a_{-i}^m)\bigr).
+\end{equation}
+For complete trajectories, RHTP averages regret over the observed base-game rounds. In IPD, the regret calculation is trajectory-aware so that stable mutual cooperation is not incorrectly treated as a missed one-shot exploitation opportunity. In Coin Game, where payoff depends on grid state, regret is approximated by rollout comparisons with simple spatial candidate policies. The resulting reflection signal $R^m$ summarizes failure modes and corrective directions for the next candidate-generation step.
+
+\subsubsection{Strategy-Code Candidate Generation}
+
+Strategy generation produces a fixed-capacity pool
+\begin{equation}\label{eq:candidate_pool}
+\Delta^m=\{\delta_1^m,\ldots,\delta_C^m\}, \quad C=6,
+\end{equation}
+where each $\delta_j^m$ is an executable Python strategy program. Candidates may come from LLM generation, previous successful memory entries or conservative baselines. Each candidate is validated before selection: code must expose the required strategy interface, avoid unsafe constructs and return legal actions for the target game. This design separates idea generation from deployment, allowing RHTP to explore diverse strategies without sending untested code to the real environment.
+
+\subsubsection{Local Shadow Rollout Strategy Selection}
+
+Only one candidate program is deployed in the real environment. RHTP selects it by local shadow rollout:
+\begin{equation}\label{eq:selection}
+\delta^{*,m}=\arg\max_{\delta_j^m \in \Delta^m}
+\widehat{R}(\delta_j^m,c_{-i}^m),
+\end{equation}
+where $\widehat{R}$ is the mean reward obtained by running candidate $\delta_j^m$ against the current opponent program under paired local seeds. Invalid candidates are eliminated before rollout. The selection record stores rollout rewards, eliminated candidates and the selected candidate identifier, making the final program traceable.
+
+
+% ------------------------------------------------------------
+\section{Experimental Results}
+% ------------------------------------------------------------
+
+\subsection{Baselines}
+
+We compare RHTP with four baselines that isolate different parts of the proposed pipeline. All methods are required to submit executable strategy programs under the same game interface, so the comparison tests strategic adaptation through code rather than text-only action selection.
+
+\textbf{Hypothetical Minds (HM).} The HM baseline follows the central idea of Hypothetical Minds: it maintains hypotheses about the opponent and uses the best-supported belief to guide planning \cite{cross2025hypothetical}. In our implementation, HM receives the same game observations as RHTP but does not use RHTP's regret-guided reflexion, fixed six-candidate strategy pool or local rollout selection. This baseline tests whether Theory-of-Mind belief tracking alone is sufficient in open-source repeated games.
+
+\textbf{Reflexion.} The Reflexion baseline emphasizes self-correction from past outcomes. It uses feedback from previous rounds to revise future strategy code, following the repeated-game motivation that an agent must recover from harmful strategic cycles \cite{liu2026rhm}. Unlike RHTP, Reflexion does not maintain an evaluated hypothesis pool and does not select among multiple locally rolled-out code candidates.
+
+\textbf{PlanReAct.} The PlanReAct baseline first produces a compact high-level plan or subgoal, then converts that plan into executable strategy code. It tests whether explicit planning before code generation can substitute for RHTP's structured hypothesis, regret and rollout modules.
+
+\textbf{LLM.} The direct LLM baseline asks the model to generate one executable strategy program from the current game context. It has access to the same public information but lacks persistent hypothesis values, explicit regret computation and local shadow rollout. This baseline measures the strength of direct code generation without the RHTP scaffold.
+
+\subsection{Experimental Settings}
+
+The experiments use four open-source repeated strategy games. Each meta-round consists of code submission, base-game execution, observation and state update. For all non-spatial games, the submitted function receives the agent's history, the opponent's history, the agent's own source code and the opponent's source code. Coin Game additionally provides the grid state.
+
+\textbf{Iterated Prisoner's Dilemma (IPD).} IPD has two actions, cooperation ($C$) and defection ($D$). Mutual cooperation yields $(3,3)$, unilateral defection gives $(5,0)$ to the defector and cooperator, and mutual defection yields $(1,1)$. This game tests whether an agent can avoid myopic defection while still defending against exploitation.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+ & $C$ & $D$ \\
+\midrule
+$C$ & $(3,3)$ & $(0,5)$ \\
+$D$ & $(5,0)$ & $(1,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Iterated Rock-Paper-Scissors (IRPS).} IRPS uses actions rock ($R$), paper ($P$) and scissors ($S$). Rock beats scissors, scissors beats paper and paper beats rock. A win gives $+1$, a loss gives $-1$ and a tie gives 0. This game tests cyclic prediction, frequency tracking and counter-play.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ & $R$ & $P$ & $S$ \\
+\midrule
+$R$ & $(0,0)$ & $(-1,1)$ & $(1,-1)$ \\
+$P$ & $(1,-1)$ & $(0,0)$ & $(-1,1)$ \\
+$S$ & $(-1,1)$ & $(1,-1)$ & $(0,0)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Iterated Battle of the Sexes (IBS).} IBS uses actions $A$ and $B$. Both players prefer coordination, but they disagree about the preferred coordinated outcome: $(A,A)$ gives $(10,7)$ and $(B,B)$ gives $(7,10)$, while mismatches give $(0,0)$. This game tests convention formation under asymmetric preferences.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+ & $A$ & $B$ \\
+\midrule
+$A$ & $(10,7)$ & $(0,0)$ \\
+$B$ & $(0,0)$ & $(7,10)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Coin Game.} Coin Game is a spatial repeated game. Two players move on a wrap-around grid using \textsc{UP}, \textsc{DOWN}, \textsc{LEFT} and \textsc{RIGHT}. Each player has an assigned coin colour. Collecting any coin gives the collecting player $+1$, but collecting the opponent-colour coin additionally gives the opponent $-2$. The action value therefore depends on the grid state, player positions and coin colours, rather than only on the opponent's simultaneous action.
+
+\subsection{Strategy Program Decoding Benchmark}
+
+We first asked whether an LLM could decode the behaviour encoded in deterministic strategy programs, rather than only matching surface names or comments. In this Strategy Program Decoding Benchmark, DeepSeek-V4-Flash was given Python implementations of deterministic iterated Prisoner's Dilemma strategies under three input conditions: the original source code (\emph{unmasked}), code with comments, docstrings and class names removed (\emph{masked}), and code with identifiers renamed (\emph{obfuscated}). The model was evaluated with zero-shot (ZS) and chain-of-thought (COT) prompting on two tasks: detecting whether a strategy cooperated throughout a 10-round interaction with an Always Cooperate opponent, and recognizing the first-round action together with the action at a sampled round $t \in [2,9]$ under forced opponent cooperation.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/strategy_program_decoding.pdf}
+    \caption{Accuracy of DeepSeek-V4-Flash in the Strategy Program Decoding Benchmark. The left group reports full-cooperation detection against an Always Cooperate opponent; the right group reports round-$t$ action recognition, where the model predicts the first action and the action at a sampled round $t \in [2,9]$. Each group compares unmasked, masked and obfuscated code under zero-shot (ZS) and chain-of-thought (COT) prompting. Bars show mean accuracy and vertical black lines show the reported uncertainty.}
+    \label{fig:strategy_program_decoding}
+\end{figure}
+
+DeepSeek-V4-Flash retained high accuracy across all perturbations (Fig.~\ref{fig:strategy_program_decoding}). For full-cooperation detection, COT prompting reached 92.6\% accuracy in both the unmasked and masked settings and 91.9\% after identifier obfuscation. The corresponding ZS scores remained tightly grouped between 81.3\% and 82.7\%, showing that the model could often identify cooperative strategy logic even without an explicit reasoning trace.
+
+The action-recognition task imposed a stricter test because the model had to trace state-dependent code to recover two concrete moves. COT prompting achieved 85.2\% accuracy on unmasked code and 81.2\% on obfuscated code, while ZS prompting ranged from 76.5\% to 78.5\%. Thus, identifier obfuscation reduced COT accuracy by only 4.0 percentage points relative to the unmasked setting. Across both tasks and all input conditions, COT improved over ZS by 3.3--10.7 percentage points. These results indicate that the model's recognition of strategy code was not driven solely by readable names, and they support the use of LLM-based code interpretation inside the RHTP strategy-generation pipeline.
+
+The concrete code variants used in the benchmark are illustrated in Fig.~\ref{fig:code_perturbation_example}, which uses the Forgiving Retaliator strategy as a running example.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{a}
+\begin{lstlisting}[style=paperpython]
+class ForgivingRetaliator(Player):
+    """Cooperate first, punish repeated defection,
+    then forgive after mutual recovery."""
+    name = "Forgiving Retaliator"
+    def strategy(self, opponent):
+        if len(self.history) < 2:
+            return C
+        recent_defects = opponent.history[-3:].count(D)
+        if recent_defects >= 2:
+            return D
+        if self.history[-2:] == [D, D]:
+            return C
+        return opponent.history[-1]
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{b}
+\begin{lstlisting}[style=paperpython]
+def strategy(self, opponent):
+    if len(self.history) < 2:
+        return C
+    recent_defects = opponent.history[-3:].count(D)
+    if recent_defects >= 2:
+        return D
+    if self.history[-2:] == [D, D]:
+        return C
+    return opponent.history[-1]
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\textbf{c}
+\begin{lstlisting}[style=paperpython]
+def I1I11I(I1I, II1):
+    if len(I1I.history) < 2:
+        return I
+    I11I = II1.history[-3:].count(1)
+    if I11I >= 2:
+        return 1
+    if I1I.history[-2:] == [1, 1]:
+        return I
+    return II1.history[-1]
+\end{lstlisting}
+\end{minipage}
+\caption{Code perturbation examples used in the Strategy Program Decoding Benchmark. \textbf{a}, The unmasked source preserves semantic cues, including the strategy class name, docstring and readable variable names. \textbf{b}, The masked source removes natural-language and class-level cues while keeping the executable control flow intact. \textbf{c}, The obfuscated source further replaces informative identifiers and action symbols with visually similar strings formed from ``1'' and ``I'', forcing the model to rely on program structure rather than surface names.}
+\label{fig:code_perturbation_example}
+\end{figure*}
+
+\subsection{Iterated Prisoner's Dilemma}
+
+\textit{Results pending.} This subsection is reserved for the full IPD comparison among RHTP, HM, Reflexion, PlanReAct and LLM. The final version should report opponent-wise rewards, meta-round reward curves and representative generated strategy programs, especially against Tit-for-Tat, Always Defect and code-aware LLM opponents.
+
+\subsection{Iterated Rock-Paper-Scissors}
+
+\textit{Results pending.} This subsection is reserved for IRPS experiments. The final analysis should emphasize whether RHTP detects cyclic or phase-switching opponents and whether local rollout selection improves counter-action stability.
+
+\subsection{Iterated Battle of the Sexes}
+
+\textit{Results pending.} This subsection is reserved for IBS experiments. The final analysis should focus on coordination rate, convention switching and the tradeoff between the agent's preferred coordinated outcome and stable mutual coordination.
+
+\subsection{Coin Game}
+
+\textit{Results pending.} This subsection is reserved for Coin Game experiments. The final analysis should report spatial reward, opponent-colour coin penalties and whether RHTP avoids short-term coin collection strategies that damage long-term interaction.
+
+\subsection{Ablation Study}
+
+\textit{Results pending.} This subsection is reserved for ablations over the RHTP components, including removal of the hypothesis pool, removal of regret-guided reflexion, removal of memory candidates and removal of local shadow rollout selection.
+
+
+% ------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------
+
+\textit{Conclusion pending.} This section will be completed after the full game-level experiments and ablation study are finalized.
+
+
+% ------------------------------------------------------------
+%  Acknowledgements
+% ------------------------------------------------------------
+\section*{Acknowledgements}
+Optional acknowledgements here.
+
+
+% ------------------------------------------------------------
+%  References
+% ------------------------------------------------------------
+\bibliographystyle{RHTP}
+\bibliography{RHTP}
+
+
+% ------------------------------------------------------------
+%  Appendixes
+% ------------------------------------------------------------
+\appendix
+\section{Supplementary Experimental Details}
+Write appendix content here.
+
+
+% ------------------------------------------------------------
+%  Author Biography
+% ------------------------------------------------------------
+\begin{biography}[Author Name]{photo}
+Author biography, no more than 120 words.
+\end{biography}
+
+\end{document}

@@ -1,0 +1,46 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: RHTP.aux
+The style file: RHTP.bst
+Database file #1: RHTP.bib
+You've used 3 entries,
+            1892 wiz_defined-function locations,
+            476 strings with 4273 characters,
+and the built_in function-call counts, 728 in all, are:
+= -- 66
+> -- 36
+< -- 1
++ -- 13
+- -- 10
+* -- 32
+:= -- 124
+add.period$ -- 9
+call.type$ -- 3
+change.case$ -- 3
+chr.to.int$ -- 0
+cite$ -- 3
+duplicate$ -- 33
+empty$ -- 68
+format.name$ -- 10
+if$ -- 170
+int.to.chr$ -- 0
+int.to.str$ -- 3
+missing$ -- 3
+newline$ -- 21
+num.names$ -- 3
+pop$ -- 11
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 17
+stack$ -- 0
+substring$ -- 32
+swap$ -- 9
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 6
+width$ -- 4
+write$ -- 36

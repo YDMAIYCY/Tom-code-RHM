@@ -1,0 +1,24 @@
+\begin{thebibliography}{1}
+
+\bibitem{sistla2025opensource}
+Sistla S, Kleiman-Weiner M.
+\newblock Evaluating llms in open-source games.
+\newblock In: Proceedings of the 39th Conference on Neural Information
+  Processing Systems.
+\newblock 2025
+
+\bibitem{cross2025hypothetical}
+Cross L, Xiang V, Bhatia A, Yamins D~L~K, Haber N.
+\newblock Hypothetical minds: Scaffolding theory of mind for multi-agent tasks
+  with large language models.
+\newblock In: International Conference on Learning Representations.
+\newblock 2025
+
+\bibitem{liu2026rhm}
+Liu N, Zhang Y, Wen Y.
+\newblock Solving repeated games with large language model.
+\newblock In: Proceedings of the 25th International Conference on Autonomous
+  Agents and Multiagent Systems.
+\newblock 2026,  569--577
+
+\end{thebibliography}
