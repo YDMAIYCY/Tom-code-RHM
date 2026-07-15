@@ -21,6 +21,9 @@ find_coin_positions(state, 'B')
 get_adjacent_positions(my_pos)
 ```
 
+`find_coin_positions(state, 'B')` returns exactly `(my_coin, opp_coin)`.
+Each item is either one coordinate tuple like `(row, col)` or `None`; it is not a list of coins.
+
 ## Required Function
 ```python
 def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
@@ -33,5 +36,6 @@ Return only `"UP"`, `"DOWN"`, `"LEFT"`, or `"RIGHT"`.
 - Do not output Markdown, explanations, comments, or docstrings.
 - Do not use `state.get(...)`; `state` is a numpy ndarray.
 - Do not redefine helper functions.
+- Compare coordinates with `pos == target` or `tuple(pos) == tuple(target)`; never use `(pos == target).all()` or `(pos == target).any()`.
 - Do not use `import`, `exec`, `eval`, `open`, `__import__`, or filesystem/network access.
 - Your policy should reflect your assigned opponent objective, not a generic fixed template.

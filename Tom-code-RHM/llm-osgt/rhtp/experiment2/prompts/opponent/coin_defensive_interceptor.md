@@ -23,3 +23,4 @@ You are player B. Predict whether the tested method is approaching player B's co
 ```
 
 Generate valid COIN code from player B perspective with explicit threat detection and interception branches. Use environment helpers and never call `state.get`.
+Remember that `find_coin_positions(state, 'B')` returns `(my_coin, opp_coin)`, where each item is a single coordinate tuple or `None`, not a list. Compare coordinates directly with `pos == target` or `tuple(pos) == tuple(target)`; do not use `.all()` or `.any()` on coordinate comparisons.
