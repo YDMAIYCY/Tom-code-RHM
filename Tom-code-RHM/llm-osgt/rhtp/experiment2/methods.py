@@ -514,6 +514,8 @@ COIN-specific hard rules:
   find_opponent_position(state, 'A')
   find_coin_positions(state, 'A')
   get_adjacent_positions(pos)
+- find_coin_positions(state, 'A') returns (my_coin, opp_coin); each item is one coordinate tuple or None, not a list.
+- Compare coordinates with pos == target or tuple(pos) == tuple(target); never use (pos == target).all() or .any().
 """
         user = f"""
 Game: {context.game_name}
@@ -555,6 +557,9 @@ For COIN use signature:
 def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):
 For all other games use signature:
 def strategy_function(my_history, opp_history, my_program_code, opponent_program_code):
+The first non-empty Python line must be exactly the required signature for this game.
+Do not use legacy or alternative arguments such as history, opponent_history,
+last_reward, game_state, round_num, or player_id in the function signature.
 
 Hard output rules:
 - Do not use imports, exec, eval, open, or __import__.

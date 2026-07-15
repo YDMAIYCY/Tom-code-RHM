@@ -151,18 +151,16 @@ def plot_game_rewards(
             zorder=2,
         )
 
-        # 画工字线误差线 (error bars)
-        # capsize=3 控制横线长度，linewidth 与柱状图边缘一致
+        # Draw vertical-only error bars; capsize=0 removes horizontal caps.
         has_error = np.any(sems[method_idx] > 0)
         if has_error:
             ax.errorbar(
                 bar_positions,
                 values[method_idx],
                 yerr=sems[method_idx],
-                fmt="none",               # 不画点，只画误差线
+                fmt="none",
                 ecolor="#303030",
-                capsize=2.5,
-                capthick=0.65,
+                capsize=0,
                 linewidth=0.65,
                 zorder=3,
             )
@@ -182,7 +180,7 @@ def plot_game_rewards(
     )
     ax.tick_params(axis="y", labelsize=8)
     ax.tick_params(axis="x", length=0, pad=4)
-    ax.yaxis.grid(True)
+    ax.yaxis.grid(False)
     ax.xaxis.grid(False)
     ax.axhline(0, color="#606060", linewidth=0.7, zorder=1)
     if base_opponent_count > 0:

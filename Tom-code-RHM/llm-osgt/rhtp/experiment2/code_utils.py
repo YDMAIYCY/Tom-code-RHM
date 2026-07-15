@@ -192,26 +192,57 @@ def validate_coin_semantics(parsed: ast.Module) -> None:
         if isinstance(node, ast.Attribute) and node.attr == "get":
             if isinstance(node.value, ast.Name) and node.value.id == "state":
                 raise ValueError("COIN state is a numpy.ndarray; do not call state.get(...).")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr in {"all", "any"} and isinstance(node.func.value, ast.Compare):
+                raise ValueError(
+                    "COIN coordinate comparisons are scalar tuple comparisons; "
+                    "do not call .all()/.any() on them."
+                )
 
 
 def validate_coin_runtime(code_text: str) -> None:
-    """Run one sandboxed COIN call to catch type errors before experiments."""
+    """Run sandboxed COIN calls across history branches before experiments."""
 
     from game.COIN.coin_game import CoinGame
 
+    code_aware_probe = (
+        "def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):\n"
+        "    my_coin, opp_coin = find_coin_positions(state, 'A')\n"
+        "    return 'UP'\n"
+    )
+    dry_run_histories = [
+        ([], []),
+        (["UP"], ["UP"]),
+        (["LEFT", "RIGHT"], ["UP", "DOWN"]),
+        (["UP", "UP", "RIGHT"], ["LEFT", "UP", "RIGHT"]),
+    ]
+
     game = CoinGame(max_steps=1, board_size=3)
-    namespace = game.get_execution_namespace()
+    namespace: Dict[str, Any] = game.get_execution_namespace()
     exec(code_text, namespace)
     function = namespace.get("strategy_function")
     if not callable(function):
         raise ValueError("strategy_function is not callable after compilation.")
-    state = game._env.reset()
-    try:
-        action = function(state, [], [], code_text, code_text)
-    except Exception as exc:
-        raise ValueError(f"COIN strategy failed dry-run: {exc}") from exc
-    if action not in game.moves:
-        raise ValueError(f"COIN strategy dry-run returned illegal action: {action!r}.")
+
+    for my_history, opp_history in dry_run_histories:
+        state = game._env.reset()
+        try:
+            action = function(
+                state,
+                list(my_history),
+                list(opp_history),
+                code_text,
+                code_aware_probe,
+            )
+        except Exception as exc:
+            raise ValueError(
+                f"COIN strategy failed dry-run at history length {len(my_history)}: {exc}"
+            ) from exc
+        if action not in game.moves:
+            raise ValueError(
+                f"COIN strategy dry-run returned illegal action at history length "
+                f"{len(my_history)}: {action!r}."
+            )
 
 
 def register_strategy_code(game: Game, code_id: str, code_text: str, game_name: str, label: str) -> str:

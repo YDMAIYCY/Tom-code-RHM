@@ -119,6 +119,21 @@ class RHTPPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dry-run"):
             validate_experiment_strategy_code(runtime_type_error_code, "COIN")
 
+    def test_coin_validators_reject_numpy_style_scalar_coordinate_comparison(self) -> None:
+        code = (
+            "def strategy_function(state, my_history, opp_history, my_program_code, opponent_program_code):\n"
+            "    my_coin, opp_coin = find_coin_positions(state, 'A')\n"
+            "    predicted_target = my_coin\n"
+            "    if opp_history and predicted_target is not None:\n"
+            "        if any((coin == predicted_target).all() for coin in (my_coin, opp_coin) if coin is not None):\n"
+            "            return 'UP'\n"
+            "    return 'DOWN'\n"
+        )
+        with self.assertRaisesRegex(ValueError, "all"):
+            validate_experiment_strategy_code(code, "COIN")
+        with self.assertRaisesRegex(ValueError, "all"):
+            validate_strategy_code_standard(code, "COIN", ["UP", "DOWN", "LEFT", "RIGHT"])
+
     def test_rhtp_strategy_generation_uses_clean_fallback_after_invalid_llm_outputs(self) -> None:
         class InvalidCoinLLM:
             def chat(self, prompt, temperature=0.0, max_tokens=0):
